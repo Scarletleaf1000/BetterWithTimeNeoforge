@@ -17,6 +17,7 @@ import com.bwt.blocks.turntable.HorizontalBlockAttachmentHelper;
 import com.bwt.blocks.turntable.RotationProcessHelper;
 import com.bwt.blocks.turntable.VerticalBlockAttachmentHelper;
 import com.bwt.entities.BwtEntities;
+import com.bwt.items.BwtCreativeTabs;
 import com.bwt.items.BwtItems;
 import com.bwt.loot.BwtLootModifiers;
 import com.bwt.recipes.BwtRecipes;
@@ -90,6 +91,7 @@ public class BetterWithTime {
 		BwtBlocks.BLOCKS.register(modEventBus);
 		BwtBlocks.BLOCK_ITEMS.register(modEventBus);
 		BwtItems.ITEMS.register(modEventBus);
+		BwtCreativeTabs.register(modEventBus);
 		BwtEntities.register(modEventBus);
 		BwtBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
 		BwtRecipes.register(modEventBus);
@@ -101,7 +103,6 @@ public class BetterWithTime {
 		modEventBus.addListener(this::commonSetup);
 		modEventBus.addListener(this::registerPayloads);
 		modEventBus.addListener(this::addPackFinders);
-		modEventBus.addListener(this::buildCreativeTabs);
 		modEventBus.addListener(this::registerCapabilities);
 		NeoForge.EVENT_BUS.addListener(this::onToolModification);
 		NeoForge.EVENT_BUS.addListener(this::onFuelBurnTime);
@@ -257,10 +258,5 @@ public class BetterWithTime {
 				false,
 				net.minecraft.server.packs.repository.Pack.Position.TOP
 		);
-	}
-
-	private void buildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-		BwtBlocks.addToCreativeTabs(event);
-		BwtItems.addToCreativeTabs(event);
 	}
 }

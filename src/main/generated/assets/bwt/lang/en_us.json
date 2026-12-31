@@ -475,5 +475,6 @@
   "tag.item.bwt.wooden_pedestal_blocks": "Wooden Pedestal Blocks",
   "tag.item.bwt.wooden_siding_blocks": "Wooden Siding Blocks",
   "tag.item.bwt.wooden_table_blocks": "Wooden Table Blocks",
-  "tag.item.bwt.wool_slabs": "Wool Slabs"
+  "tag.item.bwt.wool_slabs": "Wool Slabs",
+  "creativetab.bwt.bwt_items": "Better With Time"
 }
