@@ -27,7 +27,7 @@ public class VaseBlock extends Block {
             var vase = blocks.register("vase_" + dyeColor.getName(), () -> {
                 VaseBlock vaseBlock = new VaseBlock(dyeColor, Properties.of()
                         .noOcclusion()
-                        .isRedstoneConductor(Blocks::never)
+                        .isRedstoneConductor((state, level, pos) -> false)
                         .sound(SoundType.GLASS)
                         .destroyTime(0f)
                 );

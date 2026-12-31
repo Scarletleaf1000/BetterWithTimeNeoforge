@@ -26,7 +26,6 @@ import com.bwt.blocks.unfired_pottery.*;
 import com.bwt.utils.DyeUtils;
 import com.bwt.utils.Id;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -93,7 +92,7 @@ public class BwtBlocks {
     // Light Block
     public static final DeferredBlock<Block> LIGHT_BLOCK = BLOCKS.register("light_block", () -> new LightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
             .strength(0.4f)
-            .lightLevel(Blocks.litBlockEmission(15))
+            .lightLevel(state -> 15)
     ));
     public static final DeferredItem<BlockItem> LIGHT_BLOCK_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(LIGHT_BLOCK);
     // Block Dispenser
@@ -103,7 +102,7 @@ public class BwtBlocks {
     public static final DeferredItem<BlockItem> BLOCK_DISPENSER_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(BLOCK_DISPENSER);
     // Cauldron / Stewing Pot
     public static final DeferredBlock<Block> CAULDRON = BLOCKS.register("cauldron", () -> new CauldronBlock(BlockBehaviour.Properties.of()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
             .noOcclusion()
             .destroyTime(3.5f)
             .explosionResistance(10f)
@@ -152,8 +151,8 @@ public class BwtBlocks {
             .forceSolidOn()
             .noOcclusion()
             .isValidSpawn(Blocks::never)
-            .isSuffocating(Blocks::never)
-            .isViewBlocking(Blocks::never)
+            .isSuffocating((state, level, pos) -> false)
+            .isViewBlocking((state, level, pos) -> false)
             .requiresCorrectToolForDrops()
     ));
     public static final DeferredItem<BlockItem> HAND_CRANK_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(HAND_CRANK);
@@ -230,9 +229,9 @@ public class BwtBlocks {
     public static final DeferredBlock<Block> PLATFORM = BLOCKS.register("platform", () -> new PlatformBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
             .noOcclusion()
             .isValidSpawn(Blocks::never)
-            .isRedstoneConductor(Blocks::never)
-            .isSuffocating(Blocks::never)
-            .isViewBlocking(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
+            .isSuffocating((state, level, pos) -> false)
+            .isViewBlocking((state, level, pos) -> false)
             .destroyTime(2f)
             .ignitedByLava()
     ));
@@ -260,44 +259,44 @@ public class BwtBlocks {
     // Unfired Pottery
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_DECORATED_POT_WITH_SHERDS = BLOCKS.register("unfired_decorated_pot_with_sherds", () -> new UnfiredDecoratedPotBlockWithSherds(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_DECORATED_POT_WITH_SHERDS_ITEM = BLOCK_ITEMS.register("unfired_decorated_pot_with_sherds", () -> new BlockItem(UNFIRED_DECORATED_POT_WITH_SHERDS.get(), new Item.Properties().component(DataComponents.POT_DECORATIONS, PotDecorations.EMPTY)));
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_DECORATED_POT = BLOCKS.register("unfired_decorated_pot", () -> new UnfiredDecoratedPotBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_DECORATED_POT_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_DECORATED_POT);
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_CRUCIBLE = BLOCKS.register("unfired_crucible", () -> new UnfiredCrucibleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_CRUCIBLE_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_CRUCIBLE);
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_PLANTER = BLOCKS.register("unfired_planter", () -> new UnfiredPlanterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_PLANTER_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_PLANTER);
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_VASE = BLOCKS.register("unfired_vase", () -> new UnfiredVaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_VASE_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_VASE);
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_URN = BLOCKS.register("unfired_urn", () -> new UnfiredUrnBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_URN_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_URN);
     public static final DeferredBlock<UnfiredPotteryBlock> UNFIRED_FLOWER_POT = BLOCKS.register("unfired_flower_pot", () -> new UnfiredFlowerPotBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> UNFIRED_FLOWER_POT_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(UNFIRED_FLOWER_POT);
     // Kiln (no item)
     public static final DeferredBlock<Block> KILN = BLOCKS.register("kiln", () -> new KilnBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)));
     // Crucible
     public static final DeferredBlock<Block> CRUCIBLE = BLOCKS.register("crucible", () -> new CrucibleBlock(BlockBehaviour.Properties.of()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
             .noOcclusion()
             .destroyTime(0.6f)
             .explosionResistance(3f)
@@ -321,7 +320,7 @@ public class BwtBlocks {
     // Urn
     public static final DeferredBlock<Block> URN = BLOCKS.register("urn", () -> new UrnBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA)
             .noOcclusion()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
             .isValidSpawn(Blocks::never)
             .destroyTime(2f)
     ));
@@ -358,7 +357,7 @@ public class BwtBlocks {
             .instabreak()
             .sound(SoundType.GRASS)
             .ignitedByLava()
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
     ));
     public static final DeferredItem<BlockItem> MINING_CHARGE_ITEM = BLOCK_ITEMS.registerSimpleBlockItem(MINING_CHARGE);
     // Vine trap
@@ -404,7 +403,7 @@ public class BwtBlocks {
     // Nether Groth
     public static final DeferredBlock<Block> NETHER_GROTH = BLOCKS.register("nether_groth", () -> new NetherGrothBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.NETHER)
-            .isRedstoneConductor(Blocks::never)
+            .isRedstoneConductor((state, level, pos) -> false)
             .randomTicks()
             .strength(0.2f)
             .speedFactor(0.4F)
@@ -562,7 +561,7 @@ public class BwtBlocks {
                 PedestalBlock pedestalBlock = pedestalBlocks.get(i);
                 TableBlock tableBlock = tableBlocks.get(i);
                 ItemStack fullBlockStack = new ItemStack(sidingBlock.fullBlock.asItem());
-                if (event.getEntries().contains(fullBlockStack)) {
+                if (event.getParentEntries().stream().anyMatch(stack -> stack.is(fullBlockStack.getItem()))) {
                     insertAfter(event, sidingBlock.fullBlock, sidingBlock, mouldingBlock, cornerBlock, columnBlock, pedestalBlock, tableBlock);
                 }
             }

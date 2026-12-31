@@ -1,6 +1,7 @@
 package com.bwt.blocks.blood_wood;
 
 import com.bwt.blocks.*;
+import com.bwt.generation.BwtConfiguredFeatures;
 import com.bwt.utils.Id;
 import net.minecraft.core.Direction;
 import net.minecraft.data.BlockFamilies;
@@ -60,20 +61,20 @@ public class BloodWoodBlocks {
                     .sound(SoundType.GRASS)
                     .noOcclusion()
                     .isValidSpawn(Blocks::ocelotOrParrot)
-                    .isSuffocating(Blocks::never)
-                    .isViewBlocking(Blocks::never)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
                     .ignitedByLava()
                     .pushReaction(PushReaction.DESTROY)
-                    .isRedstoneConductor(Blocks::never)
     ));
     public static final DeferredBlock<Block> SAPLING = BwtBlocks.BLOCKS.register("blood_wood_sapling", () -> new BloodWoodSaplingBlock(
-            new TreeGrower(
-                    Id.of("blood_wood").toString(),
-                    Optional.empty(),
-                    Optional.of(BwtConfiguredFeatures.BLOOD_WOOD_KEY),
-                    Optional.empty()
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_RED)
+          new TreeGrower(
+                Id.of("blood_wood").toString(),
+                Optional.empty(),
+                Optional.of(BwtConfiguredFeatures.BLOOD_WOOD_KEY),
+                Optional.empty()
+          ),
+          BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_RED)
     ));
     public static final DeferredBlock<Block> POTTED_SAPLING = BwtBlocks.BLOCKS.register("potted_blood_wood_sapling", () -> new FlowerPotBlock(
             SAPLING.get(),
@@ -117,18 +118,18 @@ public class BloodWoodBlocks {
     public static TableBlock tableBlock;
 
     public static void commonSetup() {
-        blockFamily = BlockFamilies.familyBuilder(PLANKS.get())
-                .button(BUTTON.get())
-                .fence(FENCE.get())
-                .fenceGate(FENCE_GATE.get())
-                .pressurePlate(PRESSURE_PLATE.get())
-                .slab(SLAB.get())
-                .stairs(STAIRS.get())
-                .door(DOOR.get())
-                .trapdoor(TRAPDOOR.get())
-                .recipeGroupPrefix("wooden")
-                .recipeUnlockedBy("has_planks")
-                .getFamily();
+        blockFamily = new BlockFamily.Builder(PLANKS.get())
+              .button(BUTTON.get())
+              .fence(FENCE.get())
+              .fenceGate(FENCE_GATE.get())
+              .pressurePlate(PRESSURE_PLATE.get())
+              .slab(SLAB.get())
+              .stairs(STAIRS.get())
+              .door(DOOR.get())
+              .trapdoor(TRAPDOOR.get())
+              .recipeGroupPrefix("wooden")
+              .recipeUnlockedBy("has_planks")
+              .getFamily();
     }
 
     public static void initializeMiniBlocks(

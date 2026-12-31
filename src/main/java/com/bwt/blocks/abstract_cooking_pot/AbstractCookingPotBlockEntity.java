@@ -367,7 +367,7 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
     // Update fill level texture
     @Override
     public void setChanged() {
-        slotsOccupied = ((int) inventory.items.stream().filter(stack -> !stack.isEmpty()).count());
+        slotsOccupied = ((int) inventory.getItems().stream().filter(stack -> !stack.isEmpty()).count());
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }

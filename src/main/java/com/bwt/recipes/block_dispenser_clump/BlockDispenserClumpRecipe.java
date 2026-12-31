@@ -244,7 +244,7 @@ public record BlockDispenserClumpRecipe(IngredientWithCount item, ItemStack bloc
 
         @Override
         public void save(RecipeOutput exporter) {
-            this.save(exporter, RecipeProvider.getItemName(block.getItem()) + "_clump");
+            this.save(exporter, BuiltInRegistries.ITEM.getKey(block.getItem()).getPath());
         }
 
         @Override

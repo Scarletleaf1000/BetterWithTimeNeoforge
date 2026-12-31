@@ -2,11 +2,14 @@ package com.bwt.recipes.mill_stone;
 
 import com.bwt.blocks.BwtBlocks;
 import com.bwt.recipes.BwtRecipes;
+import com.bwt.recipes.EmiDefaultsGenerator;
 import com.bwt.recipes.IngredientWithCount;
 import com.bwt.utils.Id;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -210,7 +213,10 @@ public class MillStoneRecipe implements Recipe<MillStoneRecipeInput> {
         }
 
         public JsonBuilder ingredient(ItemStack itemStack) {
-            this.unlockedBy(RecipeProvider.getHasName(itemStack.getItem()), RecipeProvider.has(itemStack.getItem()));
+            this.unlockedBy(
+                  "has_" + BuiltInRegistries.ITEM.getKey(itemStack.getItem()).getPath(),
+                  InventoryChangeTrigger.TriggerInstance.hasItems(itemStack.getItem())
+            );
             return this.ingredient(IngredientWithCount.fromStack(itemStack));
         }
 
@@ -272,9 +278,9 @@ public class MillStoneRecipe implements Recipe<MillStoneRecipeInput> {
         @Override
         public void save(RecipeOutput exporter) {
             this.save(exporter,
-                    RecipeProvider.getItemName(results.get(0).getItem())
-                    + "_from_milling_"
-                    + RecipeProvider.getItemName(this.ingredients.get(0).getMatchingStacks().get(0).getItem())
+                  BuiltInRegistries.ITEM.getKey(results.get(0).getItem()).getPath()
+                        + "_from_milling_"
+                        + BuiltInRegistries.ITEM.getKey(this.ingredients.get(0).ingredient().getItems()[0].getItem()).getPath()
             );
         }
 

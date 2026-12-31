@@ -1,5 +1,6 @@
 package com.bwt.recipes.cooking_pots;
 
+import com.bwt.recipes.EmiDefaultsGenerator;
 import com.bwt.recipes.IngredientWithCount;
 import com.bwt.utils.Id;
 import com.mojang.serialization.Codec;
@@ -9,9 +10,12 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -208,7 +212,10 @@ public abstract class AbstractCookingPotRecipe implements Recipe<CookingPotRecip
         }
 
         public JsonBuilder<T> ingredient(ItemStack itemStack) {
-            this.unlockedBy(RecipeProvider.getHasName(itemStack.getItem()), RecipeProvider.has(itemStack.getItem()));
+            this.unlockedBy(
+                  "has_" + BuiltInRegistries.ITEM.getKey(itemStack.getItem()).getPath(),
+                  InventoryChangeTrigger.TriggerInstance.hasItems(itemStack.getItem())
+            );
             return this.ingredient(IngredientWithCount.fromStack(itemStack));
         }
 
@@ -221,7 +228,12 @@ public abstract class AbstractCookingPotRecipe implements Recipe<CookingPotRecip
         }
 
         public JsonBuilder<T> ingredient(TagKey<Item> itemTag, int count) {
-            this.unlockedBy("has_" + itemTag.location().getPath(), RecipeProvider.has(itemTag));
+            this.unlockedBy(
+                  "has_" + itemTag.location().getPath(),
+                  InventoryChangeTrigger.TriggerInstance.hasItems(
+                        ItemPredicate.Builder.item().of(itemTag)
+                  )
+            );
             return this.ingredient(IngredientWithCount.fromTag(itemTag, count));
         }
 

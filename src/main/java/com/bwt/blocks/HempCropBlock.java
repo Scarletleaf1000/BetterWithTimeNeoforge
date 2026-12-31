@@ -95,7 +95,7 @@ public class HempCropBlock extends CropBlock {
         BlockState upState = level.getBlockState(pos.above());
         BlockState up2State = level.getBlockState(pos.above(2));
 
-        if (random.nextInt((int)(25.0f / (CropBlock.getGrowthSpeed(this, level, pos))) + 1) != 0) {
+        if (random.nextInt((int)(25.0f / (CropBlock.getGrowthSpeed(level.getBlockState(pos), level, pos))) + 1) != 0) {
             return;
         }
         if (!isBonemealSuccess(level, random, pos, state)) {
