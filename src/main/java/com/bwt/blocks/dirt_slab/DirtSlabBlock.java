@@ -1,8 +1,6 @@
 package com.bwt.blocks.dirt_slab;
 
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -142,25 +140,6 @@ public class DirtSlabBlock extends Block implements SimpleWaterloggedBlock {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
-    }
-
-
-    static {
-        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
-            if (state.getBlock() instanceof DirtSlabBlock && state.getValue(DirtSlabBlock.SNOWY) && !player.isCreative()) {
-                if (isPlayerLookingAtSnowLayer(player, pos)) {
-                    level.setBlockAndUpdate(pos, state.setValue(DirtSlabBlock.SNOWY, false));
-                    BlockState snowLayer = Blocks.SNOW.defaultBlockState();
-                    ItemStack itemStack = player.getMainHandItem();
-                    ItemStack itemStack2 = itemStack.copy();
-                    itemStack.mineBlock(level, snowLayer, pos, player);
-                    dropResources(snowLayer, level, pos, null, player, itemStack2);
-                    return false;
-                }
-            }
-            return true;
-
-        });
     }
 
     @Override

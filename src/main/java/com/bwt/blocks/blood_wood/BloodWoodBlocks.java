@@ -1,7 +1,6 @@
 package com.bwt.blocks.blood_wood;
 
 import com.bwt.blocks.*;
-import com.bwt.features.BwtConfiguredFeatures;
 import com.bwt.utils.Id;
 import net.minecraft.core.Direction;
 import net.minecraft.data.BlockFamilies;

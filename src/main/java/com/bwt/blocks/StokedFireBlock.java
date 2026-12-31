@@ -1,7 +1,6 @@
 package com.bwt.blocks;
 
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -81,7 +80,7 @@ public class StokedFireBlock extends BaseFireBlock {
 
     @Override
     protected boolean canBurn(BlockState state) {
-        return FlammableBlockRegistry.getDefaultInstance().get(state.getBlock()).getBurnChance() > 0;
+        return ((FireBlock) Blocks.FIRE).getBurnOdds(state) > 0;
     }
 
 
@@ -116,7 +115,7 @@ public class StokedFireBlock extends BaseFireBlock {
         this.trySpreadingFire(level, pos.below(), 250 + k, random, age);
         this.trySpreadingFire(level, pos.above(), 250 + k, random, age);
         this.trySpreadingFire(level, pos.north(), 300 + k, random, age);
-        this.trySpreadingFire(level, pos.south(), 300 + k, random, age);
+        this.trySpreadingFire(level, pos.south(),300 + k, random, age);
 
         level.scheduleTick(pos, this, tickRate + random.nextInt(10));
     }
@@ -125,13 +124,13 @@ public class StokedFireBlock extends BaseFireBlock {
         if (state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED)) {
             return 0;
         }
-        return FlammableBlockRegistry.getInstance(Blocks.FIRE).get(state.getBlock()).getSpreadChance();
+        return ((FireBlock) Blocks.FIRE).getIgniteOdds(state);
     }
 
     private void trySpreadingFire(Level level, BlockPos pos, int spreadFactor, RandomSource random, int currentAge) {
-        int i = this.getSpreadChance(level.getBlockState(pos));
+        BlockState blockState = level.getBlockState(pos);
+        int i = this.getSpreadChance(blockState);
         if (random.nextInt(spreadFactor) < i) {
-            BlockState blockState = level.getBlockState(pos);
             if (random.nextInt(currentAge + 10) < 5 && !level.isRainingAt(pos)) {
                 int j = Math.min(currentAge + random.nextInt(5) / 4, 15);
                 level.setBlock(pos, this.getStateWithAge(j), Block.UPDATE_ALL);

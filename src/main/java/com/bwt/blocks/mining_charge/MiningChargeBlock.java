@@ -5,7 +5,6 @@ import com.bwt.entities.MiningChargeEntity;
 import com.bwt.sounds.BwtSoundEvents;
 import com.bwt.utils.BlockUtils;
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -54,9 +53,21 @@ public class MiningChargeBlock extends FaceAttachedHorizontalDirectionalBlock {
     public MiningChargeBlock(Properties settings) {
         super(settings);
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(FACE, AttachFace.WALL));
-        FlammableBlockRegistry.getDefaultInstance().add(
-                this, 15, 100
-        );
+    }
+
+    @Override
+    public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return true;
+    }
+
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 15;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 100;
     }
 
     public MapCodec<? extends MiningChargeBlock> codec() {
