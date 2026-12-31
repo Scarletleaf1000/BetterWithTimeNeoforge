@@ -12,7 +12,6 @@ sourceSets.main.java.srcDir 'src/client/java'
 sourceSets.main.resources {
     srcDir 'src/main/generated'
     srcDir 'src/client/resources'
-    exclude 'fabric.mod.json'
     exclude '**/.cache/**'
 }
 

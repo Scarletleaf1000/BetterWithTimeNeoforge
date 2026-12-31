@@ -24,10 +24,9 @@ import com.bwt.recipes.BwtRecipes;
 import com.bwt.sounds.BwtSoundEvents;
 import com.bwt.tags.BwtItemTags;
 import com.bwt.utils.Id;
-import com.bwt.utils.KilnBlockCookProgressSetter;
 import com.bwt.utils.TrackedDataHandlers;
+import com.bwt.utils.kiln_block_cook_overlay.KilnBlockCookingProgressClientHandler;
 import com.bwt.utils.kiln_block_cook_overlay.KilnBlockCookingProgressPayload;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.flag.FeatureFlags;
@@ -230,13 +229,7 @@ public class BetterWithTime {
 		registrar.playToClient(
 				KilnBlockCookingProgressPayload.TYPE,
 				KilnBlockCookingProgressPayload.STREAM_CODEC,
-				(payload, context) -> {
-					context.enqueueWork(() -> {
-						if (Minecraft.getInstance().levelRenderer instanceof KilnBlockCookProgressSetter setter) {
-							setter.betterWithTime$setKilnBlockCookingInfo(payload.blockPos(), payload.progress());
-						}
-					});
-				}
+				KilnBlockCookingProgressClientHandler::handle
 		);
 	}
 
