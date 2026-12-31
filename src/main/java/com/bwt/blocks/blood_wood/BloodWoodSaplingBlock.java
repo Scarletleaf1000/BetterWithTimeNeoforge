@@ -64,7 +64,7 @@ public class BloodWoodSaplingBlock extends SaplingBlock {
         if (!this.treeGrower.growTree(level, level.getChunkSource().getGenerator(), pos, state, random)) {
             return;
         }
-        level.playSound(null, pos, BwtSoundEvents.BLOOD_WOOD_MOAN,
+        level.playSound(null, pos, BwtSoundEvents.BLOOD_WOOD_MOAN.get(),
                 SoundSource.BLOCKS, 0.5F, 2F);
     }
 }

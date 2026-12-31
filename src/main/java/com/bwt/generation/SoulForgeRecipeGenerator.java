@@ -189,14 +189,14 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                     .unlockedBy(getHasName(mouldingBlock), has(mouldingBlock))
                     .save(exporter);
         }
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.DECORATIONS, BwtItems.canvasItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.DECORATIONS, BwtItems.CANVAS.get())
                 .markDefault()
                 .pattern("mmmm")
                 .pattern("mffm")
                 .pattern("mffm")
                 .pattern("mmmm")
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
-                .define('f', BwtItems.fabricItem)
+                .define('f', BwtItems.FABRIC.get())
                 .unlockedBy("has_wooden_moulding", has(BwtItemTags.WOODEN_MOULDING_BLOCKS))
                 .save(exporter);
 
@@ -211,24 +211,24 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .save(exporter);
 
         // Netherite Tools
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.netheriteMattockItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.NETHERITE_MATTOCK.get())
                 .markDefault()
                 .pattern("sss ")
                 .pattern(" h s")
                 .pattern(" h  ")
                 .pattern(" h  ")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.netheriteBattleAxeItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.NETHERITE_BATTLE_AXE.get())
                 .markDefault()
                 .pattern("sss")
                 .pattern("shs")
                 .pattern(" h ")
                 .pattern(" h ")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_PICKAXE)
@@ -238,7 +238,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern(" h ")
                 .pattern(" h ")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_SHOVEL)
@@ -248,7 +248,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern("h")
                 .pattern("h")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_AXE)
@@ -258,7 +258,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern(" h")
                 .pattern(" h")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_HOE)
@@ -268,7 +268,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern(" h")
                 .pattern(" h")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_SWORD)
@@ -278,17 +278,17 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern("s")
                 .pattern("h")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('h', BwtItems.haftItem)
+                .define('h', BwtItems.HAFT.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
 
         // Netherite armor
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.armorPlateItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.ARMOR_PLATE.get())
                 .markDefault()
                 .pattern("SnpS")
                 .define('n', Items.NETHERITE_INGOT)
-                .define('S', BwtItems.strapItem)
-                .define('p', BwtItems.paddingItem)
+                .define('S', BwtItems.STRAP.get())
+                .define('p', BwtItems.PADDING.get())
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_HELMET)
@@ -298,8 +298,8 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern("s  s")
                 .pattern(" pp ")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('p', BwtItems.armorPlateItem)
-                .unlockedBy(getHasName(BwtItems.armorPlateItem), has(BwtItems.armorPlateItem))
+                .define('p', BwtItems.ARMOR_PLATE.get())
+                .unlockedBy(getHasName(BwtItems.ARMOR_PLATE.get()), has(BwtItems.ARMOR_PLATE.get()))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_CHESTPLATE)
                 .markDefault()
@@ -308,8 +308,8 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern("ssss")
                 .pattern("ssss")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('p', BwtItems.armorPlateItem)
-                .unlockedBy(getHasName(BwtItems.armorPlateItem), has(BwtItems.armorPlateItem))
+                .define('p', BwtItems.ARMOR_PLATE.get())
+                .unlockedBy(getHasName(BwtItems.ARMOR_PLATE.get()), has(BwtItems.ARMOR_PLATE.get()))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_LEGGINGS)
                 .markDefault()
@@ -318,8 +318,8 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern("p  p")
                 .pattern("p  p")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('p', BwtItems.armorPlateItem)
-                .unlockedBy(getHasName(BwtItems.armorPlateItem), has(BwtItems.armorPlateItem))
+                .define('p', BwtItems.ARMOR_PLATE.get())
+                .unlockedBy(getHasName(BwtItems.ARMOR_PLATE.get()), has(BwtItems.ARMOR_PLATE.get()))
                 .save(exporter);
         SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_BOOTS)
                 .markDefault()
@@ -327,17 +327,17 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .pattern(" ss ")
                 .pattern("spps")
                 .define('s', Items.NETHERITE_INGOT)
-                .define('p', BwtItems.armorPlateItem)
-                .unlockedBy(getHasName(BwtItems.armorPlateItem), has(BwtItems.armorPlateItem))
+                .define('p', BwtItems.ARMOR_PLATE.get())
+                .unlockedBy(getHasName(BwtItems.ARMOR_PLATE.get()), has(BwtItems.ARMOR_PLATE.get()))
                 .save(exporter);
 
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.obsidianPressurePlateBlock)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get())
                 .markDefault()
                 .pattern("oooo")
                 .define('o', Items.OBSIDIAN)
                 .unlockedBy(getHasName(Items.OBSIDIAN), has(Items.OBSIDIAN))
                 .save(exporter);
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.broadheadItem, 16)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.BROADHEAD.get(), 16)
                 .markDefault()
                 .pattern(" s ")
                 .pattern("sss")
@@ -346,7 +346,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .define('s', Items.NETHERITE_INGOT)
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(exporter);
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.redstoneEyeItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.TOOLS, BwtItems.REDSTONE_EYE.get())
                 .markDefault()
                 .pattern("lll")
                 .pattern("ggg")
@@ -357,46 +357,46 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Items.LAPIS_LAZULI))
                 .save(exporter);
 
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.detectorBlock)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.DETECTOR.get())
                 .markDefault()
                 .pattern("cccc")
                 .pattern("ette")
                 .pattern("srrs")
                 .pattern("srrs")
                 .define('c', Items.COBBLESTONE)
-                .define('e', BwtItems.redstoneEyeItem)
+                .define('e', BwtItems.REDSTONE_EYE.get())
                 .define('s', Items.STONE)
                 .define('t', Items.REDSTONE_TORCH)
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtItems.redstoneEyeItem), has(BwtItems.redstoneEyeItem))
+                .unlockedBy(getHasName(BwtItems.REDSTONE_EYE.get()), has(BwtItems.REDSTONE_EYE.get()))
                 .save(exporter);
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.buddyBlock)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.BUDDY.get())
                 .markDefault()
                 .pattern("sses")
                 .pattern("etts")
                 .pattern("stte")
                 .pattern("sess")
                 .define('s', Items.STONE)
-                .define('e', BwtItems.redstoneEyeItem)
+                .define('e', BwtItems.REDSTONE_EYE.get())
                 .define('t', Items.REDSTONE_TORCH)
-                .unlockedBy(getHasName(BwtItems.redstoneEyeItem), has(BwtItems.redstoneEyeItem))
+                .unlockedBy(getHasName(BwtItems.REDSTONE_EYE.get()), has(BwtItems.REDSTONE_EYE.get()))
                 .save(exporter);
 
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.blockDispenserBlock)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.BLOCK_DISPENSER.get())
                 .markDefault()
                 .pattern("mmmm")
                 .pattern("muum")
                 .pattern("stts")
                 .pattern("srrs")
                 .define('m', Items.MOSSY_COBBLESTONE)
-                .define('u', BwtItems.soulUrnItem)
+                .define('u', BwtItems.SOUL_URN.get())
                 .define('s', Items.STONE)
                 .define('t', Items.REDSTONE_TORCH)
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtItems.soulUrnItem), has(BwtItems.soulUrnItem))
+                .unlockedBy(getHasName(BwtItems.SOUL_URN.get()), has(BwtItems.SOUL_URN.get()))
                 .save(exporter);
 
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.lensBlock)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.LENS.get())
                 .markDefault()
                 .pattern("gddg")
                 .pattern("g  g")
@@ -408,7 +408,7 @@ public class SoulForgeRecipeGenerator extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND))
                 .save(exporter);
 
-        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.MISC, BwtItems.screwItem)
+        SoulForgeShapedRecipe.JsonBuilder.shaped(RecipeCategory.MISC, BwtItems.SCREW.get())
                 .markDefault()
                 .pattern("ii  ")
                 .pattern(" ii ")

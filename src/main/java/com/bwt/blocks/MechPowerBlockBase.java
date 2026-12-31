@@ -59,7 +59,7 @@ public interface MechPowerBlockBase {
     }
 
     default void playBangSound(Level level, BlockPos pos, float volume, float pitch) {
-        level.playSound(null, pos, BwtSoundEvents.MECH_BANG, SoundSource.BLOCKS, volume, pitch);
+        level.playSound(null, pos, BwtSoundEvents.MECH_BANG.get(), SoundSource.BLOCKS, volume, pitch);
     }
 
     default void playBangSound(Level level, BlockPos pos, float volume) {
@@ -71,7 +71,7 @@ public interface MechPowerBlockBase {
     }
 
     default void playCreakSound(Level level, BlockPos pos, float volume) {
-        level.playSound(null, pos, BwtSoundEvents.MECH_CREAK,
+        level.playSound(null, pos, BwtSoundEvents.MECH_CREAK.get(),
                 SoundSource.BLOCKS, volume, level.random.nextFloat() * 0.25F + 0.25F);
     }
 

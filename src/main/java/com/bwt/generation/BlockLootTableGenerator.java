@@ -31,85 +31,85 @@ public class BlockLootTableGenerator extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
-        dropSelf(BwtBlocks.aqueductBlock);
-        dropSelf(BwtBlocks.anchorBlock);
+        dropSelf(BwtBlocks.AQUEDUCT.get());
+        dropSelf(BwtBlocks.ANCHOR.get());
 //        addDrop(BwtBlocks.anvilBlock);
-        dropSelf(BwtBlocks.axleBlock);
-        dropOther(BwtBlocks.axlePowerSourceBlock, BwtBlocks.axleBlock);
+        dropSelf(BwtBlocks.AXLE.get());
+        dropOther(BwtBlocks.AXLE_POWER_SOURCE.get(), BwtBlocks.AXLE.get());
 //        addDrop(BwtBlocks.barrelBlock);
-        dropSelf(BwtBlocks.bellowsBlock);
-        dropSelf(BwtBlocks.blockDispenserBlock);
+        dropSelf(BwtBlocks.BELLOWS.get());
+        dropSelf(BwtBlocks.BLOCK_DISPENSER.get());
 
-        dropSelf(BwtBlocks.bloodWoodBlocks.logBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.strippedLogBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.woodBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.strippedWoodBlock);
+        dropSelf(BloodWoodBlocks.LOG.get());
+        dropSelf(BloodWoodBlocks.STRIPPED_LOG.get());
+        dropSelf(BloodWoodBlocks.WOOD.get());
+        dropSelf(BloodWoodBlocks.STRIPPED_WOOD.get());
 
-        add(BwtBlocks.bloodWoodBlocks.leavesBlock, block -> createLeavesDrops(block, BwtBlocks.bloodWoodBlocks.saplingBlock, NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(BwtBlocks.bloodWoodBlocks.saplingBlock);
-        dropPottedContents(BwtBlocks.bloodWoodBlocks.pottedSaplingBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.planksBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.buttonBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.fenceBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.fenceGateBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.pressurePlateBlock);
-        add(BwtBlocks.bloodWoodBlocks.slabBlock, this::createSlabItemTable);
-        dropSelf(BwtBlocks.bloodWoodBlocks.stairsBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.doorBlock);
-        dropSelf(BwtBlocks.bloodWoodBlocks.trapdoorBlock);
+        add(BloodWoodBlocks.LEAVES.get(), block -> createLeavesDrops(block, BloodWoodBlocks.SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(BloodWoodBlocks.SAPLING.get());
+        dropPottedContents(BloodWoodBlocks.POTTED_SAPLING.get());
+        dropSelf(BloodWoodBlocks.PLANKS.get());
+        dropSelf(BloodWoodBlocks.BUTTON.get());
+        dropSelf(BloodWoodBlocks.FENCE.get());
+        dropSelf(BloodWoodBlocks.FENCE_GATE.get());
+        dropSelf(BloodWoodBlocks.PRESSURE_PLATE.get());
+        add(BloodWoodBlocks.SLAB.get(), this::createSlabItemTable);
+        dropSelf(BloodWoodBlocks.STAIRS.get());
+        dropSelf(BloodWoodBlocks.DOOR.get());
+        dropSelf(BloodWoodBlocks.TRAPDOOR.get());
 
-        dropSelf(BwtBlocks.buddyBlock);
-        dropSelf(BwtBlocks.cauldronBlock);
+        dropSelf(BwtBlocks.BUDDY.get());
+        dropSelf(BwtBlocks.CAULDRON.get());
 //        addDrop(BwtBlocks.canvasBlock);
-        dropSelf(BwtBlocks.companionCubeBlock);
-        dropSelf(BwtBlocks.companionSlabBlock);
-        dropSelf(BwtBlocks.crucibleBlock);
-        dropSelf(BwtBlocks.detectorBlock);
-        dropSelf(BwtBlocks.gearBoxBlock);
-        dropSelf(BwtBlocks.redstoneClutchBlock);
-        dropSelf(BwtBlocks.grateBlock);
-        dropSelf(BwtBlocks.handCrankBlock);
+        dropSelf(BwtBlocks.COMPANION_CUBE.get());
+        dropSelf(BwtBlocks.COMPANION_SLAB.get());
+        dropSelf(BwtBlocks.CRUCIBLE.get());
+        dropSelf(BwtBlocks.DETECTOR.get());
+        dropSelf(BwtBlocks.GEAR_BOX.get());
+        dropSelf(BwtBlocks.REDSTONE_CLUTCH.get());
+        dropSelf(BwtBlocks.GRATE.get());
+        dropSelf(BwtBlocks.HAND_CRANK.get());
         addHempDrop();
-        dropSelf(BwtBlocks.hibachiBlock);
-        dropSelf(BwtBlocks.hopperBlock);
+        dropSelf(BwtBlocks.HIBACHI.get());
+        dropSelf(BwtBlocks.HOPPER.get());
 //        addDrop(BwtBlocks.infernalEnchanterBlock);
-        dropOther(BwtBlocks.kilnBlock, Blocks.BRICKS);
-        dropSelf(BwtBlocks.lensBlock);
-        dropSelf(BwtBlocks.lightBlockBlock);
-        dropSelf(BwtBlocks.millStoneBlock);
-        dropSelf(BwtBlocks.miningChargeBlock);
+        dropOther(BwtBlocks.KILN.get(), Blocks.BRICKS);
+        dropSelf(BwtBlocks.LENS.get());
+        dropSelf(BwtBlocks.LIGHT_BLOCK.get());
+        dropSelf(BwtBlocks.MILL_STONE.get());
+        dropSelf(BwtBlocks.MINING_CHARGE.get());
 //        addDrop(BwtBlocks.netherGrothBlock);
-        dropSelf(BwtBlocks.obsidianDetectorRailBlock);
-        dropSelf(BwtBlocks.obsidianPressurePlateBlock);
-        dropSelf(BwtBlocks.obsidianDetectorRailBlock);
-        dropSelf(BwtBlocks.planterBlock);
-        dropSelf(BwtBlocks.soulForgeBlock);
-        dropSelf(BwtBlocks.soilPlanterBlock);
-        dropSelf(BwtBlocks.soulSandPlanterBlock);
-        dropSelf(BwtBlocks.grassPlanterBlock);
-        dropSelf(BwtBlocks.platformBlock);
-        dropSelf(BwtBlocks.pulleyBlock);
-        dropSelf(BwtBlocks.ropeBlock);
-        dropSelf(BwtBlocks.ropeCoilBlock);
-        dropSelf(BwtBlocks.sawBlock);
-        dropSelf(BwtBlocks.screwPumpBlock);
-        dropSelf(BwtBlocks.slatsBlock);
+        dropSelf(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get());
+        dropSelf(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get());
+        dropSelf(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get());
+        dropSelf(BwtBlocks.PLANTER.get());
+        dropSelf(BwtBlocks.SOUL_FORGE.get());
+        dropSelf(BwtBlocks.SOIL_PLANTER.get());
+        dropSelf(BwtBlocks.SOUL_SAND_PLANTER.get());
+        dropSelf(BwtBlocks.GRASS_PLANTER.get());
+        dropSelf(BwtBlocks.PLATFORM.get());
+        dropSelf(BwtBlocks.PULLEY.get());
+        dropSelf(BwtBlocks.ROPE.get());
+        dropSelf(BwtBlocks.ROPE_COIL.get());
+        dropSelf(BwtBlocks.SAW.get());
+        dropSelf(BwtBlocks.SCREW_PUMP.get());
+        dropSelf(BwtBlocks.SLATS.get());
 //        addDrop(BwtBlocks.stakeBlock);
-        dropSelf(BwtBlocks.stokedFireBlock);
-        dropSelf(BwtBlocks.stoneDetectorRailBlock);
-        dropSelf(BwtBlocks.turntableBlock);
-        dropSelf(BwtBlocks.unfiredCrucibleBlock);
-        dropSelf(BwtBlocks.unfiredPlanterBlock);
-        dropSelf(BwtBlocks.unfiredVaseBlock);
-        dropSelf(BwtBlocks.unfiredUrnBlock);
-        dropSelf(BwtBlocks.unfiredFlowerPotBlock);
-        dropSelf(BwtBlocks.unfiredDecoratedPotBlock);
-        add(BwtBlocks.unfiredDecoratedPotBlockWithSherds, this::unfiredDecoratedPotBlockWithSherdsDrops);
-        dropSelf(BwtBlocks.urnBlock);
-        dropSelf(BwtBlocks.wickerPaneBlock);
-        dropSelf(BwtBlocks.wickerBlock);
-        add(BwtBlocks.wickerSlabBlock, this::createSlabItemTable);
-        dropSelf(BwtBlocks.vineTrapBlock);
+        dropSelf(BwtBlocks.STOKED_FIRE.get());
+        dropSelf(BwtBlocks.STONE_DETECTOR_RAIL.get());
+        dropSelf(BwtBlocks.TURNTABLE.get());
+        dropSelf(BwtBlocks.UNFIRED_CRUCIBLE.get());
+        dropSelf(BwtBlocks.UNFIRED_PLANTER.get());
+        dropSelf(BwtBlocks.UNFIRED_VASE.get());
+        dropSelf(BwtBlocks.UNFIRED_URN.get());
+        dropSelf(BwtBlocks.UNFIRED_FLOWER_POT.get());
+        dropSelf(BwtBlocks.UNFIRED_DECORATED_POT.get());
+        add(BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get(), this::unfiredDecoratedPotBlockWithSherdsDrops);
+        dropSelf(BwtBlocks.URN.get());
+        dropSelf(BwtBlocks.WICKER_PANE.get());
+        dropSelf(BwtBlocks.WICKER.get());
+        add(BwtBlocks.WICKER_SLAB.get(), this::createSlabItemTable);
+        dropSelf(BwtBlocks.VINE_TRAP.get());
         DyeUtils.streamColorItemsSorted(BwtBlocks.woolSlabBlocks).forEach(block -> add(block, this::createSlabItemTable));
         DyeUtils.streamColorItemsSorted(BwtBlocks.vaseBlocks).forEach(this::dropWhenSilkTouch);
         BwtBlocks.sidingBlocks.forEach(this::dropSelf);
@@ -118,28 +118,28 @@ public class BlockLootTableGenerator extends FabricBlockLootTableProvider {
         BwtBlocks.columnBlocks.forEach(this::dropSelf);
         BwtBlocks.pedestalBlocks.forEach(this::dropSelf);
         BwtBlocks.tableBlocks.forEach(this::dropSelf);
-        dropSelf(BwtBlocks.dirtSlabBlock);
-        dropOther(BwtBlocks.dirtPathSlabBlock, BwtBlocks.dirtSlabBlock);
-        add(BwtBlocks.grassSlabBlock, createSingleItemTableWithSilkTouch(BwtBlocks.grassSlabBlock, BwtBlocks.dirtSlabBlock));
-        add(BwtBlocks.myceliumSlabBlock, createSingleItemTableWithSilkTouch(BwtBlocks.myceliumSlabBlock, BwtBlocks.dirtSlabBlock));
-        add(BwtBlocks.podzolSlabBlock, createSingleItemTableWithSilkTouch(BwtBlocks.podzolSlabBlock, BwtBlocks.dirtSlabBlock));
+        dropSelf(BwtBlocks.DIRT_SLAB.get());
+        dropOther(BwtBlocks.DIRT_PATH_SLAB.get(), BwtBlocks.DIRT_SLAB.get());
+        add(BwtBlocks.GRASS_SLAB.get(), createSingleItemTableWithSilkTouch(BwtBlocks.GRASS_SLAB.get(), BwtBlocks.DIRT_SLAB.get()));
+        add(BwtBlocks.MYCELIUM_SLAB.get(), createSingleItemTableWithSilkTouch(BwtBlocks.MYCELIUM_SLAB.get(), BwtBlocks.DIRT_SLAB.get()));
+        add(BwtBlocks.PODZOL_SLAB.get(), createSingleItemTableWithSilkTouch(BwtBlocks.PODZOL_SLAB.get(), BwtBlocks.DIRT_SLAB.get()));
     }
 
     private void addHempDrop() {
         HolderLookup.RegistryLookup<Enchantment> enchantmentRegistry = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         add(
-                BwtBlocks.hempCropBlock,
+                BwtBlocks.HEMP_CROP.get(),
                 applyExplosionDecay(
-                        BwtBlocks.hempCropBlock,
+                        BwtBlocks.HEMP_CROP.get(),
                         LootTable.lootTable()
                                 .withPool(LootPool.lootPool()
                                         // If fully grown, drop hemp item
-                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(BwtBlocks.hempCropBlock)
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(BwtBlocks.HEMP_CROP.get())
                                                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HempCropBlock.AGE, HempCropBlock.MAX_AGE))
-                                        ).add(LootItem.lootTableItem(BwtItems.hempItem))
+                                        ).add(LootItem.lootTableItem(BwtItems.HEMP.get()))
                                 ).withPool(LootPool.lootPool()
                                         // Regardless of growth, drop some seeds
-                                        .add(LootItem.lootTableItem(BwtItems.hempSeedsItem)
+                                        .add(LootItem.lootTableItem(BwtItems.HEMP_SEEDS.get())
                                                 .when(LootItemRandomChanceCondition.randomChance(0.5f))
                                                 .apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantmentRegistry.getOrThrow(Enchantments.FORTUNE), 0.5f, 0))
                                         )

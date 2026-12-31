@@ -18,10 +18,10 @@ import net.minecraft.world.level.block.DetectorRailBlock;
 public abstract class DetectorRailMixin {
     @ModifyVariable(method = "getInteractingMinecartOfType(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Ljava/lang/Class;Ljava/util/function/Predicate;)Ljava/util/List;", at = @At(value = "HEAD"), index = 4, argsOnly = true)
     public Predicate<Entity> getCarts(Predicate<Entity> entityPredicate, @Local(argsOnly = true) Level level, @Local(argsOnly = true) BlockPos pos) {
-        if (level.getBlockState(pos).is(BwtBlocks.stoneDetectorRailBlock)) {
+        if (level.getBlockState(pos).is(BwtBlocks.STONE_DETECTOR_RAIL.get())) {
             return entityPredicate.and(entity -> entity.isVehicle() || (entity instanceof AbstractMinecart && !(entity instanceof Minecart)));
         }
-        else if (level.getBlockState(pos).is(BwtBlocks.obsidianDetectorRailBlock)) {
+        else if (level.getBlockState(pos).is(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get())) {
             return entityPredicate.and(Entity::hasExactlyOnePlayerPassenger);
         }
         return entityPredicate;

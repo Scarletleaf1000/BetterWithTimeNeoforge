@@ -43,7 +43,7 @@ public class BloodWoodLeavesBlock extends LeavesBlock {
         double e = (double)pos.getX() + 0.5 + Mth.nextDouble(level.random, -0.25, 0.25);
         double f = (double)pos.getY() + 0.5 + Mth.nextDouble(level.random, -0.25, 0.25) - d;
         double g = (double)pos.getZ() + 0.5 + Mth.nextDouble(level.random, -0.25, 0.25);
-        ItemEntity itemEntity = stack.is(BwtBlocks.bloodWoodBlocks.saplingItem) ? new BloodWoodSaplingItemEntity(level, e, f, g, stack) : new ItemEntity(level, e, f, g, stack);
+        ItemEntity itemEntity = stack.is(BloodWoodBlocks.SAPLING_ITEM.get()) ? new BloodWoodSaplingItemEntity(level, e, f, g, stack) : new ItemEntity(level, e, f, g, stack);
         itemEntity.setDefaultPickUpDelay();
         level.addFreshEntity(itemEntity);
     }

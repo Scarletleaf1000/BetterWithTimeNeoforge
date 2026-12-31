@@ -12,17 +12,17 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class CauldronRecipe extends AbstractCookingPotRecipe {
     public CauldronRecipe(String group, CookingPotRecipeCategory category, List<IngredientWithCount> ingredients, List<ItemStack> results) {
-        super(BwtRecipes.CAULDRON_RECIPE_TYPE, group, category, ingredients, results);
+        super(BwtRecipes.CAULDRON_RECIPE_TYPE.get(), group, category, ingredients, results);
     }
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.cauldronBlock);
+        return new ItemStack(BwtBlocks.CAULDRON.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.CAULDRON_RECIPE_SERIALIZER;
+        return BwtRecipes.CAULDRON_RECIPE_SERIALIZER.get();
     }
 
     public static class JsonBuilder extends AbstractCookingPotRecipe.JsonBuilder<CauldronRecipe> {

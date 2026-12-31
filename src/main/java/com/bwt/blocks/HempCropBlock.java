@@ -48,7 +48,7 @@ public class HempCropBlock extends CropBlock {
 
     @Override
     public ItemLike getBaseSeedId() {
-        return BwtItems.hempSeedsItem;
+        return BwtItems.HEMP_SEEDS.get();
     }
 
     @Override
@@ -104,8 +104,8 @@ public class HempCropBlock extends CropBlock {
 
         if (
                 (level.canSeeSky(pos)
-                || (upState.is(BwtBlocks.lightBlockBlock) && upState.getValue(LightBlock.LIT))
-                || (up2State.is(BwtBlocks.lightBlockBlock) && up2State.getValue(LightBlock.LIT)))
+                || (upState.is(BwtBlocks.LIGHT_BLOCK.get()) && upState.getValue(LightBlock.LIT))
+                || (up2State.is(BwtBlocks.LIGHT_BLOCK.get()) && up2State.getValue(LightBlock.LIT)))
                 && level.getRawBrightness(pos, 0) >= 9
         ) {
             performBonemeal(level, random, pos, state);

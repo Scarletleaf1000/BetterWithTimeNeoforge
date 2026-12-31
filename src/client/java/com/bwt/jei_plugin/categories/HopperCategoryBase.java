@@ -34,7 +34,7 @@ public abstract class HopperCategoryBase<T> extends BwtRecipeCategoryBase<T> {
                 height,
                 title,
                 guiHelper,
-                BwtBlocks.hopperBlock,
+                BwtBlocks.HOPPER.get(),
                 null
         );
 
@@ -58,7 +58,7 @@ public abstract class HopperCategoryBase<T> extends BwtRecipeCategoryBase<T> {
             builder.addOutputSlot(9 * 7, 0).setStandardSlotBackground().addItemStacks(aboveHopperByproduct);
         }
         builder.addSlot(RecipeIngredientRole.CATALYST, 18 * 2, 18).addIngredients(VanillaTypes.ITEM_STACK, filters);
-        builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 18 * 2, 18 * 2).addItemStack(new ItemStack(BwtBlocks.hopperBlock));
+        builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 18 * 2, 18 * 2).addItemStack(new ItemStack(BwtBlocks.HOPPER.get()));
         if (inHopperOutput.stream().anyMatch(itemStack -> !itemStack.isEmpty())) {
             builder.addOutputSlot(9 * 7, 18 * 2).setStandardSlotBackground().addItemStacks(inHopperOutput);
         }

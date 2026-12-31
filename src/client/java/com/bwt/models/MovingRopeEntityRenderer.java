@@ -43,7 +43,7 @@ public class MovingRopeEntityRenderer extends EntityRenderer<MovingRopeEntity> {
 
         matrices.translate(-0.5, 0, -0.5);
 
-        BlockState ropeState = BwtBlocks.ropeBlock.defaultBlockState();
+        BlockState ropeState = BwtBlocks.ROPE.get().defaultBlockState();
         for (int i = 0; pulleyPos.getY() - entity.getY() > i && i < 2; i++) {
             matrices.pushPose();
             matrices.translate(0, i, 0);

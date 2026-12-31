@@ -43,19 +43,19 @@ public class BwtEmiPlugin implements EmiPlugin {
     public static final ResourceLocation WIDGETS = Id.of("textures/gui/container/emiwidgets.png");
 
 
-    public static final EmiRecipeCategory CAULDRON = category("cauldron", EmiStack.of(BwtBlocks.cauldronBlock));
-    public static final EmiRecipeCategory STOKED_CAULDRON = category("stoked_cauldron", EmiStack.of(BwtBlocks.cauldronBlock));
-    public static final EmiRecipeCategory CRUCIBLE = category("crucible", EmiStack.of(BwtBlocks.crucibleBlock));
-    public static final EmiRecipeCategory STOKED_CRUCIBLE = category("stoked_crucible", EmiStack.of(BwtBlocks.crucibleBlock));
-    public static final EmiRecipeCategory STOKED_CRUCIBLE_RECLAIM = category("stoked_crucible_reclaim", EmiStack.of(BwtBlocks.crucibleBlock));
+    public static final EmiRecipeCategory CAULDRON = category("cauldron", EmiStack.of(BwtBlocks.CAULDRON.get()));
+    public static final EmiRecipeCategory STOKED_CAULDRON = category("stoked_cauldron", EmiStack.of(BwtBlocks.CAULDRON.get()));
+    public static final EmiRecipeCategory CRUCIBLE = category("crucible", EmiStack.of(BwtBlocks.CRUCIBLE.get()));
+    public static final EmiRecipeCategory STOKED_CRUCIBLE = category("stoked_crucible", EmiStack.of(BwtBlocks.CRUCIBLE.get()));
+    public static final EmiRecipeCategory STOKED_CRUCIBLE_RECLAIM = category("stoked_crucible_reclaim", EmiStack.of(BwtBlocks.CRUCIBLE.get()));
 
-    public static final EmiRecipeCategory MILL_STONE = category("mill_stone", EmiStack.of(BwtBlocks.millStoneBlock));
-    public static final EmiRecipeCategory SAW = category("saw", EmiStack.of(BwtBlocks.sawBlock));
-    public static final EmiRecipeCategory TURNTABLE = category("turntable", EmiStack.of(BwtBlocks.turntableBlock));
+    public static final EmiRecipeCategory MILL_STONE = category("mill_stone", EmiStack.of(BwtBlocks.MILL_STONE.get()));
+    public static final EmiRecipeCategory SAW = category("saw", EmiStack.of(BwtBlocks.SAW.get()));
+    public static final EmiRecipeCategory TURNTABLE = category("turntable", EmiStack.of(BwtBlocks.TURNTABLE.get()));
     public static final EmiRecipeCategory KILN = category("kiln", EmiStack.of(Blocks.BRICKS));
-    public static final EmiRecipeCategory SOUL_FORGE = category("soul_forge", EmiStack.of(BwtBlocks.soulForgeBlock));
-    public static final EmiRecipeCategory HOPPER_SOULS = category("hopper_souls", EmiStack.of(BwtBlocks.hopperBlock));
-    public static final EmiRecipeCategory HOPPER_FILTERING = category("hopper_filtering", EmiStack.of(BwtBlocks.hopperBlock));
+    public static final EmiRecipeCategory SOUL_FORGE = category("soul_forge", EmiStack.of(BwtBlocks.SOUL_FORGE.get()));
+    public static final EmiRecipeCategory HOPPER_SOULS = category("hopper_souls", EmiStack.of(BwtBlocks.HOPPER.get()));
+    public static final EmiRecipeCategory HOPPER_FILTERING = category("hopper_filtering", EmiStack.of(BwtBlocks.HOPPER.get()));
 
     public static EmiRenderable simplifiedEmiStack(EmiStack stack) {
         return stack;
@@ -96,62 +96,62 @@ public class BwtEmiPlugin implements EmiPlugin {
         reg.addCategory(HOPPER_FILTERING);
 
 
-        reg.addRecipeHandler(BetterWithTime.cauldronScreenHandler, new EmiCookingPotRecipeHandler<>(CAULDRON, STOKED_CAULDRON));
-        reg.addRecipeHandler(BetterWithTime.crucibleScreenHandler, new EmiCookingPotRecipeHandler<>(CRUCIBLE, STOKED_CRUCIBLE, STOKED_CRUCIBLE_RECLAIM));
-        reg.addRecipeHandler(BetterWithTime.millStoneScreenHandler, new EmiMillStoneRecipeHandler(MILL_STONE));
-        reg.addRecipeHandler(BetterWithTime.soulForgeScreenHandler, new EmiSoulForgeRecipeHandler.FourByFour());
-        reg.addRecipeHandler(BetterWithTime.soulForgeScreenHandler, new EmiSoulForgeRecipeHandler.ThreeByThree());
+        reg.addRecipeHandler(BetterWithTime.CAULDRON_MENU.get(), new EmiCookingPotRecipeHandler<>(CAULDRON, STOKED_CAULDRON));
+        reg.addRecipeHandler(BetterWithTime.CRUCIBLE_MENU.get(), new EmiCookingPotRecipeHandler<>(CRUCIBLE, STOKED_CRUCIBLE, STOKED_CRUCIBLE_RECLAIM));
+        reg.addRecipeHandler(BetterWithTime.MILL_STONE_MENU.get(), new EmiMillStoneRecipeHandler(MILL_STONE));
+        reg.addRecipeHandler(BetterWithTime.SOUL_FORGE_MENU.get(), new EmiSoulForgeRecipeHandler.FourByFour());
+        reg.addRecipeHandler(BetterWithTime.SOUL_FORGE_MENU.get(), new EmiSoulForgeRecipeHandler.ThreeByThree());
 
-        reg.addWorkstation(CAULDRON, EmiStack.of(BwtBlocks.cauldronBlock));
-        reg.addWorkstation(STOKED_CAULDRON, EmiStack.of(BwtBlocks.cauldronBlock));
-        reg.addWorkstation(CRUCIBLE, EmiStack.of(BwtBlocks.crucibleBlock));
-        reg.addWorkstation(STOKED_CRUCIBLE, EmiStack.of(BwtBlocks.crucibleBlock));
-        reg.addWorkstation(MILL_STONE, EmiStack.of(BwtBlocks.millStoneBlock));
-        reg.addWorkstation(SAW, EmiStack.of(BwtBlocks.sawBlock));
-        reg.addWorkstation(TURNTABLE, EmiStack.of(BwtBlocks.turntableBlock));
+        reg.addWorkstation(CAULDRON, EmiStack.of(BwtBlocks.CAULDRON.get()));
+        reg.addWorkstation(STOKED_CAULDRON, EmiStack.of(BwtBlocks.CAULDRON.get()));
+        reg.addWorkstation(CRUCIBLE, EmiStack.of(BwtBlocks.CRUCIBLE.get()));
+        reg.addWorkstation(STOKED_CRUCIBLE, EmiStack.of(BwtBlocks.CRUCIBLE.get()));
+        reg.addWorkstation(MILL_STONE, EmiStack.of(BwtBlocks.MILL_STONE.get()));
+        reg.addWorkstation(SAW, EmiStack.of(BwtBlocks.SAW.get()));
+        reg.addWorkstation(TURNTABLE, EmiStack.of(BwtBlocks.TURNTABLE.get()));
         reg.addWorkstation(KILN, EmiStack.of(Blocks.BRICKS));
-        reg.addWorkstation(SOUL_FORGE, EmiStack.of(BwtBlocks.soulForgeBlock));
-        reg.addWorkstation(VanillaEmiRecipeCategories.CRAFTING, EmiStack.of(BwtBlocks.soulForgeBlock));
-        reg.addWorkstation(HOPPER_SOULS, EmiStack.of(BwtBlocks.hopperBlock));
-        reg.addWorkstation(HOPPER_FILTERING, EmiStack.of(BwtBlocks.hopperBlock));
+        reg.addWorkstation(SOUL_FORGE, EmiStack.of(BwtBlocks.SOUL_FORGE.get()));
+        reg.addWorkstation(VanillaEmiRecipeCategories.CRAFTING, EmiStack.of(BwtBlocks.SOUL_FORGE.get()));
+        reg.addWorkstation(HOPPER_SOULS, EmiStack.of(BwtBlocks.HOPPER.get()));
+        reg.addWorkstation(HOPPER_FILTERING, EmiStack.of(BwtBlocks.HOPPER.get()));
 
-        getRecipes(reg, BwtRecipes.CAULDRON_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.CAULDRON_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiCookingPotRecipe<>(CAULDRON, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiCookingPotRecipe<>(STOKED_CAULDRON, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.CRUCIBLE_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.CRUCIBLE_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiCookingPotRecipe<>(CRUCIBLE, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiCookingPotRecipe<>(
                         recipeEntry.value().getCategory().equals(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM)
                                 ? STOKED_CRUCIBLE_RECLAIM
                                 : STOKED_CRUCIBLE,
                         recipeEntry)
                 ).forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.MILL_STONE_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.MILL_STONE_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiMillstoneRecipe(MILL_STONE, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.SAW_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.SAW_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiSawRecipe(SAW, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.TURNTABLE_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.TURNTABLE_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiTurntableRecipe(TURNTABLE, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.KILN_RECIPE_TYPE).stream()
+        getRecipes(reg, BwtRecipes.KILN_RECIPE_TYPE.get()).stream()
                 .map(recipeEntry -> new EmiKilnRecipe(KILN, recipeEntry))
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.SOUL_FORGE_RECIPE_TYPE, c -> c != CraftingBookCategory.BUILDING).stream()
+        getRecipes(reg, BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get(), c -> c != CraftingBookCategory.BUILDING).stream()
                 .sorted(Comparator.comparingInt(r -> r.value().category().ordinal()))
                 .map(EmiSoulForgeRecipe::new)
                 .forEach(reg::addRecipe);
-        getRecipes(reg, BwtRecipes.SOUL_FORGE_RECIPE_TYPE, c -> c == CraftingBookCategory.BUILDING).stream()
+        getRecipes(reg, BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get(), c -> c == CraftingBookCategory.BUILDING).stream()
                 .map(EmiSoulForgeRecipe::new)
                 .forEach(reg::addRecipe);
-        List<RecipeHolder<HopperFilterRecipe>> hopperFilterRecipes = getRecipes(reg, BwtRecipes.HOPPER_FILTER_RECIPE_TYPE);
-        List<RecipeHolder<SoulBottlingRecipe>> soulBottlingRecipes = getRecipes(reg, BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE);
+        List<RecipeHolder<HopperFilterRecipe>> hopperFilterRecipes = getRecipes(reg, BwtRecipes.HOPPER_FILTER_RECIPE_TYPE.get());
+        List<RecipeHolder<SoulBottlingRecipe>> soulBottlingRecipes = getRecipes(reg, BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE.get());
 
         Stream<RecipeHolder<HopperFilterRecipe>> hopperFilterRecipesNoSouls = hopperFilterRecipes.stream()
                 .filter(r -> r.value().soulCount() == 0);

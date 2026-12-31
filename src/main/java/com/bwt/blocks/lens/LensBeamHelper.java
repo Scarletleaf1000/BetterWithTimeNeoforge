@@ -44,13 +44,13 @@ public class LensBeamHelper {
             mutable.move(direction.getOpposite());
             distanceFromLens++;
             BlockState possibleLensBlockState = level.getBlockState(mutable);
-            if (possibleLensBlockState.is(BwtBlocks.lensBeamBlock)) {
+            if (possibleLensBlockState.is(BwtBlocks.LENS_BEAM.get())) {
                 if (possibleLensBlockState.getValue(LensBeamBlock.FACING_PROPERTIES.get(direction))) {
                     continue;
                 }
                 break;
             }
-            if (possibleLensBlockState.is(BwtBlocks.lensBlock)) {
+            if (possibleLensBlockState.is(BwtBlocks.LENS.get())) {
                 break;
             }
         }
@@ -78,7 +78,7 @@ public class LensBeamHelper {
         if (range <= 0) {
             return;
         }
-        if (!(originBeamState.getBlock() instanceof LensBeamBlock) && !originBeamState.is(BwtBlocks.lensBlock)) {
+        if (!(originBeamState.getBlock() instanceof LensBeamBlock) && !originBeamState.is(BwtBlocks.LENS.get())) {
             return;
         }
 
@@ -87,8 +87,8 @@ public class LensBeamHelper {
         Block targetBlock = targetState.getBlock();
         LensBeamBlock lensBeamBlock = targetBlock instanceof LensBeamBlock beamBlock ? beamBlock : null;
         boolean targetBlockIsBeamPermeable = targetState.is(BlockTags.AIR)
-                || targetState.is(BwtBlocks.lensBeamGlassBlock)
-                || targetState.is(BwtBlocks.lensBeamGlassBlock.glassBlock);
+                || targetState.is(BwtBlocks.LENS_BEAM_GLASS.get())
+                || targetState.is(BwtBlocks.LENS_BEAM_GLASS.get().glassBlock);
         boolean targetBlockIsForwardFacingBeam = lensBeamBlock != null && targetState.getValue(LensBeamBlock.FACING_PROPERTIES.get(facing));
         // if the first block is solid, or if it's a beam already being fired in the correct direction,
         // do nothing.
@@ -113,10 +113,10 @@ public class LensBeamHelper {
         BlockState newState = targetState;
         if (!(newState.getBlock() instanceof LensBeamBlock)) {
             if (newState.is(BlockTags.AIR)) {
-                newState = BwtBlocks.lensBeamBlock.defaultBlockState();
+                newState = BwtBlocks.LENS_BEAM.get().defaultBlockState();
             }
-            else if (newState.is(BwtBlocks.lensBeamGlassBlock.glassBlock)) {
-                newState = BwtBlocks.lensBeamGlassBlock.defaultBlockState();
+            else if (newState.is(BwtBlocks.LENS_BEAM_GLASS.get().glassBlock)) {
+                newState = BwtBlocks.LENS_BEAM_GLASS.get().defaultBlockState();
             }
         }
         newState = newState.setValue(LensBeamBlock.FACING_PROPERTIES.get(facingToAdd), true)
@@ -145,7 +145,7 @@ public class LensBeamHelper {
             for (Direction direction : NeighborUpdater.UPDATE_ORDER) {
                 BlockPosAndState neighborPosAndState = BlockPosAndState.of(level, targetPos.relative(direction));
                 boolean facingIntoNeighbor = targetState.getValue(LensBeamBlock.FACING_PROPERTIES.get(direction)) && !neighborPosAndState.state().is(BlockTags.AIR);
-                boolean detectorFacingIntoBeam = neighborPosAndState.state().is(BwtBlocks.detectorBlock) && neighborPosAndState.state().getValue(DetectorBlock.FACING).equals(direction.getOpposite());
+                boolean detectorFacingIntoBeam = neighborPosAndState.state().is(BwtBlocks.DETECTOR.get()) && neighborPosAndState.state().getValue(DetectorBlock.FACING).equals(direction.getOpposite());
                 if (detectorFacingIntoBeam || (facingIntoNeighbor && terminusModified)) {
                     level.neighborChanged(neighborPosAndState.state(), neighborPosAndState.pos(), newState.getBlock(), targetPos, false);
                 }
@@ -161,8 +161,8 @@ public class LensBeamHelper {
                 .map(pos::relative)
                 .map(level::getBlockState)
                 .anyMatch(blockState -> !blockState.is(BlockTags.AIR)
-                        && !blockState.is(BwtBlocks.lensBeamGlassBlock)
-                        && !blockState.is(BwtBlocks.lensBeamGlassBlock.glassBlock));
+                        && !blockState.is(BwtBlocks.LENS_BEAM_GLASS.get())
+                        && !blockState.is(BwtBlocks.LENS_BEAM_GLASS.get().glassBlock));
     }
 
     public static BlockState setTerminus(Level level, BlockPos pos, BlockState state, boolean terminus) {
@@ -174,7 +174,7 @@ public class LensBeamHelper {
     }
 
     public static boolean isValidInputBeamOrLens(BlockState neighborState, Direction directionToThisBlock) {
-        return (neighborState.is(BwtBlocks.lensBlock) && neighborState.getValue(LensBlock.FACING).equals(directionToThisBlock) && neighborState.getValue(LensBlock.LIT))
+        return (neighborState.is(BwtBlocks.LENS.get()) && neighborState.getValue(LensBlock.FACING).equals(directionToThisBlock) && neighborState.getValue(LensBlock.LIT))
                 || (neighborState.getBlock() instanceof LensBeamBlock && neighborState.getValue(LensBeamBlock.FACING_PROPERTIES.get(directionToThisBlock)));
     }
 

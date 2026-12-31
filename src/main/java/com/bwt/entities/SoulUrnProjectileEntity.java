@@ -23,11 +23,11 @@ public class SoulUrnProjectileEntity extends ThrowableItemProjectile {
     }
 
     public SoulUrnProjectileEntity(Level level, LivingEntity owner) {
-        super(BwtEntities.soulUrnProjectileEntity, owner, level);
+        super(BwtEntities.SOUL_URN_PROJECTILE.get(), owner, level);
     }
 
     public SoulUrnProjectileEntity(Level level, double x, double y, double z) {
-        super(BwtEntities.soulUrnProjectileEntity, x, y, z, level);
+        super(BwtEntities.SOUL_URN_PROJECTILE.get(), x, y, z, level);
     }
 
     @Override
@@ -80,6 +80,6 @@ public class SoulUrnProjectileEntity extends ThrowableItemProjectile {
 
     @Override
     protected Item getDefaultItem() {
-        return BwtItems.soulUrnItem;
+        return BwtItems.SOUL_URN.get();
     }
 }

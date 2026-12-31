@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CauldronBlockEntity extends AbstractCookingPotBlockEntity {
     public CauldronBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.cauldronBlockEntity, BwtRecipes.CAULDRON_RECIPE_TYPE, BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE, pos, state);
+        super(BwtBlockEntities.CAULDRON.get(), BwtRecipes.CAULDRON_RECIPE_TYPE.get(), BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE.get(), pos, state);
     }
 
     @Override

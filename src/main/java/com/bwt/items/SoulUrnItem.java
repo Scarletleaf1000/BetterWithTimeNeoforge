@@ -29,7 +29,7 @@ public class SoulUrnItem extends Item implements ProjectileItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
         level.playSound(
-                null, user.getX(), user.getY(), user.getZ(), BwtSoundEvents.SOUL_URN_THROW, SoundSource.PLAYERS, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F)
+                null, user.getX(), user.getY(), user.getZ(), BwtSoundEvents.SOUL_URN_THROW.get(), SoundSource.PLAYERS, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F)
         );
         if (!level.isClientSide) {
             SoulUrnProjectileEntity soulUrnProjectileEntity = new SoulUrnProjectileEntity(level, user);

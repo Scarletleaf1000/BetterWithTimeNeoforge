@@ -37,13 +37,13 @@ public class KilnRecipeGenerator extends FabricRecipeProvider {
         // Charcoal
         KilnRecipe.JsonBuilder.create(BlockTags.LOGS).drops(Items.CHARCOAL).save(exporter);
         // Pottery
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredDecoratedPotBlock).drops(Items.DECORATED_POT).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredDecoratedPotBlockWithSherds).drops(Items.DECORATED_POT).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredCrucibleBlock).drops(BwtBlocks.crucibleBlock).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredPlanterBlock).drops(BwtBlocks.planterBlock).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredVaseBlock).drops(BwtBlocks.vaseBlocks.get(DyeColor.WHITE)).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredUrnBlock).drops(BwtBlocks.urnBlock).markDefault().save(exporter);
-        KilnRecipe.JsonBuilder.create(BwtBlocks.unfiredFlowerPotBlock).drops(Items.FLOWER_POT).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_DECORATED_POT.get()).drops(Items.DECORATED_POT).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get()).drops(Items.DECORATED_POT).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_CRUCIBLE.get()).drops(BwtBlocks.CRUCIBLE.get()).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_PLANTER.get()).drops(BwtBlocks.PLANTER.get()).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_VASE.get()).drops(BwtBlocks.vaseBlocks.get(DyeColor.WHITE)).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_URN.get()).drops(BwtBlocks.URN.get()).markDefault().save(exporter);
+        KilnRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_FLOWER_POT.get()).drops(Items.FLOWER_POT).markDefault().save(exporter);
 
         // Terracotta
         KilnRecipe.JsonBuilder.create(Blocks.CLAY).drops(Blocks.TERRACOTTA).save(exporter);

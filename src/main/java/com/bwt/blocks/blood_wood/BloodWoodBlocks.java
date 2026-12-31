@@ -3,21 +3,17 @@ package com.bwt.blocks.blood_wood;
 import com.bwt.blocks.*;
 import com.bwt.features.BwtConfiguredFeatures;
 import com.bwt.utils.Id;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -31,103 +27,112 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.ArrayList;
 import java.util.Optional;
 
 public class BloodWoodBlocks {
-    public BlockSetType blockSetType;
-    public WoodType woodType;
-    public BlockFamily blockFamily;
+    public static final BlockSetType BLOCK_SET_TYPE = BlockSetType.register(new BlockSetType(Id.of("blood_wood").toString()));
+    public static final WoodType WOOD_TYPE = WoodType.register(new WoodType(Id.of("blood_wood").toString(), BLOCK_SET_TYPE));
 
-    public Block logBlock;
-    public Block strippedLogBlock;
-    public Block woodBlock;
-    public Block strippedWoodBlock;
-    public Block leavesBlock;
-    public Block saplingBlock;
-    public BlockItem saplingItem;
-    public Block pottedSaplingBlock;
+    public static final DeferredBlock<Block> LOG = BwtBlocks.BLOCKS.register("blood_wood_log", () -> new BloodWoodLogBlock(BlockBehaviour.Properties.of()
+            .mapColor(state -> state.getValue(BloodWoodLogBlock.AXIS) == Direction.Axis.Y ? MapColor.CRIMSON_HYPHAE : MapColor.QUARTZ)
+            .instrument(NoteBlockInstrument.BASS)
+            .strength(2.0f)
+            .sound(SoundType.STEM)
+            .ignitedByLava()
+    ));
+    public static final DeferredBlock<Block> STRIPPED_LOG = BwtBlocks.BLOCKS.register("stripped_blood_wood_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+            .mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.CRIMSON_HYPHAE : MapColor.QUARTZ)
+            .instrument(NoteBlockInstrument.BASS)
+            .strength(2.0f)
+            .sound(SoundType.STEM)
+            .ignitedByLava()
+    ));
+    public static final DeferredBlock<Block> WOOD = BwtBlocks.BLOCKS.register("blood_wood_wood", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE)));
+    public static final DeferredBlock<Block> STRIPPED_WOOD = BwtBlocks.BLOCKS.register("stripped_blood_wood", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE)));
+    public static final DeferredBlock<Block> LEAVES = BwtBlocks.BLOCKS.register("blood_wood_leaves", () -> new BloodWoodLeavesBlock(
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2F)
+                    .randomTicks()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn(Blocks::ocelotOrParrot)
+                    .isSuffocating(Blocks::never)
+                    .isViewBlocking(Blocks::never)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isRedstoneConductor(Blocks::never)
+    ));
+    public static final DeferredBlock<Block> SAPLING = BwtBlocks.BLOCKS.register("blood_wood_sapling", () -> new BloodWoodSaplingBlock(
+            new TreeGrower(
+                    Id.of("blood_wood").toString(),
+                    Optional.empty(),
+                    Optional.of(BwtConfiguredFeatures.BLOOD_WOOD_KEY),
+                    Optional.empty()
+            ),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_RED)
+    ));
+    public static final DeferredBlock<Block> POTTED_SAPLING = BwtBlocks.BLOCKS.register("potted_blood_wood_sapling", () -> new FlowerPotBlock(
+            SAPLING.get(),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING)
+    ));
+    public static final DeferredBlock<Block> PLANKS = BwtBlocks.BLOCKS.register("blood_wood_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_PLANKS)));
+    public static final DeferredBlock<Block> BUTTON = BwtBlocks.BLOCKS.register("blood_wood_button", () -> new ButtonBlock(BLOCK_SET_TYPE, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_BUTTON)));
+    public static final DeferredBlock<Block> FENCE = BwtBlocks.BLOCKS.register("blood_wood_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_FENCE)));
+    public static final DeferredBlock<Block> FENCE_GATE = BwtBlocks.BLOCKS.register("blood_wood_fence_gate", () -> new FenceGateBlock(WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_FENCE_GATE)));
+    public static final DeferredBlock<Block> PRESSURE_PLATE = BwtBlocks.BLOCKS.register("blood_wood_pressure_plate", () -> new PressurePlateBlock(BLOCK_SET_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_PRESSURE_PLATE)));
+    public static final DeferredBlock<Block> SLAB = BwtBlocks.BLOCKS.register("blood_wood_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SLAB)));
+    public static final DeferredBlock<Block> STAIRS = BwtBlocks.BLOCKS.register("blood_wood_stairs", () -> new StairBlock(PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_STAIRS)));
+    public static final DeferredBlock<Block> DOOR = BwtBlocks.BLOCKS.register("blood_wood_door", () -> new DoorBlock(BLOCK_SET_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_DOOR)));
+    public static final DeferredBlock<Block> TRAPDOOR = BwtBlocks.BLOCKS.register("blood_wood_trapdoor", () -> new TrapDoorBlock(BLOCK_SET_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_TRAPDOOR)));
 
-    public Block planksBlock;
-    public Block buttonBlock;
-    public Block fenceBlock;
-    public Block fenceGateBlock;
-    public Block pressurePlateBlock;
-    public Block slabBlock;
-    public Block stairsBlock;
-    public Block doorBlock;
-    public Block trapdoorBlock;
+    public static final DeferredItem<BlockItem> LOG_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(LOG);
+    public static final DeferredItem<BlockItem> STRIPPED_LOG_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(STRIPPED_LOG);
+    public static final DeferredItem<BlockItem> WOOD_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(WOOD);
+    public static final DeferredItem<BlockItem> STRIPPED_WOOD_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(STRIPPED_WOOD);
+    public static final DeferredItem<BlockItem> LEAVES_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(LEAVES);
+    public static final DeferredItem<BlockItem> SAPLING_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(SAPLING);
+    public static final DeferredItem<BlockItem> PLANKS_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(PLANKS);
+    public static final DeferredItem<BlockItem> BUTTON_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(BUTTON);
+    public static final DeferredItem<BlockItem> FENCE_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(FENCE);
+    public static final DeferredItem<BlockItem> FENCE_GATE_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(FENCE_GATE);
+    public static final DeferredItem<BlockItem> PRESSURE_PLATE_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(PRESSURE_PLATE);
+    public static final DeferredItem<BlockItem> SLAB_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(SLAB);
+    public static final DeferredItem<BlockItem> STAIRS_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(STAIRS);
+    public static final DeferredItem<BlockItem> DOOR_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(DOOR);
+    public static final DeferredItem<BlockItem> TRAPDOOR_ITEM = BwtBlocks.BLOCK_ITEMS.registerSimpleBlockItem(TRAPDOOR);
 
-    public SidingBlock sidingBlock;
-    public MouldingBlock mouldingBlock;
-    public CornerBlock cornerBlock;
-    public PedestalBlock pedestalBlock;
-    public ColumnBlock columnBlock;
-    public TableBlock tableBlock;
+    // Built after registration in commonSetup
+    public static BlockFamily blockFamily;
 
+    // Blood wood mini blocks, assigned after registration in commonSetup
+    public static SidingBlock sidingBlock;
+    public static MouldingBlock mouldingBlock;
+    public static CornerBlock cornerBlock;
+    public static PedestalBlock pedestalBlock;
+    public static ColumnBlock columnBlock;
+    public static TableBlock tableBlock;
 
-    public BloodWoodBlocks initialize() {
-        blockSetType = BlockSetTypeBuilder.copyOf(BlockSetType.CRIMSON).register(Id.of("blood_wood"));
-        woodType = WoodTypeBuilder.copyOf(WoodType.CRIMSON).register(Id.of("blood_wood"), blockSetType);
-
-        logBlock = new BloodWoodLogBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(BloodWoodLogBlock.AXIS) == Direction.Axis.Y ? MapColor.CRIMSON_HYPHAE : MapColor.QUARTZ).instrument(NoteBlockInstrument.BASS).strength(2.0f).sound(SoundType.STEM).ignitedByLava());
-        strippedLogBlock = Blocks.log(MapColor.CRIMSON_HYPHAE, MapColor.QUARTZ, SoundType.STEM);
-        woodBlock = new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE));
-        strippedWoodBlock = new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE));
-
-        leavesBlock = new BloodWoodLeavesBlock(
-                BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.PLANT)
-                        .strength(0.2F)
-                        .randomTicks()
-                        .sound(SoundType.GRASS)
-                        .noOcclusion()
-                        .isValidSpawn(Blocks::ocelotOrParrot)
-                        .isSuffocating(Blocks::never)
-                        .isViewBlocking(Blocks::never)
-                        .ignitedByLava()
-                        .pushReaction(PushReaction.DESTROY)
-                        .isRedstoneConductor(Blocks::never)
-        );
-        saplingBlock = new BloodWoodSaplingBlock(
-                new TreeGrower(
-                        Id.of("blood_wood").toString(),
-                        Optional.empty(),
-                        Optional.of(BwtConfiguredFeatures.BLOOD_WOOD_KEY),
-                        Optional.empty()
-                ),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_RED)
-        );
-        saplingItem = new BlockItem(saplingBlock, new Item.Properties());
-        pottedSaplingBlock = Blocks.flowerPot(saplingBlock);
-
-        planksBlock = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_PLANKS));
-        buttonBlock = Blocks.woodenButton(blockSetType);
-        fenceBlock = new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_FENCE));
-        fenceGateBlock = new FenceGateBlock(woodType, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_FENCE_GATE));
-        pressurePlateBlock = new PressurePlateBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_PRESSURE_PLATE));
-        slabBlock = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SLAB));
-        stairsBlock = new StairBlock(planksBlock.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_STAIRS));
-        doorBlock = new DoorBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_DOOR));
-        trapdoorBlock = new TrapDoorBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_TRAPDOOR));
-
-        blockFamily = BlockFamilies.familyBuilder(planksBlock)
-                .button(buttonBlock)
-                .fence(fenceBlock)
-                .fenceGate(fenceGateBlock)
-                .pressurePlate(pressurePlateBlock)
-                .slab(slabBlock)
-                .stairs(stairsBlock)
-                .door(doorBlock)
-                .trapdoor(trapdoorBlock)
+    public static void commonSetup() {
+        blockFamily = BlockFamilies.familyBuilder(PLANKS.get())
+                .button(BUTTON.get())
+                .fence(FENCE.get())
+                .fenceGate(FENCE_GATE.get())
+                .pressurePlate(PRESSURE_PLATE.get())
+                .slab(SLAB.get())
+                .stairs(STAIRS.get())
+                .door(DOOR.get())
+                .trapdoor(TRAPDOOR.get())
                 .recipeGroupPrefix("wooden")
                 .recipeUnlockedBy("has_planks")
                 .getFamily();
-        return this;
     }
 
-    public void initializeMiniBlocks(
+    public static void initializeMiniBlocks(
             ArrayList<SidingBlock> sidingBlocks,
             ArrayList<MouldingBlock> mouldingBlocks,
             ArrayList<CornerBlock> cornerBlocks,
@@ -135,45 +140,11 @@ public class BloodWoodBlocks {
             ArrayList<PedestalBlock> pedestalBlocks,
             ArrayList<TableBlock> tableBlocks
     ) {
-        this.sidingBlock = sidingBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-        this.mouldingBlock = mouldingBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-        this.cornerBlock = cornerBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-        this.pedestalBlock = pedestalBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-        this.columnBlock = columnBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-        this.tableBlock = tableBlocks.stream().filter(block -> block.fullBlock.equals(this.planksBlock)).findFirst().orElse(null);
-    }
-
-    public void register() {
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_log"), logBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_log"), new BlockItem(logBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("stripped_blood_wood_log"), strippedLogBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("stripped_blood_wood_log"), new BlockItem(strippedLogBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_wood"), woodBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_wood"), new BlockItem(woodBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("stripped_blood_wood"), strippedWoodBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("stripped_blood_wood"), new BlockItem(strippedWoodBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_leaves"), leavesBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_leaves"), new BlockItem(leavesBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_sapling"), saplingBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_sapling"), saplingItem);
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("potted_blood_wood_sapling"), pottedSaplingBlock);
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_planks"), planksBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_planks"), new BlockItem(planksBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_button"), buttonBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_button"), new BlockItem(buttonBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_fence"), fenceBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_fence"), new BlockItem(fenceBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_fence_gate"), fenceGateBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_fence_gate"), new BlockItem(fenceGateBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_pressure_plate"), pressurePlateBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_pressure_plate"), new BlockItem(pressurePlateBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_slab"), slabBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_slab"), new BlockItem(slabBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_stairs"), stairsBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_stairs"), new BlockItem(stairsBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_door"), doorBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_door"), new BlockItem(doorBlock, new Item.Properties()));
-        Registry.register(BuiltInRegistries.BLOCK, Id.of("blood_wood_trapdoor"), trapdoorBlock);
-        Registry.register(BuiltInRegistries.ITEM, Id.of("blood_wood_trapdoor"), new BlockItem(trapdoorBlock, new Item.Properties()));
+        sidingBlock = sidingBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
+        mouldingBlock = mouldingBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
+        cornerBlock = cornerBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
+        pedestalBlock = pedestalBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
+        columnBlock = columnBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
+        tableBlock = tableBlocks.stream().filter(block -> block.fullBlock.equals(PLANKS.get())).findFirst().orElse(null);
     }
 }

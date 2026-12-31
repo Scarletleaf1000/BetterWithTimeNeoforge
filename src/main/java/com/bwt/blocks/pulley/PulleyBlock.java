@@ -99,7 +99,7 @@ public class PulleyBlock extends BaseEntityBlock implements MechPowerBlockBase {
 
     @Nullable
     protected static <A extends BlockEntity> BlockEntityTicker<A> validateTicker(Level level, BlockEntityType<A> givenType) {
-        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.pulleyBlockEntity, PulleyBlockEntity::tick);
+        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.PULLEY.get(), PulleyBlockEntity::tick);
     }
 
     @Nullable
@@ -133,7 +133,7 @@ public class PulleyBlock extends BaseEntityBlock implements MechPowerBlockBase {
 
     public void updatePowerTransfer(Level level, BlockState blockState, BlockPos pos) {
         BlockState updatedState = getPowerStates(blockState, level, pos);
-        level.getBlockEntity(pos, BwtBlockEntities.pulleyBlockEntity).ifPresent(pulleyBlockEntity -> pulleyBlockEntity.mechPower = updatedState.getValue(MECH_POWERED) ? 1 : 0);
+        level.getBlockEntity(pos, BwtBlockEntities.PULLEY.get()).ifPresent(pulleyBlockEntity -> pulleyBlockEntity.mechPower = updatedState.getValue(MECH_POWERED) ? 1 : 0);
         level.setBlockAndUpdate(pos, updatedState);
     }
 
@@ -143,7 +143,7 @@ public class PulleyBlock extends BaseEntityBlock implements MechPowerBlockBase {
     }
 
     private void playMechSound(Level level, BlockPos pos) {
-        level.playLocalSound(pos, BwtSoundEvents.MECH_BANG, SoundSource.BLOCKS, 0.125f,  1.25F, false);
+        level.playLocalSound(pos, BwtSoundEvents.MECH_BANG.get(), SoundSource.BLOCKS, 0.125f,  1.25F, false);
     }
 
     private void emitParticles(Level level, BlockPos pos, RandomSource random) {

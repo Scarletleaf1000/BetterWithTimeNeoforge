@@ -77,7 +77,7 @@ public class BuddyBlock extends SimpleFacingBlock implements RotateWithEmptyHand
         if (!powered) {
             // schedule another update to turn the block off
             level.scheduleTick(pos, this, tickRate);
-            level.playSound(null, pos, BwtSoundEvents.BUDDY_CLICK,
+            level.playSound(null, pos, BwtSoundEvents.BUDDY_CLICK.get(),
                     SoundSource.BLOCKS, 0.5F, 2F);
         }
 

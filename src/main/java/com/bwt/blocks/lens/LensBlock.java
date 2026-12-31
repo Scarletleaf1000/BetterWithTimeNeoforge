@@ -105,7 +105,7 @@ public class LensBlock extends SimpleFacingBlock implements RotateWithEmptyHand 
 
         BlockState targetState = level.getBlockState(pos.relative(targetFacing));
 
-        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.lensBeamBlock)) {
+        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.LENS_BEAM.get())) {
             return false;
         }
         if (targetState.is(this)) {
@@ -124,7 +124,7 @@ public class LensBlock extends SimpleFacingBlock implements RotateWithEmptyHand 
     private boolean isDirectlyFacingBlockDetector(Level level, BlockPos pos, BlockState state) {
         Direction facing = state.getValue(FACING);
         BlockPosAndState targetPosAndState = BlockPosAndState.of(level, pos.relative(facing));
-        if (!targetPosAndState.state().is(BwtBlocks.detectorBlock)) {
+        if (!targetPosAndState.state().is(BwtBlocks.DETECTOR.get())) {
             return false;
         }
         return targetPosAndState.state().getValue(DetectorBlock.FACING) == facing.getOpposite();

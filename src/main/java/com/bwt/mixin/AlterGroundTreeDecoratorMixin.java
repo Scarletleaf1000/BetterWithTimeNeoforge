@@ -42,7 +42,7 @@ public abstract class AlterGroundTreeDecoratorMixin {
             }
 
             if (isSoilSlab(generator.level(), blockPos)) {
-                generator.setBlock(blockPos, BwtBlocks.podzolSlabBlock.defaultBlockState());
+                generator.setBlock(blockPos, BwtBlocks.PODZOL_SLAB.get().defaultBlockState());
                 break;
             }
 

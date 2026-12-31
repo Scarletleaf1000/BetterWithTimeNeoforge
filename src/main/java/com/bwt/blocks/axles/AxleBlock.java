@@ -111,9 +111,9 @@ public class AxleBlock extends RotatedPillarBlock implements AxlePowerLevelGette
 
     public void breakAxle(Level level, BlockPos pos) {
         level.removeBlock(pos, false);
-        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE, SoundSource.BLOCKS, 0.5f, 1);
+        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE.get(), SoundSource.BLOCKS, 0.5f, 1);
         popResource(level, pos, Items.STICK.getDefaultInstance());
-        popResource(level, pos, BwtItems.hempFiberItem.getDefaultInstance());
+        popResource(level, pos, BwtItems.HEMP_FIBER.get().getDefaultInstance());
     }
 
     public void updatePowerStates(BlockState state, Level level, BlockPos pos) {

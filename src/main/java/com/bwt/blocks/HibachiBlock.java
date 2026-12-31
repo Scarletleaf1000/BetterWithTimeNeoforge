@@ -56,8 +56,8 @@ public class HibachiBlock extends Block {
         if (lit) {
             BlockState aboveState = level.getBlockState(pos.above());
             if (!aboveState.is(BlockTags.FIRE)) {
-                if (aboveState.is(BlockTags.AIR) || BwtBlocks.stokedFireBlock.canBurn(aboveState)) {
-                    level.playSound(null, pos, BwtSoundEvents.HIBACHI_IGNITE,
+                if (aboveState.is(BlockTags.AIR) || BwtBlocks.STOKED_FIRE.get().canBurn(aboveState)) {
+                    level.playSound(null, pos, BwtSoundEvents.HIBACHI_IGNITE.get(),
                             SoundSource.BLOCKS, 1F, level.random.nextFloat() * 0.4F + 1F);
                     level.setBlockAndUpdate(pos.above(), Blocks.FIRE.defaultBlockState());
                 } else {

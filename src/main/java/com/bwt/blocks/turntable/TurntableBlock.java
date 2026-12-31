@@ -74,7 +74,7 @@ public class TurntableBlock extends BaseEntityBlock implements MechPowerBlockBas
             return InteractionResult.PASS;
         }
         level.setBlockAndUpdate(pos, state.setValue(TICK_SETTING, (state.getValue(TICK_SETTING) + 1) % 4));
-        level.playSound(null, pos, BwtSoundEvents.TURNTABLE_SETTING_CLICK,
+        level.playSound(null, pos, BwtSoundEvents.TURNTABLE_SETTING_CLICK.get(),
                 SoundSource.BLOCKS, 0.25f, 1);
         return InteractionResult.SUCCESS;
     }
@@ -123,7 +123,7 @@ public class TurntableBlock extends BaseEntityBlock implements MechPowerBlockBas
 
     @Nullable
     protected static <A extends BlockEntity> BlockEntityTicker<A> validateTicker(Level level, BlockEntityType<A> givenType) {
-        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.turntableBlockEntity, TurntableBlockEntity::tick);
+        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.TURNTABLE.get(), TurntableBlockEntity::tick);
     }
 
     @Nullable

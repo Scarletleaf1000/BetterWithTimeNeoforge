@@ -15,6 +15,6 @@ public class CrucibleScreenHandler extends AbstractCookingPotScreenHandler {
     }
 
     public CrucibleScreenHandler(int syncId, Inventory playerInventory, Container inventory, ContainerData propertyDelegate, AbstractCookingPotData cookingPotData) {
-        super(BetterWithTime.crucibleScreenHandler, syncId, playerInventory, inventory, propertyDelegate, cookingPotData);
+        super(BetterWithTime.CRUCIBLE_MENU.get(), syncId, playerInventory, inventory, propertyDelegate, cookingPotData);
     }
 }

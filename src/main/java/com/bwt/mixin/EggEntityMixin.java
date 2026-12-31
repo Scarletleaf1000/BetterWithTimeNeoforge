@@ -48,7 +48,7 @@ public abstract class EggEntityMixin extends ThrowableItemProjectile {
     @Inject(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/ThrownEgg;discard()V"))
     public void bwt$spawnRawEgg(HitResult hitResult, CallbackInfo ci) {
         if (!this.chickenSpawned) {
-            level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(BwtItems.rawEggItem)));
+            level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(BwtItems.RAW_EGG.get())));
         }
     }
 }

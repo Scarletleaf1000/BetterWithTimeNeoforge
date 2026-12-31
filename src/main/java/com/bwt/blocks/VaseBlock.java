@@ -1,13 +1,9 @@
 package com.bwt.blocks;
 
-import com.bwt.utils.Id;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -26,17 +22,19 @@ public class VaseBlock extends Block {
         this.dyeColor = color;
     }
 
-    public static void registerColors(HashMap<DyeColor, VaseBlock> vaseBlocks) {
+    public static void registerColors(DeferredRegister.Blocks blocks, DeferredRegister.Items items, HashMap<DyeColor, VaseBlock> vaseBlocks) {
         Arrays.stream(DyeColor.values()).forEach(dyeColor -> {
-            VaseBlock vaseBlock = new VaseBlock(dyeColor, Properties.of()
-                    .noOcclusion()
-                    .isRedstoneConductor(Blocks::never)
-                    .sound(SoundType.GLASS)
-                    .destroyTime(0f)
-            );
-            vaseBlocks.put(dyeColor, vaseBlock);
-            Registry.register(BuiltInRegistries.BLOCK, Id.of("vase_" + dyeColor.getName()), vaseBlock);
-            Registry.register(BuiltInRegistries.ITEM, Id.of("vase_" + dyeColor.getName()), new BlockItem(vaseBlock, new Item.Properties()));
+            var vase = blocks.register("vase_" + dyeColor.getName(), () -> {
+                VaseBlock vaseBlock = new VaseBlock(dyeColor, Properties.of()
+                        .noOcclusion()
+                        .isRedstoneConductor(Blocks::never)
+                        .sound(SoundType.GLASS)
+                        .destroyTime(0f)
+                );
+                vaseBlocks.put(dyeColor, vaseBlock);
+                return vaseBlock;
+            });
+            items.registerSimpleBlockItem(vase);
         });
     }
 

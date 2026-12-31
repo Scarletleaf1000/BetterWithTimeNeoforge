@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class RopeItem extends BlockItem {
     public RopeItem(Item.Properties settings) {
-        super(BwtBlocks.ropeBlock, settings);
+        super(BwtBlocks.ROPE.get(), settings);
     }
 
     @Override
@@ -30,9 +30,9 @@ public class RopeItem extends BlockItem {
         Direction anchorFacing;
         // rope can only be attached to anchors or other ropes
         if (
-            state.is(BwtBlocks.ropeBlock)
+            state.is(BwtBlocks.ROPE.get())
             || (
-                state.is(BwtBlocks.anchorBlock)
+                state.is(BwtBlocks.ANCHOR.get())
                 && !(anchorFacing = state.getValue(AnchorBlock.FACING)).equals(Direction.UP)
                 && !placementContext.getClickedFace().equals(anchorFacing.getOpposite())
             )
@@ -40,7 +40,7 @@ public class RopeItem extends BlockItem {
             do {
                 mutablePos.move(Direction.DOWN);
                 placementContext = BlockPlaceContext.at(placementContext, mutablePos, Direction.DOWN);
-            } while (level.getBlockState(mutablePos).is(BwtBlocks.ropeBlock) && mutablePos.getY() > level.getMinBuildHeight());
+            } while (level.getBlockState(mutablePos).is(BwtBlocks.ROPE.get()) && mutablePos.getY() > level.getMinBuildHeight());
 
             return this.place(placementContext);
         }

@@ -38,7 +38,7 @@ public class EntityLootTableGenerator extends SimpleFabricLootTableProvider {
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0f))
-                                .add(LootItem.lootTableItem(BwtItems.rottedArrowItem)
+                                .add(LootItem.lootTableItem(BwtItems.ROTTED_ARROW.get())
                                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0f, 2.0f)))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup.join(), UniformGenerator.between(0.0f, 1.0f)))
                                 )

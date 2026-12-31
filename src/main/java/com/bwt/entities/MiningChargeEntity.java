@@ -45,7 +45,7 @@ public class MiningChargeEntity extends Entity implements TraceableEntity {
     }
 
     public MiningChargeEntity(Level level, Vec3 position, BlockState state, @Nullable LivingEntity igniter) {
-        this(BwtEntities.miningChargeEntity, level);
+        this(BwtEntities.MINING_CHARGE.get(), level);
         this.setFuse(DEFAULT_FUSE);
         this.setBlockState(state);
         this.xo = position.x;
@@ -59,7 +59,7 @@ public class MiningChargeEntity extends Entity implements TraceableEntity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(FUSE, 80);
-        builder.define(BLOCK_STATE, BwtBlocks.miningChargeBlock.defaultBlockState());
+        builder.define(BLOCK_STATE, BwtBlocks.MINING_CHARGE.get().defaultBlockState());
     }
 
     protected void setFacing(Direction direction) {

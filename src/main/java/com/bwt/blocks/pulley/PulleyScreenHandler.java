@@ -22,7 +22,7 @@ public class PulleyScreenHandler extends AbstractContainerMenu {
     }
 
     public PulleyScreenHandler(int syncId, Inventory playerInventory, Container inventory, ContainerData propertyDelegate) {
-        super(BetterWithTime.pulleyScreenHandler, syncId);
+        super(BetterWithTime.PULLEY_MENU.get(), syncId);
         checkContainerSize(inventory, SIZE);
         this.inventory = inventory;
         this.propertyDelegate = propertyDelegate;
@@ -77,7 +77,7 @@ public class PulleyScreenHandler extends AbstractContainerMenu {
 
     @Override
     public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
-        return stack.is(BwtItems.ropeItem);
+        return stack.is(BwtItems.ROPE.get());
     }
 
     public boolean isMechPowered() {

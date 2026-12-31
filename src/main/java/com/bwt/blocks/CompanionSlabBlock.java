@@ -27,7 +27,7 @@ public class CompanionSlabBlock extends SlabBlock {
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         if (ctx.getLevel().getBlockState(ctx.getClickedPos()).is(this)) {
-            return BwtBlocks.companionCubeBlock.defaultBlockState();
+            return BwtBlocks.COMPANION_CUBE.get().defaultBlockState();
         }
         return super.getStateForPlacement(ctx);
     }

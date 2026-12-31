@@ -79,7 +79,7 @@ public class EmiTurntableRecipe implements EmiRecipe {
 
         widgets.addSlot(this.ingredient, x, y);
         x = 20;
-        widgets.addSlot(EmiStack.of(BwtBlocks.turntableBlock), x, y).drawBack(false);
+        widgets.addSlot(EmiStack.of(BwtBlocks.TURNTABLE.get()), x, y).drawBack(false);
         x = 20 * 2;
 
         List<EmiStack> outputs = new ArrayList<>();

@@ -40,13 +40,13 @@ public class VanillaRecipeGenerator extends FabricRecipeProvider {
         // Bread is a separate recipe that doesn't overwrite anything, so it goes in BWT namespace
         // There's a DisabledRecipe for the vanilla bread recipe that can be toggled independently of this
         SimpleCookingRecipeBuilder.smelting(
-                Ingredient.of(BwtItems.flourItem),
+                Ingredient.of(BwtItems.FLOUR.get()),
                 RecipeCategory.FOOD,
                 Items.BREAD,
                 0.35f,
                 200
         )
-                .unlockedBy(RecipeProvider.getHasName(BwtItems.flourItem), RecipeProvider.has(BwtItems.flourItem))
+                .unlockedBy(RecipeProvider.getHasName(BwtItems.FLOUR.get()), RecipeProvider.has(BwtItems.FLOUR.get()))
                 .save(exporter, Id.of(BuiltInRegistries.ITEM.getKey(Items.BREAD).getPath()));
 
         // Hopper recipe is getting overridden here via a disabled recipe + BWT recipe

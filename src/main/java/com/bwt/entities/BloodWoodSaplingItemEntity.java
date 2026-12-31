@@ -22,7 +22,7 @@ public class BloodWoodSaplingItemEntity extends ItemEntity {
         BlockPos belowPos = mainSupportingBlockPos.get();
         if (level().getBlockState(belowPos.above()).is(BlockTags.AIR) && level().getBlockState(belowPos).is(BwtBlockTags.BLOOD_WOOD_PLANTABLE_ON)) {
             this.discard();
-            level().setBlockAndUpdate(belowPos.above(), BwtBlocks.bloodWoodBlocks.saplingBlock.defaultBlockState());
+            level().setBlockAndUpdate(belowPos.above(), BloodWoodBlocks.SAPLING.get().defaultBlockState());
         }
     }
 }

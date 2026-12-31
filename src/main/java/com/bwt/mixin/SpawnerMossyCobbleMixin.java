@@ -62,7 +62,7 @@ public class SpawnerMossyCobbleMixin {
         }
         MobSpawnerConversionRecipeInput recipeInput = new MobSpawnerConversionRecipeInput(blockState.getBlock());
         Optional<MobSpawnerConversionRecipe> recipe = level.getRecipeManager().getRecipeFor(
-                BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_TYPE,
+                BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);

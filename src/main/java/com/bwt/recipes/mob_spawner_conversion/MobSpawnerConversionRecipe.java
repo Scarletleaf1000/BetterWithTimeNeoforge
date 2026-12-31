@@ -51,7 +51,7 @@ public class MobSpawnerConversionRecipe implements Recipe<MobSpawnerConversionRe
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_SERIALIZER;
+        return BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -79,7 +79,7 @@ public class MobSpawnerConversionRecipe implements Recipe<MobSpawnerConversionRe
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_TYPE;
+        return BwtRecipes.MOB_SPAWNER_CONVERSION_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

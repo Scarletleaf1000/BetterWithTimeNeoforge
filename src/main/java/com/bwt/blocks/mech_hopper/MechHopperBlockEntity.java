@@ -110,7 +110,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
     };
 
     public MechHopperBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.mechHopperBlockEntity, pos, state);
+        super(BwtBlockEntities.MECH_HOPPER.get(), pos, state);
     }
 
     @Override
@@ -164,7 +164,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, MechHopperBlockEntity blockEntity) {
-        if (level.isClientSide || !state.is(BwtBlocks.hopperBlock)) {
+        if (level.isClientSide || !state.is(BwtBlocks.HOPPER.get())) {
             return;
         }
 
@@ -210,7 +210,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
 
         SoulBottlingRecipeInput recipeInput = new SoulBottlingRecipeInput(blockBelowState.getBlock());
         Optional<SoulBottlingRecipe> optionalRecipe = level.getRecipeManager().getRecipeFor(
-                BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE,
+                BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);
@@ -337,7 +337,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
             return Optional.empty();
         }
         return level.getRecipeManager().getRecipeFor(
-                BwtRecipes.HOPPER_FILTER_RECIPE_TYPE,
+                BwtRecipes.HOPPER_FILTER_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);
@@ -426,7 +426,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
             this.soulCount = Math.min(newSoulCount, SOUL_STORAGE_LIMIT);
             this.setChanged();
             // Play ghast noise
-            level.playSound(null, this.worldPosition, BwtSoundEvents.SOUL_CONVERSION, SoundSource.BLOCKS, 1f, 1.5f);
+            level.playSound(null, this.worldPosition, BwtSoundEvents.SOUL_CONVERSION.get(), SoundSource.BLOCKS, 1f, 1.5f);
         }
     }
 

@@ -73,7 +73,7 @@ public class MillStoneBlockEntity extends BlockEntity implements MenuProvider, C
     };
 
     public MillStoneBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.millStoneBlockEntity, pos, state);
+        super(BwtBlockEntities.MILL_STONE.get(), pos, state);
     }
 
     private void playSound(Level level, BlockPos pos, InventoryStatus status) {
@@ -84,15 +84,15 @@ public class MillStoneBlockEntity extends BlockEntity implements MenuProvider, C
                     level.playSound(
                             null,
                             pos,
-                            BwtSoundEvents.MILL_STONE_IDLE,
+                            BwtSoundEvents.MILL_STONE_IDLE.get(),
                             SoundSource.BLOCKS,
                             1.5F + randomSource.nextFloat() * 0.1F,
                             1F
                     );
                 }
             }
-            case WORKING -> level.playSound(null, pos, BwtSoundEvents.MILL_STONE_GRIND, SoundSource.BLOCKS, 1.0F + randomSource.nextFloat() * 0.1F, 1.25F);
-            case GRINDING -> level.playSound(null, pos, BwtSoundEvents.MILL_STONE_INVALID, SoundSource.BLOCKS, 1.0F + randomSource.nextFloat() * 0.1F, 1F);
+            case WORKING -> level.playSound(null, pos, BwtSoundEvents.MILL_STONE_GRIND.get(), SoundSource.BLOCKS, 1.0F + randomSource.nextFloat() * 0.1F, 1.25F);
+            case GRINDING -> level.playSound(null, pos, BwtSoundEvents.MILL_STONE_INVALID.get(), SoundSource.BLOCKS, 1.0F + randomSource.nextFloat() * 0.1F, 1F);
         }
     }
 
@@ -104,11 +104,11 @@ public class MillStoneBlockEntity extends BlockEntity implements MenuProvider, C
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, MillStoneBlockEntity blockEntity) {
-        if (!state.is(BwtBlocks.millStoneBlock) || !state.getValue(MillStoneBlock.MECH_POWERED)) {
+        if (!state.is(BwtBlocks.MILL_STONE.get()) || !state.getValue(MillStoneBlock.MECH_POWERED)) {
             return;
         }
         MillStoneRecipeInput recipeInput = new MillStoneRecipeInput(blockEntity.inventory.getItems());
-        List<RecipeHolder<MillStoneRecipe>> matches = level.getRecipeManager().getRecipesFor(BwtRecipes.MILL_STONE_RECIPE_TYPE, recipeInput, level);
+        List<RecipeHolder<MillStoneRecipe>> matches = level.getRecipeManager().getRecipesFor(BwtRecipes.MILL_STONE_RECIPE_TYPE.get(), recipeInput, level);
         if (matches.isEmpty()) {
             if (blockEntity.isEmpty()) {
                 blockEntity.playSoundChance(level, pos, InventoryStatus.EMPTY);

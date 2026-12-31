@@ -42,11 +42,11 @@ public interface RotationProcessHelper {
         register(DiodeBlock.class, (level, pos, originalState, rotatedState, rotatingBlockEntity) -> {
             rotatedState = Block.updateFromNeighbourShapes(rotatedState, level, pos);
             setBlockStateWithForcedUpdates(level, pos, rotatedState);
-            rotatedState.handleNeighborChanged(level, pos, BwtBlocks.turntableBlock, pos.below(), true);
+            rotatedState.handleNeighborChanged(level, pos, BwtBlocks.TURNTABLE.get(), pos.below(), true);
         });
         register(DoorBlock.class, (level, pos, originalState, rotatedState, rotatingBlockEntity) -> {
             setBlockStateWithForcedUpdates(level, pos, rotatedState);
-            rotatedState.handleNeighborChanged(level, pos, BwtBlocks.turntableBlock, pos.below(), true);
+            rotatedState.handleNeighborChanged(level, pos, BwtBlocks.TURNTABLE.get(), pos.below(), true);
         });
     }
 
@@ -61,7 +61,7 @@ public interface RotationProcessHelper {
         if (rotatingBlockEntity != null) {
             level.setBlockEntity(rotatingBlockEntity);
         }
-        rotatedState.handleNeighborChanged(level, pos, BwtBlocks.turntableBlock, pos.below(), true);
+        rotatedState.handleNeighborChanged(level, pos, BwtBlocks.TURNTABLE.get(), pos.below(), true);
     }
 
     static void setBlockStateWithForcedUpdates(Level level, BlockPos pos, BlockState state) {

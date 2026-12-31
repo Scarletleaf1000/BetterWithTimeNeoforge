@@ -68,7 +68,7 @@ public interface BlockInhaleBehavior {
         BlockDispenserBlock.registerBlockInhaleBehavior(BlockDispenserBlock.class, new BlockInhaleBehavior() {
             @Override
             public ItemStack getInhaledItems(BlockSource blockPointer) {
-                return BwtBlocks.blockDispenserBlock.asItem().getDefaultInstance();
+                return BwtBlocks.BLOCK_DISPENSER.get().asItem().getDefaultInstance();
             }
 
             @Override

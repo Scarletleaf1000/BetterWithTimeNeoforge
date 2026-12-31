@@ -43,7 +43,7 @@ public class SoulForgeScreenHandler extends RecipeBookMenu<CraftingInput, Crafti
     }
 
     public SoulForgeScreenHandler(int id, Inventory playerInventory, ContainerLevelAccess context) {
-        super(BetterWithTime.soulForgeScreenHandler, id);
+        super(BetterWithTime.SOUL_FORGE_MENU.get(), id);
         this.context = context;
         this.player = playerInventory.player;
         this.addSlots(playerInventory);
@@ -86,7 +86,7 @@ public class SoulForgeScreenHandler extends RecipeBookMenu<CraftingInput, Crafti
         Optional<? extends RecipeHolder<? extends CraftingRecipe>> optional = OrderedRecipeMatcher.getFirstRecipeOfMultipleTypes(
                 level,
                 craftingRecipeInput,
-                List.of(BwtRecipes.SOUL_FORGE_RECIPE_TYPE, RecipeType.CRAFTING)
+                List.of(BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get(), RecipeType.CRAFTING)
         );
         if (optional.isPresent()) {
             RecipeHolder<? extends CraftingRecipe> recipeEntry = optional.get();
@@ -146,7 +146,7 @@ public class SoulForgeScreenHandler extends RecipeBookMenu<CraftingInput, Crafti
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(this.context, player, BwtBlocks.soulForgeBlock);
+        return stillValid(this.context, player, BwtBlocks.SOUL_FORGE.get());
     }
 
     @Override

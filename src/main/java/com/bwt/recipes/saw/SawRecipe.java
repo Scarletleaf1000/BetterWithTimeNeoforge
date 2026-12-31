@@ -53,12 +53,12 @@ public class SawRecipe implements Recipe<SawRecipeInput> {
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.sawBlock);
+        return new ItemStack(BwtBlocks.SAW.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.SAW_RECIPE_SERIALIZER;
+        return BwtRecipes.SAW_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -87,7 +87,7 @@ public class SawRecipe implements Recipe<SawRecipeInput> {
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.SAW_RECIPE_TYPE;
+        return BwtRecipes.SAW_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

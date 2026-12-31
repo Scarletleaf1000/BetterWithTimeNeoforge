@@ -26,7 +26,7 @@ public class BlockDispenserScreenHandler extends AbstractContainerMenu {
     //This constructor gets called from the BlockEntity on the server without calling the other constructor first, the server knows the inventory of the container
     //and can therefore directly provide it as an argument. This inventory will then be synced to the client.
     public BlockDispenserScreenHandler(int syncId, Inventory playerInventory, Container inventory, ContainerData propertyDelegate) {
-        super(BetterWithTime.blockDispenserScreenHandler, syncId);
+        super(BetterWithTime.BLOCK_DISPENSER_MENU.get(), syncId);
         checkContainerSize(inventory, SIZE);
         this.inventory = inventory;
         this.propertyDelegate = propertyDelegate;

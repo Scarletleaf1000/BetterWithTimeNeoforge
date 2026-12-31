@@ -45,6 +45,6 @@ public class CrucibleBlock extends AbstractCookingPotBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> givenType) {
-        return CrucibleBlock.validateTicker(level, givenType, BwtBlockEntities.crucibleBlockEntity);
+        return CrucibleBlock.validateTicker(level, givenType, BwtBlockEntities.CRUCIBLE.get());
     }
 }

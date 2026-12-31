@@ -58,7 +58,7 @@ public interface EntityInhaleBehavior {
 
             @Override
             public ItemStack getInhaledItems(Entity entity) {
-                ItemStack itemStack = new ItemStack(BwtBlocks.companionCubeBlock);
+                ItemStack itemStack = new ItemStack(BwtBlocks.COMPANION_CUBE.get());
                 itemStack.set(DataComponents.CUSTOM_NAME, entity.getCustomName());
                 return itemStack;
             }

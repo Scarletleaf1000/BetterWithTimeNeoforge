@@ -30,7 +30,7 @@ public class WaterWheelEntity extends HorizontalMechPowerSourceEntity {
     }
 
     public WaterWheelEntity(Level level, Vec3 pos, Direction facing) {
-        super(BwtEntities.waterWheelEntity, level, pos, facing);
+        super(BwtEntities.WATER_WHEEL.get(), level, pos, facing);
     }
 
     @Override
@@ -106,6 +106,6 @@ public class WaterWheelEntity extends HorizontalMechPowerSourceEntity {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(BwtItems.waterWheelItem);
+        return new ItemStack(BwtItems.WATER_WHEEL.get());
     }
 }

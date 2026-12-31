@@ -15,6 +15,6 @@ public class CauldronScreenHandler extends AbstractCookingPotScreenHandler {
     }
 
     public CauldronScreenHandler(int syncId, Inventory playerInventory, Container inventory, ContainerData propertyDelegate, AbstractCookingPotData cookingPotData) {
-        super(BetterWithTime.cauldronScreenHandler, syncId, playerInventory, inventory, propertyDelegate, cookingPotData);
+        super(BetterWithTime.CAULDRON_MENU.get(), syncId, playerInventory, inventory, propertyDelegate, cookingPotData);
     }
 }

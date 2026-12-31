@@ -13,7 +13,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class RottedArrowEntity extends AbstractArrow {
-    private static final ItemStack DEFAULT_STACK = new ItemStack(BwtItems.rottedArrowItem);
+    private static final ItemStack DEFAULT_STACK = new ItemStack(BwtItems.ROTTED_ARROW.get());
 
     public RottedArrowEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
         super(entityType, level);
@@ -21,15 +21,15 @@ public class RottedArrowEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return BwtItems.broadheadArrowItem.getDefaultInstance();
+        return BwtItems.BROADHEAD_ARROW.get().getDefaultInstance();
     }
 
     public RottedArrowEntity(Level level, double x, double y, double z, ItemStack stack, @Nullable ItemStack weapon) {
-        super(BwtEntities.rottedArrowEntity, x, y, z, level, stack, weapon);
+        super(BwtEntities.ROTTED_ARROW.get(), x, y, z, level, stack, weapon);
     }
 
     public RottedArrowEntity(Level level, LivingEntity owner, ItemStack stack, @Nullable ItemStack shotFrom) {
-        super(BwtEntities.rottedArrowEntity, owner, level, stack, shotFrom);
+        super(BwtEntities.ROTTED_ARROW.get(), owner, level, stack, shotFrom);
     }
 
     public void initFromStack(ItemStack stack) {

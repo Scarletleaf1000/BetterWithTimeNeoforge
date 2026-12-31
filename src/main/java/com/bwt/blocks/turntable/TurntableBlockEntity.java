@@ -37,7 +37,7 @@ public class TurntableBlockEntity extends BlockEntity {
 
 
     public TurntableBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.turntableBlockEntity, pos, state);
+        super(BwtBlockEntities.TURNTABLE.get(), pos, state);
     }
 
     @Override
@@ -58,7 +58,7 @@ public class TurntableBlockEntity extends BlockEntity {
         if (level.isClientSide) {
             return;
         }
-        if (!state.is(BwtBlocks.turntableBlock) || !state.getValue(TurntableBlock.MECH_POWERED)) {
+        if (!state.is(BwtBlocks.TURNTABLE.get()) || !state.getValue(TurntableBlock.MECH_POWERED)) {
             blockEntity.rotationTickCounter = 0;
             return;
         }
@@ -66,7 +66,7 @@ public class TurntableBlockEntity extends BlockEntity {
 
         blockEntity.rotationTickCounter++;
         if (blockEntity.rotationTickCounter >= ticksToRotate[tickSetting]) {
-            level.playSound(null, pos, BwtSoundEvents.TURNTABLE_TURNING_CLICK, SoundSource.BLOCKS, 0.05f, 1f);
+            level.playSound(null, pos, BwtSoundEvents.TURNTABLE_TURNING_CLICK.get(), SoundSource.BLOCKS, 0.05f, 1f);
             blockEntity.rotationTickCounter = 0;
             rotateTurnTable(level, pos, state, blockEntity);
         }
@@ -104,7 +104,7 @@ public class TurntableBlockEntity extends BlockEntity {
             // Crafting
             TurntableRecipeInput recipeInput = new TurntableRecipeInput(blockAboveState.getBlock());
             boolean recipeExistsForBlock = recipeManager.getRecipeFor(
-                    BwtRecipes.TURNTABLE_RECIPE_TYPE,
+                    BwtRecipes.TURNTABLE_RECIPE_TYPE.get(),
                     recipeInput,
                     level
             ).isPresent();
@@ -190,7 +190,7 @@ public class TurntableBlockEntity extends BlockEntity {
             // Crafting
             TurntableRecipeInput recipeInput = new TurntableRecipeInput(blockToRotateState.getBlock());
             Optional<TurntableRecipe> recipe = recipeManager.getRecipeFor(
-                    BwtRecipes.TURNTABLE_RECIPE_TYPE,
+                    BwtRecipes.TURNTABLE_RECIPE_TYPE.get(),
                     recipeInput,
                     level
             ).map(RecipeHolder::value);

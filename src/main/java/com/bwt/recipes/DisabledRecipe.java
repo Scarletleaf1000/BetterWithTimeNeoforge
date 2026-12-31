@@ -27,7 +27,7 @@ public record DisabledRecipe(String group) implements Recipe<RecipeInput> {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.DISABLED_RECIPE_SERIALIZER;
+        return BwtRecipes.DISABLED_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -47,7 +47,7 @@ public record DisabledRecipe(String group) implements Recipe<RecipeInput> {
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.DISABLED_RECIPE_TYPE;
+        return BwtRecipes.DISABLED_RECIPE_TYPE.get();
     }
 
     @Override

@@ -37,12 +37,12 @@ import net.minecraft.world.level.block.Block;
 public record SoulBottlingRecipe(String group, CraftingBookCategory category, BlockIngredient bottle, int soulCount, ItemStack result) implements Recipe<SoulBottlingRecipeInput> {
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtItems.soulUrnItem);
+        return new ItemStack(BwtItems.SOUL_URN.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.SOUL_BOTTLING_RECIPE_SERIALIZER;
+        return BwtRecipes.SOUL_BOTTLING_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -69,7 +69,7 @@ public record SoulBottlingRecipe(String group, CraftingBookCategory category, Bl
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE;
+        return BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE.get();
     }
 
     @Override

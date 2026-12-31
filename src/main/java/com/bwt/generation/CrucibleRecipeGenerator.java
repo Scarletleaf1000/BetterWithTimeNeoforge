@@ -32,13 +32,13 @@ public class CrucibleRecipeGenerator extends FabricRecipeProvider {
     }
 
     private void generateStoked(RecipeOutput exporter) {
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.IRON_INGOT).ingredient(Items.GOLD_INGOT).ingredient(BwtItems.coalDustItem).ingredient(BwtItems.soulUrnItem).result(Items.NETHERITE_INGOT).markDefault().save(exporter, Id.of("netherite_ingot_smelting"));
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.IRON_INGOT).ingredient(Items.GOLD_INGOT).ingredient(BwtItems.COAL_DUST.get()).ingredient(BwtItems.SOUL_URN.get()).result(Items.NETHERITE_INGOT).markDefault().save(exporter, Id.of("netherite_ingot_smelting"));
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_SCRAP, 4).ingredient(Items.GOLD_INGOT, 4).result(Items.NETHERITE_INGOT).save(exporter, Id.of("netherite_ingot_from_scrap"));
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.COBBLESTONE).result(Items.STONE).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.SAND).result(Items.GLASS).save(exporter);
 
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.GOLD_INGOT).ingredient(BwtItems.concentratedHellfireItem, 9).result(Items.REDSTONE, 63).save(exporter, Id.of("redstone_synthesis_from_gold_ingots"));
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.GOLD_NUGGET).ingredient(BwtItems.concentratedHellfireItem, 1).result(Items.REDSTONE, 7).save(exporter, Id.of("redstone_synthesis_from_gold_nuggets"));
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.GOLD_INGOT).ingredient(BwtItems.CONCENTRATED_HELLFIRE.get(), 9).result(Items.REDSTONE, 63).save(exporter, Id.of("redstone_synthesis_from_gold_ingots"));
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.GOLD_NUGGET).ingredient(BwtItems.CONCENTRATED_HELLFIRE.get(), 1).result(Items.REDSTONE, 7).save(exporter, Id.of("redstone_synthesis_from_gold_nuggets"));
 
         generateResmelting(exporter);
     }
@@ -77,8 +77,8 @@ public class CrucibleRecipeGenerator extends FabricRecipeProvider {
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_LEGGINGS).result(Items.NETHERITE_INGOT, 6).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_BOOTS).result(Items.NETHERITE_INGOT, 6).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         // Netherite tools and block
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtItems.netheriteMattockItem).result(Items.NETHERITE_INGOT, 4).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtItems.netheriteBattleAxeItem).result(Items.NETHERITE_INGOT, 5).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtItems.NETHERITE_MATTOCK.get()).result(Items.NETHERITE_INGOT, 4).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtItems.NETHERITE_BATTLE_AXE.get()).result(Items.NETHERITE_INGOT, 5).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_PICKAXE).result(Items.NETHERITE_INGOT, 3).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_SHOVEL).result(Items.NETHERITE_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_AXE).result(Items.NETHERITE_INGOT, 3).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
@@ -86,14 +86,14 @@ public class CrucibleRecipeGenerator extends FabricRecipeProvider {
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_SWORD).result(Items.NETHERITE_INGOT, 2).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.NETHERITE_BLOCK).result(Items.NETHERITE_INGOT, 16).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
 
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.cauldronBlock.asItem()).result(Items.IRON_INGOT, 7).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.CAULDRON.get().asItem()).result(Items.IRON_INGOT, 7).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.RAIL, 8).result(Items.IRON_INGOT, 3).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.POWERED_RAIL).result(Items.GOLD_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.DETECTOR_RAIL).result(Items.IRON_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.IRON_DOOR).result(Items.IRON_INGOT, 2).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.IRON_TRAPDOOR).result(Items.IRON_INGOT, 4).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.stoneDetectorRailBlock.asItem()).result(Items.IRON_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
-        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.obsidianDetectorRailBlock.asItem()).result(Items.IRON_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.STONE_DETECTOR_RAIL.get().asItem()).result(Items.IRON_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
+        StokedCrucibleRecipe.JsonBuilder.create().ingredient(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get().asItem()).result(Items.IRON_INGOT, 1).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.COMPASS).result(Items.IRON_INGOT, 4).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.CLOCK).result(Items.GOLD_INGOT, 4).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);
         StokedCrucibleRecipe.JsonBuilder.create().ingredient(Items.MINECART).result(Items.IRON_INGOT, 5).cookingCategory(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM).save(exporter);

@@ -32,7 +32,7 @@ public class SoulForgeCraftingResultSlot extends ResultSlot {
         NonNullList<ItemStack> defaultedList = OrderedRecipeMatcher.getRemainingStacks(
                 player.level(),
                 craftingRecipeInput,
-                List.of(BwtRecipes.SOUL_FORGE_RECIPE_TYPE, RecipeType.CRAFTING)
+                List.of(BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get(), RecipeType.CRAFTING)
         );
 
         for (int k = 0; k < craftingRecipeInput.height(); k++) {

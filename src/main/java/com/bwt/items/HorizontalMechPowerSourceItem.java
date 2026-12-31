@@ -28,7 +28,7 @@ public class HorizontalMechPowerSourceItem extends Item {
         BlockPos blockPos = context.getClickedPos();
         Level level = context.getLevel();
         BlockState blockState = level.getBlockState(blockPos);
-        if (!blockState.is(BwtBlocks.axleBlock)) {
+        if (!blockState.is(BwtBlocks.AXLE.get())) {
             return InteractionResult.FAIL;
         }
 

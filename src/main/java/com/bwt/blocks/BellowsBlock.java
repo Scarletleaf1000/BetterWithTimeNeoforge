@@ -98,11 +98,11 @@ public class BellowsBlock extends Block implements MechPowerBlockBase {
         }
         level.setBlockAndUpdate(pos, state.setValue(MECH_POWERED, isReceivingMechPower));
         if (isReceivingMechPower) {
-            level.playSound(null, pos, BwtSoundEvents.BELLOWS_COMPRESS, SoundSource.BLOCKS, 0.25f, random.nextFloat() * 0.1f + 0.2f);
+            level.playSound(null, pos, BwtSoundEvents.BELLOWS_COMPRESS.get(), SoundSource.BLOCKS, 0.25f, random.nextFloat() * 0.1f + 0.2f);
             stokeFire(level, pos, state);
         }
         else {
-            level.playSound(null, pos, BwtSoundEvents.BELLOWS_DECOMPRESS, SoundSource.BLOCKS, 0.25f, random.nextFloat() * 0.1f + 0.2f);
+            level.playSound(null, pos, BwtSoundEvents.BELLOWS_DECOMPRESS.get(), SoundSource.BLOCKS, 0.25f, random.nextFloat() * 0.1f + 0.2f);
             liftEntities(level, pos);
         }
     }
@@ -116,10 +116,10 @@ public class BellowsBlock extends Block implements MechPowerBlockBase {
                 return;
             }
             BlockState hibachiState = level.getBlockState(hibachiPos);
-            if (!hibachiState.is(BwtBlocks.hibachiBlock)) {
+            if (!hibachiState.is(BwtBlocks.HIBACHI.get())) {
                 return;
             }
-            level.setBlock(firePos, BwtBlocks.stokedFireBlock.getPlacementState(level, firePos), Block.UPDATE_ALL);
+            level.setBlock(firePos, BwtBlocks.STOKED_FIRE.get().getPlacementState(level, firePos), Block.UPDATE_ALL);
         });
     }
 

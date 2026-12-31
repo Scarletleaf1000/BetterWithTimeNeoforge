@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LandPathNodeMakerMixin {
     @Inject(method = "getPathTypeFromState", at = @At(value = "HEAD"), cancellable = true)
     private static void bwt$getCommonNodeType(BlockGetter level, BlockPos pos, CallbackInfoReturnable<PathType> cir) {
-        if (level.getBlockState(pos).is(BwtBlocks.vineTrapBlock)) {
+        if (level.getBlockState(pos).is(BwtBlocks.VINE_TRAP.get())) {
             cir.setReturnValue(PathType.TRAPDOOR);
         }
     }

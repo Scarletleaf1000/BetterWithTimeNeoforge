@@ -25,7 +25,7 @@ import java.util.List;
 public class MiningChargeExplosion extends Explosion {
     public static final LootItemCondition LOOT_CONDITION = LootItemEntityPropertyCondition.hasProperties(
             LootContext.EntityTarget.THIS,
-            EntityPredicate.Builder.entity().of(BwtEntities.miningChargeEntity)
+            EntityPredicate.Builder.entity().of(BwtEntities.MINING_CHARGE.get())
     ).build();
 
     protected final Level level;

@@ -28,9 +28,9 @@ public class SawRecipeGenerator extends FabricRecipeProvider {
 
     protected void generateSawRecipes(RecipeOutput exporter) {
         generateWoodFamilyRecipes(exporter);
-        SawRecipe.JsonBuilder.create(BwtBlocks.companionCubeBlock).result(BwtBlocks.companionSlabBlock, 2).markDefault().save(exporter);
-        SawRecipe.JsonBuilder.create(BwtBlocks.companionSlabBlock).result(BwtBlocks.companionSlabBlock).save(exporter);
-        SawRecipe.JsonBuilder.create(BwtBlocks.wickerBlock).result(BwtBlocks.wickerSlabBlock, 2).save(exporter);
+        SawRecipe.JsonBuilder.create(BwtBlocks.COMPANION_CUBE.get()).result(BwtBlocks.COMPANION_SLAB.get(), 2).markDefault().save(exporter);
+        SawRecipe.JsonBuilder.create(BwtBlocks.COMPANION_SLAB.get()).result(BwtBlocks.COMPANION_SLAB.get()).save(exporter);
+        SawRecipe.JsonBuilder.create(BwtBlocks.WICKER.get()).result(BwtBlocks.WICKER_SLAB.get(), 2).save(exporter);
         SawRecipe.JsonBuilder.dropsSelf(Blocks.VINE, exporter);
         SawRecipe.JsonBuilder.dropsSelf(Blocks.CHORUS_FLOWER, exporter);
         SawRecipe.JsonBuilder.create(Blocks.LADDER).result(Items.STICK, 1).save(exporter);
@@ -57,7 +57,7 @@ public class SawRecipeGenerator extends FabricRecipeProvider {
             ResourceLocation hyphaeId = baseId.withSuffix("_hyphae");
             ResourceLocation stemId = baseId.withSuffix("_stem");
 
-            Item dustItem = planksBlock == BwtBlocks.bloodWoodBlocks.planksBlock ? BwtItems.soulDustItem : BwtItems.sawDustItem;
+            Item dustItem = planksBlock == BloodWoodBlocks.PLANKS.get() ? BwtItems.SOUL_DUST.get() : BwtItems.SAW_DUST.get();
             // Logs/Stems/Hyphae -> planks
             for (ResourceLocation logIshId : new ResourceLocation[]{logId, woodId, hyphaeId, stemId}) {
                 Block logBlock = BuiltInRegistries.BLOCK.get(logIshId);
@@ -73,7 +73,7 @@ public class SawRecipeGenerator extends FabricRecipeProvider {
             SawRecipe.JsonBuilder.create(planksBlock).result(sidingBlock, 2).markDefault().save(exporter);
             SawRecipe.JsonBuilder.create(sidingBlock).result(mouldingBlock, 2).markDefault().save(exporter);
             SawRecipe.JsonBuilder.create(mouldingBlock).result(cornerBlock, 2).markDefault().save(exporter);
-            SawRecipe.JsonBuilder.create(cornerBlock).result(BwtItems.gearItem, 2).markDefault().save(exporter);
+            SawRecipe.JsonBuilder.create(cornerBlock).result(BwtItems.GEAR.get(), 2).markDefault().save(exporter);
             // Recycling recipes
             BuiltInRegistries.BLOCK.getOptional(baseId.withSuffix("_fence"))
                     .ifPresent(fence -> SawRecipe.JsonBuilder.create(fence).result(cornerBlock, 2).save(exporter));

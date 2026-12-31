@@ -22,7 +22,7 @@ public class MillStoneScreenHandler extends AbstractContainerMenu {
     }
 
     public MillStoneScreenHandler(int syncId, Inventory playerInventory, Container inventory, ContainerData propertyDelegate) {
-        super(BetterWithTime.millStoneScreenHandler, syncId);
+        super(BetterWithTime.MILL_STONE_MENU.get(), syncId);
         checkContainerSize(inventory, SIZE);
         this.inventory = inventory;
         this.propertyDelegate = propertyDelegate;

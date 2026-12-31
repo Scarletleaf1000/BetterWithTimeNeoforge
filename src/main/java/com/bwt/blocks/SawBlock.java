@@ -139,7 +139,7 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
         BlockState targetState = level.getBlockState(targetPos);
 
         if (!targetState.is(BlockTags.AIR) && targetPos.equals(sourcePos) && isMechPowered(state)) {
-            level.playSound(null, pos, BwtSoundEvents.SAW_CUT, SoundSource.BLOCKS, 1f, 1f);
+            level.playSound(null, pos, BwtSoundEvents.SAW_CUT.get(), SoundSource.BLOCKS, 1f, 1f);
         }
     }
 
@@ -156,13 +156,13 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
             level.setBlockAndUpdate(pos, state.setValue(MECH_POWERED, bReceivingPower));
 
             if (bReceivingPower) {
-                level.playSound(null, pos, BwtSoundEvents.SAW_INITIALIZE, SoundSource.BLOCKS, 1f, 1);
+                level.playSound(null, pos, BwtSoundEvents.SAW_INITIALIZE.get(), SoundSource.BLOCKS, 1f, 1);
                 // the saw doesn't cut on the update in which it is powered, so check if another
                 // update is required
                 scheduleUpdateIfRequired(level, state, pos);
             }
             else {
-                level.playSound(null, pos, BwtSoundEvents.SAW_DEPOWERED, SoundSource.BLOCKS, 1f, 1);
+                level.playSound(null, pos, BwtSoundEvents.SAW_DEPOWERED.get(), SoundSource.BLOCKS, 1f, 1);
             }
         }
         else if (bOn) {
@@ -185,7 +185,7 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
 
             DamageSource damageSource = BwtDamageTypes.of(level, BwtDamageTypes.SAW_DAMAGE_TYPE);
             if (livingEntity.hurt(damageSource, 4.0f)) {
-                level.playSound(null, pos, BwtSoundEvents.SAW_CUT, SoundSource.BLOCKS, 1f, 1);
+                level.playSound(null, pos, BwtSoundEvents.SAW_CUT.get(), SoundSource.BLOCKS, 1f, 1);
             }
         }
     }
@@ -193,11 +193,11 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
     public void dropItemsOnBreak(Level level, BlockPos pos) {
         Containers.dropContents(level, pos, NonNullList.of(
                 ItemStack.EMPTY,
-                new ItemStack(BwtItems.gearItem, 1),
+                new ItemStack(BwtItems.GEAR.get(), 1),
                 new ItemStack(Items.STICK, 2),
-                new ItemStack(BwtItems.sawDustItem, 2),
+                new ItemStack(BwtItems.SAW_DUST.get(), 2),
                 new ItemStack(Items.IRON_INGOT, 2),
-                new ItemStack(BwtItems.strapItem, 2)
+                new ItemStack(BwtItems.STRAP.get(), 2)
         ));
     }
 
@@ -251,7 +251,7 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
 
         SawRecipeInput recipeInput = new SawRecipeInput(targetState.getBlock());
         Optional<SawRecipe> recipe = level.getRecipeManager().getRecipeFor(
-                BwtRecipes.SAW_RECIPE_TYPE,
+                BwtRecipes.SAW_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);
@@ -278,15 +278,15 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
         BlockIngredient blockIngredient = recipe.get().getIngredient();
 
         // The companion slab is the only partial block that doesn't just get cut regardless of collision
-        if (blockIngredient.test(BwtBlocks.companionSlabBlock) && state.getValue(FACING).getAxis().isHorizontal()) {
+        if (blockIngredient.test(BwtBlocks.COMPANION_SLAB.get()) && state.getValue(FACING).getAxis().isHorizontal()) {
             return;
         }
 
-        if (blockIngredient.test(BwtBlocks.companionCubeBlock)) {
-            level.playSound(null, pos, BwtSoundEvents.COMPANION_CUBE_DEATH, SoundSource.BLOCKS, 1, 1);
+        if (blockIngredient.test(BwtBlocks.COMPANION_CUBE.get())) {
+            level.playSound(null, pos, BwtSoundEvents.COMPANION_CUBE_DEATH.get(), SoundSource.BLOCKS, 1, 1);
             if (state.getValue(FACING).getAxis().isHorizontal()) {
                 results.get(0).setCount(1);
-                level.setBlockAndUpdate(targetPos, BwtBlocks.companionSlabBlock.defaultBlockState());
+                level.setBlockAndUpdate(targetPos, BwtBlocks.COMPANION_SLAB.get().defaultBlockState());
             }
             else {
                 level.destroyBlock(targetPos, false);
@@ -306,7 +306,7 @@ public class SawBlock extends SimpleFacingBlock implements MechPowerBlockBase {
     public void breakSaw(Level level, BlockPos pos) {
         dropItemsOnBreak(level, pos);
         level.destroyBlock(pos, false);
-        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE, SoundSource.BLOCKS, 1f, 1f);
+        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE.get(), SoundSource.BLOCKS, 1f, 1f);
     }
 
     @Override

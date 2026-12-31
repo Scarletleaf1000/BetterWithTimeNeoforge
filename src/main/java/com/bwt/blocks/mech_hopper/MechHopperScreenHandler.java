@@ -23,7 +23,7 @@ public class MechHopperScreenHandler extends AbstractContainerMenu {
     }
 
     public MechHopperScreenHandler(int syncId, Inventory playerInventory, SimpleSingleStackInventory filterInventory, Container inventory, ContainerData propertyDelegate) {
-        super(BetterWithTime.mechHopperScreenHandler, syncId);
+        super(BetterWithTime.MECH_HOPPER_MENU.get(), syncId);
         checkContainerSize(filterInventory, 1);
         checkContainerSize(inventory, SIZE - 1);
         this.filterInventory = filterInventory;

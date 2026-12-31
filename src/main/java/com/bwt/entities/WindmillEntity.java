@@ -50,7 +50,7 @@ public class WindmillEntity extends HorizontalMechPowerSourceEntity {
     }
 
     public WindmillEntity(Level level, Vec3 pos, Direction facing) {
-        super(BwtEntities.windmillEntity, level, pos, facing);
+        super(BwtEntities.WINDMILL.get(), level, pos, facing);
     }
 
     @Override
@@ -160,7 +160,7 @@ public class WindmillEntity extends HorizontalMechPowerSourceEntity {
         BlockState hostAxleState = level().getBlockState(hostAxlePos);
 
         // Bad block type
-        if (!hostAxleState.is(BwtBlocks.axleBlock) && !hostAxleState.is(BwtBlocks.axlePowerSourceBlock)) {
+        if (!hostAxleState.is(BwtBlocks.AXLE.get()) && !hostAxleState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) {
             return;
         }
         Direction.Axis hostAxleAxis = hostAxleState.getValue(AxleBlock.AXIS);
@@ -179,7 +179,7 @@ public class WindmillEntity extends HorizontalMechPowerSourceEntity {
                     GearBoxBlock.breakGearBox(level(), connectedPos);
                     break;
                 }
-                if (!connectedState.is(BwtBlocks.axleBlock) && !connectedState.is(BwtBlocks.axlePowerSourceBlock)) {
+                if (!connectedState.is(BwtBlocks.AXLE.get()) && !connectedState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) {
                     break;
                 }
                 if (!connectedState.getValue(AxleBlock.AXIS).equals(hostAxleAxis)) {
@@ -213,6 +213,6 @@ public class WindmillEntity extends HorizontalMechPowerSourceEntity {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(BwtItems.windmillItem);
+        return new ItemStack(BwtItems.WINDMILL.get());
     }
 }

@@ -73,7 +73,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     };
 
     public PulleyBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.pulleyBlockEntity, pos, state);
+        super(BwtBlockEntities.PULLEY.get(), pos, state);
     }
 
     public static boolean isMechPowered(BlockState state) {
@@ -91,7 +91,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     public boolean isLowering(BlockState state) {
         return !isMechPowered(state) && !isRedstonePowered(state)
                 && inventory.items.stream()
-                    .anyMatch(itemStack -> itemStack.is(BwtItems.ropeItem) && itemStack.getCount() > 0);
+                    .anyMatch(itemStack -> itemStack.is(BwtItems.ROPE.get()) && itemStack.getCount() > 0);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, PulleyBlockEntity blockEntity) {
@@ -142,7 +142,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     }
 
     private boolean validRopeConnector(BlockState state) {
-        return (state.is(BwtBlocks.anchorBlock) && state.getValue(AnchorBlock.FACING) == Direction.UP) || state.is(BwtBlocks.ropeBlock);
+        return (state.is(BwtBlocks.ANCHOR.get()) && state.getValue(AnchorBlock.FACING) == Direction.UP) || state.is(BwtBlocks.ROPE.get());
     }
 
     private boolean canGoUp(Level level, BlockPos pos, BlockState state) {
@@ -178,7 +178,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
             rope = null;
             return;
         }
-        level.playSound(null, pos.below(), BwtBlocks.ropeBlock.defaultBlockState().getSoundType().getBreakSound(), SoundSource.BLOCKS,
+        level.playSound(null, pos.below(), BwtBlocks.ROPE.get().defaultBlockState().getSoundType().getBreakSound(), SoundSource.BLOCKS,
                 0.4F + (level.random.nextFloat() * 0.1F), 1.0F);
         level.addFreshEntity(rope);
         level.removeBlock(lowest, false);
@@ -252,7 +252,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     }
 
     public boolean isPlatform(BlockState state) {
-        return state.is(BwtBlocks.platformBlock);
+        return state.is(BwtBlocks.PLATFORM.get());
     }
 
     private BlockState flattenRail(BlockState state) {
@@ -300,7 +300,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     public boolean onJobCompleted(Level level, BlockPos pulleyPos, BlockState pulleyState, boolean up, int targetY) {
         BlockPos ropePos = new BlockPos(pulleyPos.getX(), targetY - (up ? 1 : 0), pulleyPos.getZ());
         BlockState state = level.getBlockState(ropePos);
-        BlockState defaultRopeState = BwtBlocks.ropeBlock.defaultBlockState();
+        BlockState defaultRopeState = BwtBlocks.ROPE.get().defaultBlockState();
         if (!up) {
             if (state.canBeReplaced() && defaultRopeState.canSurvive(level, ropePos) && hasRope()) {
                 level.playSound(null, pulleyPos.below(), defaultRopeState.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -334,7 +334,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
 
     protected boolean takeRope(int count, boolean simulate) {
         try (Transaction transaction = Transaction.openOuter()) {
-            long numExtracted = inventoryWrapper.extract(ItemVariant.of(BwtItems.ropeItem.getDefaultInstance()), count, transaction);
+            long numExtracted = inventoryWrapper.extract(ItemVariant.of(BwtItems.ROPE.get().getDefaultInstance()), count, transaction);
             if (simulate) {
                 transaction.abort();
             }
@@ -351,7 +351,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
 
     protected boolean putRope(int count, boolean simulate) {
         try (Transaction transaction = Transaction.openOuter()) {
-            long numExtracted = inventoryWrapper.insert(ItemVariant.of(BwtItems.ropeItem.getDefaultInstance()), count, transaction);
+            long numExtracted = inventoryWrapper.insert(ItemVariant.of(BwtItems.ROPE.get().getDefaultInstance()), count, transaction);
             if (simulate) {
                 transaction.abort();
             }

@@ -98,9 +98,9 @@ public class MechHopperBlock extends BaseEntityBlock implements MechPowerBlockBa
         }
 
         addFilter(Items.SOUL_SAND, itemStack -> false);
-        addFilter(BwtBlocks.grateBlock.asItem(), new TagFilter(BwtItemTags.PASSES_GRATE_FILTER));
-        addFilter(BwtBlocks.slatsBlock.asItem(), new TagFilter(BwtItemTags.PASSES_SLATS_FILTER));
-        addFilter(BwtBlocks.wickerPaneBlock.asItem(), new TagFilter(BwtItemTags.PASSES_WICKER_FILTER));
+        addFilter(BwtBlocks.GRATE.get().asItem(), new TagFilter(BwtItemTags.PASSES_GRATE_FILTER));
+        addFilter(BwtBlocks.SLATS.get().asItem(), new TagFilter(BwtItemTags.PASSES_SLATS_FILTER));
+        addFilter(BwtBlocks.WICKER_PANE.get().asItem(), new TagFilter(BwtItemTags.PASSES_WICKER_FILTER));
     }
 
     @Override
@@ -212,7 +212,7 @@ public class MechHopperBlock extends BaseEntityBlock implements MechPowerBlockBa
 
     @Nullable
     protected static <A extends BlockEntity> BlockEntityTicker<A> validateTicker(Level level, BlockEntityType<A> givenType) {
-        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.mechHopperBlockEntity, MechHopperBlockEntity::tick);
+        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.MECH_HOPPER.get(), MechHopperBlockEntity::tick);
     }
 
     @Nullable

@@ -133,7 +133,7 @@ public class DetectorLogicBlock extends AirBlock {
         for (Direction direction : Direction.values()) {
             BlockPos targetPos = pos.relative(direction);
             BlockState neighborState = level.getBlockState(targetPos);
-            if (neighborState.is(BwtBlocks.detectorBlock) && neighborState.getValue(DetectorBlock.FACING).equals(direction.getOpposite())) {
+            if (neighborState.is(BwtBlocks.DETECTOR.get()) && neighborState.getValue(DetectorBlock.FACING).equals(direction.getOpposite())) {
                 return true;
             }
         }
@@ -145,7 +145,7 @@ public class DetectorLogicBlock extends AirBlock {
         for (Direction direction : Direction.values()) {
             BlockPos targetPos = pos.relative(direction);
             BlockState neighborState = level.getBlockState(targetPos);
-            if (neighborState.is(BwtBlocks.detectorBlock) && neighborState.getValue(DetectorBlock.FACING).equals(direction.getOpposite())) {
+            if (neighborState.is(BwtBlocks.DETECTOR.get()) && neighborState.getValue(DetectorBlock.FACING).equals(direction.getOpposite())) {
                 numDetectorsUpdated += 1;
                 level.neighborShapeChanged(direction.getOpposite(), state, targetPos, pos, Block.UPDATE_ALL & ~(Block.UPDATE_NEIGHBORS | Block.UPDATE_SUPPRESS_DROPS), 512);
                 level.neighborChanged(neighborState, targetPos, state.getBlock(), pos, false);

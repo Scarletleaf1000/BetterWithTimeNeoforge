@@ -103,39 +103,39 @@ public class GearBoxBlock extends SimpleFacingBlock implements MechPowerBlockBas
         BlockState southBlock = level.getBlockState(pos.south());
         BlockState westBlock= level.getBlockState(pos.west());
         return state
-                .trySetValue(NORTH, (northBlock.is(BwtBlocks.axleBlock) || northBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(NORTH, (northBlock.is(BwtBlocks.AXLE.get()) || northBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && northBlock.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z))
-                .trySetValue(EAST, (eastBlock.is(BwtBlocks.axleBlock) || eastBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(EAST, (eastBlock.is(BwtBlocks.AXLE.get()) || eastBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && eastBlock.getValue(AxleBlock.AXIS).equals(Direction.Axis.X))
-                .trySetValue(SOUTH, (southBlock.is(BwtBlocks.axleBlock) || southBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(SOUTH, (southBlock.is(BwtBlocks.AXLE.get()) || southBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && southBlock.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z))
-                .trySetValue(WEST, (westBlock.is(BwtBlocks.axleBlock) || westBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(WEST, (westBlock.is(BwtBlocks.AXLE.get()) || westBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && westBlock.getValue(AxleBlock.AXIS).equals(Direction.Axis.X))
-                .trySetValue(UP, (upBlock.is(BwtBlocks.axleBlock) || upBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(UP, (upBlock.is(BwtBlocks.AXLE.get()) || upBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && upBlock.getValue(AxleBlock.AXIS).isVertical())
-                .trySetValue(DOWN, (downBlock.is(BwtBlocks.axleBlock) || downBlock.is(BwtBlocks.axlePowerSourceBlock))
+                .trySetValue(DOWN, (downBlock.is(BwtBlocks.AXLE.get()) || downBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get()))
                         && downBlock.getValue(AxleBlock.AXIS).isVertical());
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (pos.north().equals(neighborPos)) {
-            return state.trySetValue(NORTH, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) && neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z));
+            return state.trySetValue(NORTH, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) && neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z));
         }
         if (pos.east().equals(neighborPos)) {
-            return state.trySetValue(EAST, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) && neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.X));
+            return state.trySetValue(EAST, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) && neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.X));
         }
         if (pos.south().equals(neighborPos)) {
-            return state.trySetValue(SOUTH, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) &&neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z));
+            return state.trySetValue(SOUTH, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) &&neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.Z));
         }
         if (pos.west().equals(neighborPos)) {
-            return state.trySetValue(WEST, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) &&neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.X));
+            return state.trySetValue(WEST, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) &&neighborState.getValue(AxleBlock.AXIS).equals(Direction.Axis.X));
         }
         if (pos.above().equals(neighborPos)) {
-            return state.trySetValue(UP, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) &&neighborState.getValue(AxleBlock.AXIS).isVertical());
+            return state.trySetValue(UP, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) &&neighborState.getValue(AxleBlock.AXIS).isVertical());
         }
         if (pos.below().equals(neighborPos)) {
-            return state.trySetValue(DOWN, (neighborState.is(BwtBlocks.axleBlock) || neighborState.is(BwtBlocks.axlePowerSourceBlock)) &&neighborState.getValue(AxleBlock.AXIS).isVertical());
+            return state.trySetValue(DOWN, (neighborState.is(BwtBlocks.AXLE.get()) || neighborState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) &&neighborState.getValue(AxleBlock.AXIS).isVertical());
         }
         return state;
     }
@@ -179,7 +179,7 @@ public class GearBoxBlock extends SimpleFacingBlock implements MechPowerBlockBas
     }
 
     private void playMechSound(Level level, BlockPos pos) {
-        level.playSound(null, pos, BwtSoundEvents.GEAR_BOX_ACTIVATE,
+        level.playSound(null, pos, BwtSoundEvents.GEAR_BOX_ACTIVATE.get(),
                 SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.25F + 0.25F);
 //        level.addSyncedBlockEvent(pos, this, 0, 0);
 //        level.emitGameEvent(entity, GameEvent.NOTE_BLOCK_PLAY, pos);
@@ -187,10 +187,10 @@ public class GearBoxBlock extends SimpleFacingBlock implements MechPowerBlockBas
 
     public static void breakGearBox(Level level, BlockPos pos) {
         level.removeBlock(pos, false);
-        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE, SoundSource.BLOCKS, 0.5f, 1);
+        level.playSound(null, pos, BwtSoundEvents.MECH_EXPLODE.get(), SoundSource.BLOCKS, 0.5f, 1);
         popResource(level, pos, Items.STICK.getDefaultInstance());
-        popResource(level, pos, BwtItems.sawDustItem.getDefaultInstance());
-        popResource(level, pos, BwtItems.gearItem.getDefaultInstance());
+        popResource(level, pos, BwtItems.SAW_DUST.get().getDefaultInstance());
+        popResource(level, pos, BwtItems.GEAR.get().getDefaultInstance());
     }
 
     private void emitGearBoxParticles(Level level, BlockPos pos, RandomSource random) {

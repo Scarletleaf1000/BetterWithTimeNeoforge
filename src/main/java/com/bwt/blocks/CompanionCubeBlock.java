@@ -40,6 +40,6 @@ public class CompanionCubeBlock extends SimpleFacingBlock {
     @Override
     public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
         super.destroy(level, pos, state);
-        level.playSound(null, pos, BwtSoundEvents.COMPANION_CUBE_WHINE, SoundSource.BLOCKS, 0.5f, 2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+        level.playSound(null, pos, BwtSoundEvents.COMPANION_CUBE_WHINE.get(), SoundSource.BLOCKS, 0.5f, 2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
     }
 }

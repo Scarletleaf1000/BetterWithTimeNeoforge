@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CrucibleBlockEntity extends AbstractCookingPotBlockEntity {
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.crucibleBlockEntity, BwtRecipes.CRUCIBLE_RECIPE_TYPE, BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE, pos, state);
+        super(BwtBlockEntities.CRUCIBLE.get(), BwtRecipes.CRUCIBLE_RECIPE_TYPE.get(), BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE.get(), pos, state);
     }
 
     @Override

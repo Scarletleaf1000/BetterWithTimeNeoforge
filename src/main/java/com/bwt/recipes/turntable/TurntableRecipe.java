@@ -53,12 +53,12 @@ public class TurntableRecipe implements Recipe<TurntableRecipeInput> {
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.turntableBlock);
+        return new ItemStack(BwtBlocks.TURNTABLE.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.TURNTABLE_RECIPE_SERIALIZER;
+        return BwtRecipes.TURNTABLE_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -91,7 +91,7 @@ public class TurntableRecipe implements Recipe<TurntableRecipeInput> {
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.TURNTABLE_RECIPE_TYPE;
+        return BwtRecipes.TURNTABLE_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

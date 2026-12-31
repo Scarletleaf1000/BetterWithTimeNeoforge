@@ -73,30 +73,30 @@ public class BwtJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(SoulForgeCategory.TYPE, sortRecipes(BwtRecipes.SOUL_FORGE_RECIPE_TYPE, BY_CATEGORY_REDSTONE_FIRST.thenComparing(BY_ID)).toList());
-        registration.addRecipes(MillStoneCategory.TYPE, sortRecipes(BwtRecipes.MILL_STONE_RECIPE_TYPE, BY_ID).toList());
-        registration.addRecipes(SawCategory.TYPE, sortRecipes(BwtRecipes.SAW_RECIPE_TYPE, BY_ID).toList());
-        registration.addRecipes(CauldronCategory.TYPE, sortRecipes(BwtRecipes.CAULDRON_RECIPE_TYPE, BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
-        registration.addRecipes(StokedCauldronCategory.TYPE, sortRecipes(BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE, BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
-        registration.addRecipes(CrucibleCategory.TYPE, sortRecipes(BwtRecipes.CRUCIBLE_RECIPE_TYPE, BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
+        registration.addRecipes(SoulForgeCategory.TYPE, sortRecipes(BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get(), BY_CATEGORY_REDSTONE_FIRST.thenComparing(BY_ID)).toList());
+        registration.addRecipes(MillStoneCategory.TYPE, sortRecipes(BwtRecipes.MILL_STONE_RECIPE_TYPE.get(), BY_ID).toList());
+        registration.addRecipes(SawCategory.TYPE, sortRecipes(BwtRecipes.SAW_RECIPE_TYPE.get(), BY_ID).toList());
+        registration.addRecipes(CauldronCategory.TYPE, sortRecipes(BwtRecipes.CAULDRON_RECIPE_TYPE.get(), BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
+        registration.addRecipes(StokedCauldronCategory.TYPE, sortRecipes(BwtRecipes.STOKED_CAULDRON_RECIPE_TYPE.get(), BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
+        registration.addRecipes(CrucibleCategory.TYPE, sortRecipes(BwtRecipes.CRUCIBLE_RECIPE_TYPE.get(), BY_COOKING_POT_CATEGORY.thenComparing(BY_ID)).toList());
         registration.addRecipes(
                 StokedCrucibleCategory.TYPE,
-                sortRecipes(BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE, BY_COOKING_POT_CATEGORY.thenComparing(BY_ID))
+                sortRecipes(BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE.get(), BY_COOKING_POT_CATEGORY.thenComparing(BY_ID))
                         .filter(stokedCrucibleRecipe -> !stokedCrucibleRecipe.getCategory().equals(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM))
                         .toList()
         );
         registration.addRecipes(
                 StokedCrucibleReclaimCategory.TYPE,
-                sortRecipes(BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE, BY_COOKING_POT_CATEGORY.thenComparing(BY_ID))
+                sortRecipes(BwtRecipes.STOKED_CRUCIBLE_RECIPE_TYPE.get(), BY_COOKING_POT_CATEGORY.thenComparing(BY_ID))
                         .filter(stokedCrucibleRecipe -> stokedCrucibleRecipe.getCategory().equals(AbstractCookingPotRecipe.CookingPotRecipeCategory.RECLAIM))
                         .toList()
         );
         registration.addRecipes(TurntableCategory.TYPE, getTurnTableRecipesSorted());
-        registration.addRecipes(KilnCategory.TYPE, sortRecipes(BwtRecipes.KILN_RECIPE_TYPE, BY_GROUP.thenComparing(BY_ID)).toList());
-        List<HopperFilterRecipe> hopperFilterRecipes = sortRecipes(BwtRecipes.HOPPER_FILTER_RECIPE_TYPE, BY_GROUP.thenComparing(BY_ID)).toList();
+        registration.addRecipes(KilnCategory.TYPE, sortRecipes(BwtRecipes.KILN_RECIPE_TYPE.get(), BY_GROUP.thenComparing(BY_ID)).toList());
+        List<HopperFilterRecipe> hopperFilterRecipes = sortRecipes(BwtRecipes.HOPPER_FILTER_RECIPE_TYPE.get(), BY_GROUP.thenComparing(BY_ID)).toList();
         HopperSoulBottlingCategory.processFilterRecipes(hopperFilterRecipes);
         registration.addRecipes(HopperFilteringCategory.TYPE, hopperFilterRecipes);
-        registration.addRecipes(HopperSoulBottlingCategory.TYPE, sortRecipes(BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE, BY_GROUP.thenComparing(BY_ID)).toList());
+        registration.addRecipes(HopperSoulBottlingCategory.TYPE, sortRecipes(BwtRecipes.SOUL_BOTTLING_RECIPE_TYPE.get(), BY_GROUP.thenComparing(BY_ID)).toList());
     }
 
     private static <T extends Recipe<C>, C extends RecipeInput> Stream<RecipeHolder<T>> streamRecipes(RecipeType<T> type) {
@@ -112,7 +112,7 @@ public class BwtJeiPlugin implements IModPlugin {
     }
 
     private static List<TurntableRecipe> getTurnTableRecipesSorted() {
-        ArrayList<TurntableRecipe> unsorted = streamRecipes(BwtRecipes.TURNTABLE_RECIPE_TYPE).map(RecipeHolder::value).collect(Collectors.toCollection(ArrayList::new));
+        ArrayList<TurntableRecipe> unsorted = streamRecipes(BwtRecipes.TURNTABLE_RECIPE_TYPE.get()).map(RecipeHolder::value).collect(Collectors.toCollection(ArrayList::new));
         ArrayList<TurntableRecipe> sorted = new ArrayList<>();
         while (!unsorted.isEmpty()) {
             TurntableRecipe chainOrigin = unsorted.removeFirst();

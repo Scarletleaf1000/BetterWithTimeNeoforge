@@ -29,34 +29,34 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
     @Override
     protected void addTags(HolderLookup.Provider arg) {
         getOrCreateTagBuilder(BlockTags.AIR).add(
-                BwtBlocks.detectorLogicBlock,
-                BwtBlocks.lensBeamBlock
+                BwtBlocks.DETECTOR_LOGIC.get(),
+                BwtBlocks.LENS_BEAM.get()
         );
         getOrCreateTagBuilder(BlockTags.REPLACEABLE).add(
-                BwtBlocks.detectorLogicBlock,
-                BwtBlocks.lensBeamBlock
+                BwtBlocks.DETECTOR_LOGIC.get(),
+                BwtBlocks.LENS_BEAM.get()
         );
-        getOrCreateTagBuilder(BlockTags.IMPERMEABLE).add(BwtBlocks.lensBeamGlassBlock);
-        getOrCreateTagBuilder(ConventionalBlockTags.GLASS_BLOCKS).add(BwtBlocks.lensBeamGlassBlock);
-        getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(BwtBlocks.ropeBlock);
-        getOrCreateTagBuilder(BlockTags.RAILS).add(BwtBlocks.stoneDetectorRailBlock, BwtBlocks.obsidianDetectorRailBlock);
-        getOrCreateTagBuilder(BlockTags.PRESSURE_PLATES).add(BwtBlocks.obsidianPressurePlateBlock);
-        getOrCreateTagBuilder(BlockTags.SLABS).add(BwtBlocks.companionSlabBlock).add(BwtBlocks.wickerSlabBlock);
+        getOrCreateTagBuilder(BlockTags.IMPERMEABLE).add(BwtBlocks.LENS_BEAM_GLASS.get());
+        getOrCreateTagBuilder(ConventionalBlockTags.GLASS_BLOCKS).add(BwtBlocks.LENS_BEAM_GLASS.get());
+        getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(BwtBlocks.ROPE.get());
+        getOrCreateTagBuilder(BlockTags.RAILS).add(BwtBlocks.STONE_DETECTOR_RAIL.get(), BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get());
+        getOrCreateTagBuilder(BlockTags.PRESSURE_PLATES).add(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get());
+        getOrCreateTagBuilder(BlockTags.SLABS).add(BwtBlocks.COMPANION_SLAB.get()).add(BwtBlocks.WICKER_SLAB.get());
 
         // Make planters behave like their corresponding blocks
-        getOrCreateTagBuilder(BlockTags.DIRT).add(BwtBlocks.soilPlanterBlock, BwtBlocks.grassPlanterBlock);
-        getOrCreateTagBuilder(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(BwtBlocks.soulSandPlanterBlock);
-        getOrCreateTagBuilder(BlockTags.SOUL_SPEED_BLOCKS).add(BwtBlocks.soulSandPlanterBlock);
-        getOrCreateTagBuilder(BwtBlockTags.CROPS_CAN_PLANT_ON).add(Blocks.FARMLAND, BwtBlocks.soilPlanterBlock);
-        getOrCreateTagBuilder(BwtBlockTags.SOUL_SAND_PLANTS_CAN_PLANT_ON).add(Blocks.SOUL_SAND, BwtBlocks.soulSandPlanterBlock);
+        getOrCreateTagBuilder(BlockTags.DIRT).add(BwtBlocks.SOIL_PLANTER.get(), BwtBlocks.GRASS_PLANTER.get());
+        getOrCreateTagBuilder(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(BwtBlocks.SOUL_SAND_PLANTER.get());
+        getOrCreateTagBuilder(BlockTags.SOUL_SPEED_BLOCKS).add(BwtBlocks.SOUL_SAND_PLANTER.get());
+        getOrCreateTagBuilder(BwtBlockTags.CROPS_CAN_PLANT_ON).add(Blocks.FARMLAND, BwtBlocks.SOIL_PLANTER.get());
+        getOrCreateTagBuilder(BwtBlockTags.SOUL_SAND_PLANTS_CAN_PLANT_ON).add(Blocks.SOUL_SAND, BwtBlocks.SOUL_SAND_PLANTER.get());
         getOrCreateTagBuilder(BwtBlockTags.DOES_NOT_TRIGGER_BUDDY).add(
                 Blocks.REDSTONE_WIRE,
                 Blocks.REDSTONE_TORCH,
                 Blocks.REDSTONE_WALL_TORCH,
                 Blocks.REPEATER,
                 Blocks.COMPARATOR,
-                BwtBlocks.buddyBlock,
-                BwtBlocks.detectorLogicBlock
+                BwtBlocks.BUDDY.get(),
+                BwtBlocks.DETECTOR_LOGIC.get()
         );
 
         getOrCreateTagBuilder(BwtBlockTags.BLOCK_DISPENSER_INHALE_VOID)
@@ -94,15 +94,15 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                         Blocks.WARPED_ROOTS,
                         Blocks.NETHER_SPROUTS
                 );
-        getOrCreateTagBuilder(BlockTags.INFINIBURN_OVERWORLD).add(BwtBlocks.hibachiBlock);
-        getOrCreateTagBuilder(BlockTags.INFINIBURN_NETHER).add(BwtBlocks.hibachiBlock);
-        getOrCreateTagBuilder(BlockTags.INFINIBURN_END).add(BwtBlocks.hibachiBlock);
-        getOrCreateTagBuilder(BlockTags.FIRE).add(BwtBlocks.stokedFireBlock);
-        getOrCreateTagBuilder(BlockTags.WOOL).add(BwtBlocks.companionCubeBlock);
-        getOrCreateTagBuilder(BwtBlockTags.WOOL_SLABS).add(BwtBlocks.companionSlabBlock);
+        getOrCreateTagBuilder(BlockTags.INFINIBURN_OVERWORLD).add(BwtBlocks.HIBACHI.get());
+        getOrCreateTagBuilder(BlockTags.INFINIBURN_NETHER).add(BwtBlocks.HIBACHI.get());
+        getOrCreateTagBuilder(BlockTags.INFINIBURN_END).add(BwtBlocks.HIBACHI.get());
+        getOrCreateTagBuilder(BlockTags.FIRE).add(BwtBlocks.STOKED_FIRE.get());
+        getOrCreateTagBuilder(BlockTags.WOOL).add(BwtBlocks.COMPANION_CUBE.get());
+        getOrCreateTagBuilder(BwtBlockTags.WOOL_SLABS).add(BwtBlocks.COMPANION_SLAB.get());
 
         getOrCreateTagBuilder(BwtBlockTags.HEATS_COOKING_STATIONS).add(Blocks.FIRE);
-        getOrCreateTagBuilder(BwtBlockTags.STOKES_COOKING_STATIONS).add(BwtBlocks.stokedFireBlock);
+        getOrCreateTagBuilder(BwtBlockTags.STOKES_COOKING_STATIONS).add(BwtBlocks.STOKED_FIRE.get());
 
         addTools();
         addMaterialInheritedBlockTags();
@@ -116,28 +116,28 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
 
     private void addBloodWoodTags() {
         getOrCreateTagBuilder(BwtBlockTags.BLOOD_WOOD_LOGS).add(
-                BwtBlocks.bloodWoodBlocks.logBlock,
-                BwtBlocks.bloodWoodBlocks.woodBlock,
-                BwtBlocks.bloodWoodBlocks.strippedLogBlock,
-                BwtBlocks.bloodWoodBlocks.strippedWoodBlock
+                BloodWoodBlocks.LOG.get(),
+                BloodWoodBlocks.WOOD.get(),
+                BloodWoodBlocks.STRIPPED_LOG.get(),
+                BloodWoodBlocks.STRIPPED_WOOD.get()
         );
         getOrCreateTagBuilder(BwtBlockTags.BLOOD_WOOD_PLANTABLE_ON).add(
                 Blocks.SOUL_SAND,
                 Blocks.SOUL_SOIL,
-                BwtBlocks.soulSandPlanterBlock
+                BwtBlocks.SOUL_SAND_PLANTER.get()
         );
         getOrCreateTagBuilder(BlockTags.LOGS).forceAddTag(BwtBlockTags.BLOOD_WOOD_LOGS);
-        getOrCreateTagBuilder(BlockTags.LEAVES).add(BwtBlocks.bloodWoodBlocks.leavesBlock);
-        getOrCreateTagBuilder(BlockTags.SAPLINGS).add(BwtBlocks.bloodWoodBlocks.saplingBlock);
-        getOrCreateTagBuilder(BlockTags.PLANKS).add(BwtBlocks.bloodWoodBlocks.planksBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_BUTTONS).add(BwtBlocks.bloodWoodBlocks.buttonBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_FENCES).add(BwtBlocks.bloodWoodBlocks.fenceBlock);
-        getOrCreateTagBuilder(BlockTags.FENCE_GATES).add(BwtBlocks.bloodWoodBlocks.fenceGateBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_PRESSURE_PLATES).add(BwtBlocks.bloodWoodBlocks.pressurePlateBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_SLABS).add(BwtBlocks.bloodWoodBlocks.slabBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_STAIRS).add(BwtBlocks.bloodWoodBlocks.stairsBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_DOORS).add(BwtBlocks.bloodWoodBlocks.doorBlock);
-        getOrCreateTagBuilder(BlockTags.WOODEN_TRAPDOORS).add(BwtBlocks.bloodWoodBlocks.trapdoorBlock);
+        getOrCreateTagBuilder(BlockTags.LEAVES).add(BloodWoodBlocks.LEAVES.get());
+        getOrCreateTagBuilder(BlockTags.SAPLINGS).add(BloodWoodBlocks.SAPLING.get());
+        getOrCreateTagBuilder(BlockTags.PLANKS).add(BloodWoodBlocks.PLANKS.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_BUTTONS).add(BloodWoodBlocks.BUTTON.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_FENCES).add(BloodWoodBlocks.FENCE.get());
+        getOrCreateTagBuilder(BlockTags.FENCE_GATES).add(BloodWoodBlocks.FENCE_GATE.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_PRESSURE_PLATES).add(BloodWoodBlocks.PRESSURE_PLATE.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_SLABS).add(BloodWoodBlocks.SLAB.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_STAIRS).add(BloodWoodBlocks.STAIRS.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_DOORS).add(BloodWoodBlocks.DOOR.get());
+        getOrCreateTagBuilder(BlockTags.WOODEN_TRAPDOORS).add(BloodWoodBlocks.TRAPDOOR.get());
     }
 
     private void addTools() {
@@ -155,93 +155,93 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         getOrCreateTagBuilder(BwtBlockTags.MATTOCK_MINEABLE).forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE).forceAddTag(BlockTags.MINEABLE_WITH_SHOVEL);
         getOrCreateTagBuilder(BwtBlockTags.BATTLEAXE_MINEABLE).forceAddTag(BlockTags.MINEABLE_WITH_AXE).forceAddTag(BlockTags.SWORD_EFFICIENT);
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(BwtBlocks.anchorBlock)
-                .add(BwtBlocks.blockDispenserBlock)
-                .add(BwtBlocks.buddyBlock)
-                .add(BwtBlocks.cauldronBlock)
-                .add(BwtBlocks.concentratedHellfireBlock)
-                .add(BwtBlocks.crucibleBlock)
-                .add(BwtBlocks.detectorBlock)
-                .add(BwtBlocks.handCrankBlock)
-                .add(BwtBlocks.hibachiBlock)
+                .add(BwtBlocks.ANCHOR.get())
+                .add(BwtBlocks.BLOCK_DISPENSER.get())
+                .add(BwtBlocks.BUDDY.get())
+                .add(BwtBlocks.CAULDRON.get())
+                .add(BwtBlocks.CONCENTRATED_HELLFIRE.get())
+                .add(BwtBlocks.CRUCIBLE.get())
+                .add(BwtBlocks.DETECTOR.get())
+                .add(BwtBlocks.HAND_CRANK.get())
+                .add(BwtBlocks.HIBACHI.get())
 //                .add(BwtBlocks.infernalEnchanterBlock)
-                .add(BwtBlocks.kilnBlock)
-                .add(BwtBlocks.lensBlock)
-                .add(BwtBlocks.lightBlockBlock)
-                .add(BwtBlocks.millStoneBlock)
-                .add(BwtBlocks.obsidianDetectorRailBlock)
-                .add(BwtBlocks.obsidianPressurePlateBlock)
+                .add(BwtBlocks.KILN.get())
+                .add(BwtBlocks.LENS.get())
+                .add(BwtBlocks.LIGHT_BLOCK.get())
+                .add(BwtBlocks.MILL_STONE.get())
+                .add(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get())
+                .add(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get())
 //                .add(BwtBlocks.pedestalBlock)
-                .add(BwtBlocks.planterBlock)
-                .add(BwtBlocks.ropeBlock)
-                .add(BwtBlocks.soapBlock)
-                .add(BwtBlocks.soilPlanterBlock)
-                .add(BwtBlocks.soulForgeBlock)
-                .add(BwtBlocks.soulSandPlanterBlock)
-                .add(BwtBlocks.grassPlanterBlock)
-                .add(BwtBlocks.stoneDetectorRailBlock)
-                .add(BwtBlocks.turntableBlock)
-                .add(BwtBlocks.urnBlock);
+                .add(BwtBlocks.PLANTER.get())
+                .add(BwtBlocks.ROPE.get())
+                .add(BwtBlocks.SOAP.get())
+                .add(BwtBlocks.SOIL_PLANTER.get())
+                .add(BwtBlocks.SOUL_FORGE.get())
+                .add(BwtBlocks.SOUL_SAND_PLANTER.get())
+                .add(BwtBlocks.GRASS_PLANTER.get())
+                .add(BwtBlocks.STONE_DETECTOR_RAIL.get())
+                .add(BwtBlocks.TURNTABLE.get())
+                .add(BwtBlocks.URN.get());
 
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(BwtBlocks.dungBlock)
-                .add(BwtBlocks.unfiredDecoratedPotBlock)
-                .add(BwtBlocks.unfiredDecoratedPotBlockWithSherds)
-                .add(BwtBlocks.unfiredCrucibleBlock)
-                .add(BwtBlocks.unfiredPlanterBlock)
-                .add(BwtBlocks.unfiredVaseBlock)
-                .add(BwtBlocks.unfiredUrnBlock)
-                .add(BwtBlocks.unfiredFlowerPotBlock)
-                .add(BwtBlocks.dirtSlabBlock)
-                .add(BwtBlocks.dirtPathSlabBlock)
-                .add(BwtBlocks.grassSlabBlock)
-                .add(BwtBlocks.myceliumSlabBlock)
-                .add(BwtBlocks.podzolSlabBlock);
+                .add(BwtBlocks.DUNG.get())
+                .add(BwtBlocks.UNFIRED_DECORATED_POT.get())
+                .add(BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get())
+                .add(BwtBlocks.UNFIRED_CRUCIBLE.get())
+                .add(BwtBlocks.UNFIRED_PLANTER.get())
+                .add(BwtBlocks.UNFIRED_VASE.get())
+                .add(BwtBlocks.UNFIRED_URN.get())
+                .add(BwtBlocks.UNFIRED_FLOWER_POT.get())
+                .add(BwtBlocks.DIRT_SLAB.get())
+                .add(BwtBlocks.DIRT_PATH_SLAB.get())
+                .add(BwtBlocks.GRASS_SLAB.get())
+                .add(BwtBlocks.MYCELIUM_SLAB.get())
+                .add(BwtBlocks.PODZOL_SLAB.get());
 
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE)
-                .add(BwtBlocks.axleBlock)
-                .add(BwtBlocks.axlePowerSourceBlock)
-                .add(BwtBlocks.bellowsBlock)
-                .add(BwtBlocks.bloodWoodBlocks.logBlock)
-                .add(BwtBlocks.bloodWoodBlocks.strippedLogBlock)
-                .add(BwtBlocks.bloodWoodBlocks.woodBlock)
-                .add(BwtBlocks.bloodWoodBlocks.strippedWoodBlock)
-                .add(BwtBlocks.bloodWoodBlocks.planksBlock)
-                .add(BwtBlocks.bloodWoodBlocks.buttonBlock)
-                .add(BwtBlocks.bloodWoodBlocks.fenceBlock)
-                .add(BwtBlocks.bloodWoodBlocks.fenceGateBlock)
-                .add(BwtBlocks.bloodWoodBlocks.pressurePlateBlock)
-                .add(BwtBlocks.bloodWoodBlocks.slabBlock)
-                .add(BwtBlocks.bloodWoodBlocks.stairsBlock)
-                .add(BwtBlocks.bloodWoodBlocks.doorBlock)
-                .add(BwtBlocks.bloodWoodBlocks.trapdoorBlock)
-                .add(BwtBlocks.gearBoxBlock)
-                .add(BwtBlocks.redstoneClutchBlock)
-                .add(BwtBlocks.grateBlock)
-                .add(BwtBlocks.hopperBlock)
-                .add(BwtBlocks.platformBlock)
-                .add(BwtBlocks.pulleyBlock)
-                .add(BwtBlocks.ropeBlock)
-                .add(BwtBlocks.ropeCoilBlock)
-                .add(BwtBlocks.sawBlock)
-                .add(BwtBlocks.slatsBlock)
-                .add(BwtBlocks.soapBlock)
-                .add(BwtBlocks.screwPumpBlock)
+                .add(BwtBlocks.AXLE.get())
+                .add(BwtBlocks.AXLE_POWER_SOURCE.get())
+                .add(BwtBlocks.BELLOWS.get())
+                .add(BloodWoodBlocks.LOG.get())
+                .add(BloodWoodBlocks.STRIPPED_LOG.get())
+                .add(BloodWoodBlocks.WOOD.get())
+                .add(BloodWoodBlocks.STRIPPED_WOOD.get())
+                .add(BloodWoodBlocks.PLANKS.get())
+                .add(BloodWoodBlocks.BUTTON.get())
+                .add(BloodWoodBlocks.FENCE.get())
+                .add(BloodWoodBlocks.FENCE_GATE.get())
+                .add(BloodWoodBlocks.PRESSURE_PLATE.get())
+                .add(BloodWoodBlocks.SLAB.get())
+                .add(BloodWoodBlocks.STAIRS.get())
+                .add(BloodWoodBlocks.DOOR.get())
+                .add(BloodWoodBlocks.TRAPDOOR.get())
+                .add(BwtBlocks.GEAR_BOX.get())
+                .add(BwtBlocks.REDSTONE_CLUTCH.get())
+                .add(BwtBlocks.GRATE.get())
+                .add(BwtBlocks.HOPPER.get())
+                .add(BwtBlocks.PLATFORM.get())
+                .add(BwtBlocks.PULLEY.get())
+                .add(BwtBlocks.ROPE.get())
+                .add(BwtBlocks.ROPE_COIL.get())
+                .add(BwtBlocks.SAW.get())
+                .add(BwtBlocks.SLATS.get())
+                .add(BwtBlocks.SOAP.get())
+                .add(BwtBlocks.SCREW_PUMP.get())
 //                .add(BwtBlocks.tableBlock)
-                .add(BwtBlocks.wickerBlock)
-                .add(BwtBlocks.wickerSlabBlock)
-                .add(BwtBlocks.wickerPaneBlock);
+                .add(BwtBlocks.WICKER.get())
+                .add(BwtBlocks.WICKER_SLAB.get())
+                .add(BwtBlocks.WICKER_PANE.get());
 
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE)
-                .add(BwtBlocks.bloodWoodBlocks.leavesBlock)
-                .add(BwtBlocks.paddingBlock);
+                .add(BloodWoodBlocks.LEAVES.get())
+                .add(BwtBlocks.PADDING.get());
 
         // Where do these go?
-//        .add(BwtBlocks.miningChargeBlock)
+//        .add(BwtBlocks.MINING_CHARGE.get())
 //        .add(BwtBlocks.netherGrothBlock)
 //        .add(BwtBlocks.stakeBlock)
 
-        getOrCreateTagBuilder(BlockTags.SWORD_EFFICIENT).add(BwtBlocks.ropeBlock, BwtBlocks.hempCropBlock);
+        getOrCreateTagBuilder(BlockTags.SWORD_EFFICIENT).add(BwtBlocks.ROPE.get(), BwtBlocks.HEMP_CROP.get());
     }
 
     protected void addMaterialInheritedBlockTags() {
@@ -290,7 +290,7 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
 
     protected void addSawTags() {
         getOrCreateTagBuilder(BwtBlockTags.SURVIVES_SAW_BLOCK)
-                .add(BwtBlocks.companionSlabBlock)
+                .add(BwtBlocks.COMPANION_SLAB.get())
                 .add(Blocks.MELON_STEM)
                 .add(Blocks.PUMPKIN_STEM)
                 .add(Blocks.ATTACHED_MELON_STEM)
@@ -376,15 +376,15 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 .add(Blocks.WEEPING_VINES)
                 .add(Blocks.WEEPING_VINES_PLANT)
                 .add(Blocks.WHEAT)
-                .add(BwtBlocks.axleBlock)
-                .add(BwtBlocks.gearBoxBlock)
-                .add(BwtBlocks.redstoneClutchBlock)
-                .add(BwtBlocks.sawBlock)
-                .add(BwtBlocks.grateBlock)
-                .add(BwtBlocks.slatsBlock)
-                .add(BwtBlocks.wickerPaneBlock)
-                .add(BwtBlocks.hempCropBlock)
-                .add(BwtBlocks.companionSlabBlock);
+                .add(BwtBlocks.AXLE.get())
+                .add(BwtBlocks.GEAR_BOX.get())
+                .add(BwtBlocks.REDSTONE_CLUTCH.get())
+                .add(BwtBlocks.SAW.get())
+                .add(BwtBlocks.GRATE.get())
+                .add(BwtBlocks.SLATS.get())
+                .add(BwtBlocks.WICKER_PANE.get())
+                .add(BwtBlocks.HEMP_CROP.get())
+                .add(BwtBlocks.COMPANION_SLAB.get());
     }
 
     protected void addDirtSlabCompatibilityTags() {
@@ -398,12 +398,12 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 .add(Blocks.MUD)
                 .add(Blocks.MUDDY_MANGROVE_ROOTS);
         getOrCreateTagBuilder(BwtBlockTags.CAN_CONVERT_TO_PODZOL_SLAB)
-                .add(BwtBlocks.dirtSlabBlock)
-                .add(BwtBlocks.grassSlabBlock)
-                .add(BwtBlocks.myceliumSlabBlock);
+                .add(BwtBlocks.DIRT_SLAB.get())
+                .add(BwtBlocks.GRASS_SLAB.get())
+                .add(BwtBlocks.MYCELIUM_SLAB.get());
     }
 
     protected void addModCompatibilityTags() {
-        getOrCreateTagBuilder(CompatibilityTags.UNAFFECTED_BY_RICH_SOIL).add(BwtBlocks.hempCropBlock);
+        getOrCreateTagBuilder(CompatibilityTags.UNAFFECTED_BY_RICH_SOIL).add(BwtBlocks.HEMP_CROP.get());
     }
 }

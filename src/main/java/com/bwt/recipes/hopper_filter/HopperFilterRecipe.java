@@ -43,12 +43,12 @@ public record HopperFilterRecipe(
 ) implements Recipe<HopperFilterRecipeInput> {
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.hopperBlock);
+        return new ItemStack(BwtBlocks.HOPPER.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.HOPPER_FILTER_RECIPE_SERIALIZER;
+        return BwtRecipes.HOPPER_FILTER_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -68,7 +68,7 @@ public record HopperFilterRecipe(
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.HOPPER_FILTER_RECIPE_TYPE;
+        return BwtRecipes.HOPPER_FILTER_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

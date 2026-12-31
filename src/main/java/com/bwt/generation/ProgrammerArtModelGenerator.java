@@ -25,60 +25,60 @@ public class ProgrammerArtModelGenerator extends ModelGenerator {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
         generateGrothedNetherrack(blockStateModelGenerator);
-        blockStateModelGenerator.createTrivialBlock(BwtBlocks.concentratedHellfireBlock, TexturedModel.CUBE);
-        generatePaneBlock(blockStateModelGenerator, BwtBlocks.grateBlock);
-        generatePaneBlock(blockStateModelGenerator, BwtBlocks.slatsBlock);
-        generatePaneBlock(blockStateModelGenerator, BwtBlocks.wickerPaneBlock);
+        blockStateModelGenerator.createTrivialBlock(BwtBlocks.CONCENTRATED_HELLFIRE.get(), TexturedModel.CUBE);
+        generatePaneBlock(blockStateModelGenerator, BwtBlocks.GRATE.get());
+        generatePaneBlock(blockStateModelGenerator, BwtBlocks.SLATS.get());
+        generatePaneBlock(blockStateModelGenerator, BwtBlocks.WICKER_PANE.get());
         blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator
-                .multiVariant(BwtBlocks.lensBlock,
+                .multiVariant(BwtBlocks.LENS.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
                                 TexturedModel.createDefault(TextureMapping::commandBlock, ModelTemplates.COMMAND_BLOCK)
-                                        .create(BwtBlocks.lensBlock, blockStateModelGenerator.modelOutput)
+                                        .create(BwtBlocks.LENS.get(), blockStateModelGenerator.modelOutput)
                         )
                 ).with(BlockModelGenerators.createFacingDispatch())
         );
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.sawBlock,
+                        BwtBlocks.SAW.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
-                                ModelLocationUtils.getModelLocation(BwtBlocks.sawBlock)
+                                ModelLocationUtils.getModelLocation(BwtBlocks.SAW.get())
                         )
                 ).with(createUpDefaultRotationStates())
         );
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.soapBlock, Variant.variant().with(VariantProperties.MODEL, TexturedModel.createDefault(block -> TextureMapping.orientableCubeOnlyTop(block).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_side")), ModelTemplates.CUBE_ORIENTABLE).create(BwtBlocks.soapBlock, blockStateModelGenerator.modelOutput)))
+                MultiVariantGenerator.multiVariant(BwtBlocks.SOAP.get(), Variant.variant().with(VariantProperties.MODEL, TexturedModel.createDefault(block -> TextureMapping.orientableCubeOnlyTop(block).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_side")), ModelTemplates.CUBE_ORIENTABLE).create(BwtBlocks.SOAP.get(), blockStateModelGenerator.modelOutput)))
                         .with(BlockModelGenerators.createFacingDispatch())
         );
         blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator
-                .multiVariant(BwtBlocks.vineTrapBlock)
+                .multiVariant(BwtBlocks.VINE_TRAP.get())
                 .with(
                         PropertyDispatch.property(VineTrapBlock.HALF)
-                                .select(Half.BOTTOM, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.vineTrapBlock)))
-                                .select(Half.TOP, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.vineTrapBlock)).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                                .select(Half.BOTTOM, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.VINE_TRAP.get())))
+                                .select(Half.TOP, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.VINE_TRAP.get())).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
                 )
         );
-        TexturedModel.ORIENTABLE.create(BwtBlocks.bellowsBlock, blockStateModelGenerator.modelOutput);
-        ModelTemplates.SLAB_BOTTOM.create(BwtBlocks.wickerSlabBlock, TexturedModel.CUBE.get(BwtBlocks.wickerBlock).getMapping(), blockStateModelGenerator.modelOutput);
-        ModelTemplates.SLAB_TOP.create(BwtBlocks.wickerSlabBlock, TexturedModel.CUBE.get(BwtBlocks.wickerBlock).getMapping(), blockStateModelGenerator.modelOutput);
-        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.kilnBlock, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(Blocks.BRICKS))));
+        TexturedModel.ORIENTABLE.create(BwtBlocks.BELLOWS.get(), blockStateModelGenerator.modelOutput);
+        ModelTemplates.SLAB_BOTTOM.create(BwtBlocks.WICKER_SLAB.get(), TexturedModel.CUBE.get(BwtBlocks.WICKER.get()).getMapping(), blockStateModelGenerator.modelOutput);
+        ModelTemplates.SLAB_TOP.create(BwtBlocks.WICKER_SLAB.get(), TexturedModel.CUBE.get(BwtBlocks.WICKER.get()).getMapping(), blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.KILN.get(), Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(Blocks.BRICKS))));
     }
 
     public void generateGrothedNetherrack(BlockModelGenerators blockStateModelGenerator) {
         TexturedModel netherrackTexturedModel = TexturedModel.CUBE.get(Blocks.NETHERRACK);
         ResourceLocation netherrackTexture = netherrackTexturedModel.getMapping().get(TextureSlot.ALL);
         TextureMapping grothedNetherrackTextureMap = new TextureMapping()
-                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.grothedNetherrackBlock, "_side"))
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.grothedNetherrackBlock, "_top"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.GROTHED_NETHERRACK.get(), "_side"))
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.GROTHED_NETHERRACK.get(), "_top"))
                 .put(TextureSlot.BOTTOM, netherrackTexture);
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.grothedNetherrackBlock,
+                        BwtBlocks.GROTHED_NETHERRACK.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
                                 ModelTemplates.CUBE_BOTTOM_TOP.create(
-                                        BwtBlocks.grothedNetherrackBlock,
+                                        BwtBlocks.GROTHED_NETHERRACK.get(),
                                         grothedNetherrackTextureMap,
                                         blockStateModelGenerator.modelOutput
                                 )

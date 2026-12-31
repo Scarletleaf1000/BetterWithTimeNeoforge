@@ -60,8 +60,8 @@ public class RopeBlock extends Block {
         BlockState downState = ctx.getLevel().getBlockState(ctx.getClickedPos().below());
         if (stateValid(upState)) {
             return defaultBlockState()
-                    .setValue(ANCHORED_ABOVE, upState.is(BwtBlocks.anchorBlock) && upState.getValue(AnchorBlock.FACING) != Direction.UP)
-                    .setValue(ANCHORED_BELOW, downState.is(BwtBlocks.anchorBlock) && downState.getValue(AnchorBlock.FACING) != Direction.DOWN);
+                    .setValue(ANCHORED_ABOVE, upState.is(BwtBlocks.ANCHOR.get()) && upState.getValue(AnchorBlock.FACING) != Direction.UP)
+                    .setValue(ANCHORED_BELOW, downState.is(BwtBlocks.ANCHOR.get()) && downState.getValue(AnchorBlock.FACING) != Direction.DOWN);
         }
         return null;
     }
@@ -92,21 +92,21 @@ public class RopeBlock extends Block {
             level.scheduleTick(pos, this, 1);
         }
         return switch (direction) {
-            case UP -> state.setValue(ANCHORED_ABOVE, neighborState.is(BwtBlocks.anchorBlock) && neighborState.getValue(AnchorBlock.FACING) != Direction.UP);
-            case DOWN -> state.setValue(ANCHORED_BELOW, neighborState.is(BwtBlocks.anchorBlock) && neighborState.getValue(AnchorBlock.FACING) != Direction.DOWN);
+            case UP -> state.setValue(ANCHORED_ABOVE, neighborState.is(BwtBlocks.ANCHOR.get()) && neighborState.getValue(AnchorBlock.FACING) != Direction.UP);
+            case DOWN -> state.setValue(ANCHORED_BELOW, neighborState.is(BwtBlocks.ANCHOR.get()) && neighborState.getValue(AnchorBlock.FACING) != Direction.DOWN);
             default -> state;
         };
     }
 
     public boolean stateValid(BlockState upState) {
-        return upState.is(BwtBlocks.ropeBlock)
-                || (upState.is(BwtBlocks.anchorBlock) && !upState.getValue(AnchorBlock.FACING).equals(Direction.UP)
-                || upState.is(BwtBlocks.pulleyBlock));
+        return upState.is(BwtBlocks.ROPE.get())
+                || (upState.is(BwtBlocks.ANCHOR.get()) && !upState.getValue(AnchorBlock.FACING).equals(Direction.UP)
+                || upState.is(BwtBlocks.PULLEY.get()));
     }
 
     public static BlockPos getBottomRopePos(Level level, BlockPos attachmentPos) {
         BlockPos.MutableBlockPos mutablePos = attachmentPos.mutable();
-        while (level.getBlockState(mutablePos.below()).is(BwtBlocks.ropeBlock)) {
+        while (level.getBlockState(mutablePos.below()).is(BwtBlocks.ROPE.get())) {
             mutablePos.move(Direction.DOWN);
         }
         return mutablePos.immutable();

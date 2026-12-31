@@ -33,7 +33,7 @@ public class MillStoneCategory extends BwtRecipeCategoryBase<MillStoneRecipe> {
                 27,
                 Component.translatable("emi.category.bwt.mill_stone"),
                 guiHelper,
-                BwtBlocks.millStoneBlock,
+                BwtBlocks.MILL_STONE.get(),
                 null
         );
     }

@@ -17,12 +17,12 @@ public class TurntableRecipeGenerator extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput exporter) {
-        TurntableRecipe.JsonBuilder.create(Blocks.CLAY, BwtBlocks.unfiredDecoratedPotBlock).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredDecoratedPotBlock, BwtBlocks.unfiredCrucibleBlock).drops(Items.CLAY_BALL).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredCrucibleBlock, BwtBlocks.unfiredPlanterBlock).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredPlanterBlock, BwtBlocks.unfiredVaseBlock).drops(Items.CLAY_BALL).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredVaseBlock, BwtBlocks.unfiredUrnBlock).drops(Items.CLAY_BALL).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredUrnBlock, BwtBlocks.unfiredFlowerPotBlock).markDefault().save(exporter);
-        TurntableRecipe.JsonBuilder.create(BwtBlocks.unfiredFlowerPotBlock, Blocks.AIR).drops(Items.CLAY_BALL).save(exporter);
+        TurntableRecipe.JsonBuilder.create(Blocks.CLAY, BwtBlocks.UNFIRED_DECORATED_POT.get()).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_DECORATED_POT.get(), BwtBlocks.UNFIRED_CRUCIBLE.get()).drops(Items.CLAY_BALL).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_CRUCIBLE.get(), BwtBlocks.UNFIRED_PLANTER.get()).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_PLANTER.get(), BwtBlocks.UNFIRED_VASE.get()).drops(Items.CLAY_BALL).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_VASE.get(), BwtBlocks.UNFIRED_URN.get()).drops(Items.CLAY_BALL).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_URN.get(), BwtBlocks.UNFIRED_FLOWER_POT.get()).markDefault().save(exporter);
+        TurntableRecipe.JsonBuilder.create(BwtBlocks.UNFIRED_FLOWER_POT.get(), Blocks.AIR).drops(Items.CLAY_BALL).save(exporter);
     }
 }

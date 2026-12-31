@@ -156,7 +156,7 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
             return;
         }
 
-        if (inventory.hasAnyMatching(itemStack -> itemStack.is(BwtItems.dungItem))
+        if (inventory.hasAnyMatching(itemStack -> itemStack.is(BwtItems.DUNG.get()))
                 && inventory.hasAnyMatching(itemStack -> itemStack.getComponents().get(DataComponents.FOOD) != null)) {
             spoilFood();
         }
@@ -344,7 +344,7 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
                     continue;
                 }
                 long count = slot.extract(resource, resource.getItem().getDefaultMaxStackSize(), transaction);
-                slot.insert(ItemVariant.of(BwtItems.foulFoodItem), count, transaction);
+                slot.insert(ItemVariant.of(BwtItems.FOUL_FOOD.get()), count, transaction);
             }
             transaction.commit();
         }

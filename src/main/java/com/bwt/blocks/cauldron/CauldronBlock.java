@@ -45,6 +45,6 @@ public class CauldronBlock extends AbstractCookingPotBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> givenType) {
-        return CauldronBlock.validateTicker(level, givenType, BwtBlockEntities.cauldronBlockEntity);
+        return CauldronBlock.validateTicker(level, givenType, BwtBlockEntities.CAULDRON.get());
     }
 }

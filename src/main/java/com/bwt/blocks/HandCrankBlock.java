@@ -155,19 +155,19 @@ public class HandCrankBlock extends Block {
     }
 
     public void playClick(Level level, BlockPos pos) {
-        level.playSound(null, pos, BwtSoundEvents.HAND_CRANK_CLICK, SoundSource.BLOCKS, 1.0f,  2.0f);
+        level.playSound(null, pos, BwtSoundEvents.HAND_CRANK_CLICK.get(), SoundSource.BLOCKS, 1.0f,  2.0f);
     }
 
     public void playEndingClick(Level level, BlockPos pos) {
-        level.playSound(null, pos, BwtSoundEvents.HAND_CRANK_CLICK, SoundSource.BLOCKS, 1.0f,  0.75f);
+        level.playSound(null, pos, BwtSoundEvents.HAND_CRANK_CLICK.get(), SoundSource.BLOCKS, 1.0f,  0.75f);
     }
 
     public void breakWithDrop(Level level, BlockPos pos) {
         BlockState airState = Blocks.AIR.defaultBlockState();
         level.setBlockAndUpdate(pos, airState);
         Vec3 centerPos = pos.getCenter();
-        level.playLocalSound(pos, BwtSoundEvents.MECH_EXPLODE, SoundSource.BLOCKS, 0.5f, 1, false);
-        for (Item item : new Item[]{Items.STICK, Items.STONE, BwtItems.gearItem}) {
+        level.playLocalSound(pos, BwtSoundEvents.MECH_EXPLODE.get(), SoundSource.BLOCKS, 0.5f, 1, false);
+        for (Item item : new Item[]{Items.STICK, Items.STONE, BwtItems.GEAR.get()}) {
             ItemEntity itemEntity = new ItemEntity(level, centerPos.x, centerPos.y, centerPos.z, item.getDefaultInstance());
             itemEntity.setDeltaMovement(level.random.nextDouble() * -0.01 + 0.02, 0.2, level.random.nextDouble() * -0.01 + 0.02);
             level.addFreshEntity(itemEntity);

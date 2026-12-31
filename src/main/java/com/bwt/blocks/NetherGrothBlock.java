@@ -93,7 +93,7 @@ public class NetherGrothBlock extends Block {
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean notify) {
         super.onPlace(state, level, pos, oldState, notify);
         if (level.getBlockState(pos.below()).is(Blocks.NETHERRACK)) {
-            level.setBlockAndUpdate(pos.below(), BwtBlocks.grothedNetherrackBlock.defaultBlockState());
+            level.setBlockAndUpdate(pos.below(), BwtBlocks.GROTHED_NETHERRACK.get().defaultBlockState());
         }
     }
 
@@ -121,7 +121,7 @@ public class NetherGrothBlock extends Block {
         BlockState stateBelow = level.getBlockState(pos.below());
         // TODO consider if we wanna do other blocks in a block tag
         // Adding nether quartz, nether gold ore, and then even more questionably: soul sand, magma, basalt, blackstone
-        boolean isOnNetherrack = stateBelow.is(BwtBlocks.grothedNetherrackBlock) || stateBelow.is(Blocks.NETHERRACK);
+        boolean isOnNetherrack = stateBelow.is(BwtBlocks.GROTHED_NETHERRACK.get()) || stateBelow.is(Blocks.NETHERRACK);
 
         // Attempt to grow
         if (height < MAX_AGE) {
@@ -182,7 +182,7 @@ public class NetherGrothBlock extends Block {
 
         // Set the block that it spreads to Grothed Netherrack
         if (level.getBlockState(pos.below()).is(Blocks.NETHERRACK)) {
-            level.setBlockAndUpdate(pos.below(), BwtBlocks.grothedNetherrackBlock.defaultBlockState());
+            level.setBlockAndUpdate(pos.below(), BwtBlocks.GROTHED_NETHERRACK.get().defaultBlockState());
         }
     }
 
@@ -236,7 +236,7 @@ public class NetherGrothBlock extends Block {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         // Revert Grothed Netherrack back to normal when block is broken
-        if (level.getBlockState(pos.below()).is(BwtBlocks.grothedNetherrackBlock)) {
+        if (level.getBlockState(pos.below()).is(BwtBlocks.GROTHED_NETHERRACK.get())) {
             level.setBlock(pos.below(), Blocks.NETHERRACK.defaultBlockState(), Block.UPDATE_ALL);
         }
         return super.playerWillDestroy(level, pos, state, player);

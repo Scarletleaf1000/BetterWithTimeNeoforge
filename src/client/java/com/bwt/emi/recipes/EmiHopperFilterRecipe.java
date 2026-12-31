@@ -145,7 +145,7 @@ public class EmiHopperFilterRecipe implements EmiRecipe {
         }
 
         widgets.addSlot(this.filter, 18*2, 18).drawBack(false).recipeContext(this);
-        widgets.addSlot(EmiStack.of(BwtBlocks.hopperBlock), 18*2, 18*2).drawBack(false).recipeContext(this);
+        widgets.addSlot(EmiStack.of(BwtBlocks.HOPPER.get()), 18*2, 18*2).drawBack(false).recipeContext(this);
         var result = this.getResult();
         if(result != null && !result.isEmpty()) {
             widgets.addSlot(this.getResult(), 9*7, 18*2).drawBack(true).recipeContext(this);

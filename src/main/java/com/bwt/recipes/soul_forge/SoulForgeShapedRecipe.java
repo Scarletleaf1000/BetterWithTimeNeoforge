@@ -37,12 +37,12 @@ public class SoulForgeShapedRecipe extends ShapedRecipe implements SoulForgeReci
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.SOUL_FORGE_SHAPED_RECIPE_SERIALIZER;
+        return BwtRecipes.SOUL_FORGE_SHAPED_RECIPE_SERIALIZER.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.SOUL_FORGE_RECIPE_TYPE;
+        return BwtRecipes.SOUL_FORGE_RECIPE_TYPE.get();
     }
 
     @Override

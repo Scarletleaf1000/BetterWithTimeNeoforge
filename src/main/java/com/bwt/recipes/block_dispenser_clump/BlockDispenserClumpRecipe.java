@@ -119,17 +119,17 @@ public record BlockDispenserClumpRecipe(IngredientWithCount item, ItemStack bloc
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.blockDispenserBlock);
+        return new ItemStack(BwtBlocks.BLOCK_DISPENSER.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_SERIALIZER;
+        return BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_SERIALIZER.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_TYPE;
+        return BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_TYPE.get();
     }
 
     public static class Serializer implements RecipeSerializer<BlockDispenserClumpRecipe> {

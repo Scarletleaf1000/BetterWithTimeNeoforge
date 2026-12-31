@@ -33,9 +33,9 @@ public class BwtConfiguredFeatures extends FabricDynamicRegistryProvider {
                 new ConfiguredFeature<>(
                         Feature.TREE,
                         new TreeConfiguration.TreeConfigurationBuilder(
-                                BlockStateProvider.simple(BwtBlocks.bloodWoodBlocks.logBlock.defaultBlockState().setValue(BloodWoodLogBlock.CAN_GROW, true)),
+                                BlockStateProvider.simple(BloodWoodBlocks.LOG.get().defaultBlockState().setValue(BloodWoodLogBlock.CAN_GROW, true)),
                                 new BloodWoodTrunkPlacer(4, 2, 0),
-                                BlockStateProvider.simple(BwtBlocks.bloodWoodBlocks.leavesBlock),
+                                BlockStateProvider.simple(BloodWoodBlocks.LEAVES.get()),
                                 new BlobFoliagePlacer(
                                         ConstantInt.of(2),
                                         ConstantInt.of(0),

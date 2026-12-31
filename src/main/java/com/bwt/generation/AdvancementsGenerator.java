@@ -49,7 +49,7 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
     public void generateAdvancement(HolderLookup.Provider registryLookup, Consumer<AdvancementHolder> consumer) {
         AdvancementHolder rootAdvancement = Advancement.Builder.advancement()
                 .display(
-                        BwtBlocks.companionCubeBlock,
+                        BwtBlocks.COMPANION_CUBE.get(),
                         Component.literal("Better With Time"),
                         Component.literal("Made with love, and souls"),
                         background,
@@ -61,18 +61,18 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
                 .addCriterion("active_immediately", PlayerTrigger.TriggerInstance.tick())
                 .save(consumer, Id.MOD_ID + "/root");
         AdvancementHolder hempSeedsAdvancement = itemAdvancement(
-                BwtItems.hempSeedsItem,
+                BwtItems.HEMP_SEEDS.get(),
                 "The Beginning",
                 "Till grass to find hemp seeds"
         ).parent(rootAdvancement).save(consumer, Id.MOD_ID + "/got_hemp_seeds");
         AdvancementHolder hempFiberAdvancement = itemAdvancement(
-                BwtItems.hempFiberItem,
+                BwtItems.HEMP_FIBER.get(),
                 "Manual Labor",
                 "Grind your first hemp by hand in a mill stone with a hand crank"
         ).parent(hempSeedsAdvancement).save(consumer, Id.MOD_ID + "/got_hemp_fiber");
         AdvancementHolder windmillAdvancement = Advancement.Builder.advancement().parent(hempFiberAdvancement)
                 .display(
-                        BwtItems.windmillItem,
+                        BwtItems.WINDMILL.get(),
                         Component.literal("Mechanical Age"),
                         Component.literal("Make space for your first windmill and place it on an axle"),
                         background,
@@ -81,31 +81,31 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("placed_windmill", SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity().of(BwtEntities.windmillEntity)))
+                .addCriterion("placed_windmill", SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity().of(BwtEntities.WINDMILL.get())))
                 .save(consumer, Id.MOD_ID + "/placed_windmill");
 
         AdvancementHolder cauldronAdvancement = blockPlacedAdvancement(
-                BwtBlocks.cauldronBlock,
+                BwtBlocks.CAULDRON.get(),
                 "Perpetual Stew",
                 "Place a cauldron over some fire. Baby, you got a stew going!"
         ).parent(rootAdvancement).save(consumer, Id.MOD_ID + "/placed_cauldron");
         AdvancementHolder lightBlockAdvancement = itemAdvancement(
-                BwtBlocks.lightBlockBlock,
+                BwtBlocks.LIGHT_BLOCK.get(),
                 "Underground Grow Operation",
                 "Create a light block. To hemp, it might as well be the sun"
         ).parent(cauldronAdvancement).save(consumer, Id.MOD_ID + "/got_light_block");
         AdvancementHolder dungAdvancement = itemAdvancement(
-                BwtItems.dungItem,
+                BwtItems.DUNG.get(),
                 "The Stench of Progress",
                 "Feed your pet wolf, and let nature take its course"
         ).parent(cauldronAdvancement).save(consumer, Id.MOD_ID + "/got_dung");
         AdvancementHolder tannedLeatherAdvancement = itemAdvancement(
-                BwtItems.tannedLeatherItem,
+                BwtItems.TANNED_LEATHER.get(),
                 "Dung-Tanned",
                 "Tan leather in the cauldron using dung"
         ).parent(dungAdvancement).save(consumer, Id.MOD_ID + "/got_tanned_leather");
         AdvancementHolder sawAdvancement = blockPlacedAdvancement(
-                BwtBlocks.sawBlock,
+                BwtBlocks.SAW.get(),
                 "DIY Carpentry",
                 "Build and power a saw in pursuit of finer wood pieces"
         ).parent(tannedLeatherAdvancement).save(consumer, Id.MOD_ID + "/placed_saw");
@@ -116,45 +116,45 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
                 "Use the saw to chop a plank down into corners. Maybe these smaller pieces can be used more efficiently!"
         ).parent(sawAdvancement).save(consumer, Id.MOD_ID + "/got_wooden_corner");
         AdvancementHolder hopperAdvancement = blockPlacedAdvancement(
-                BwtBlocks.hopperBlock,
+                BwtBlocks.HOPPER.get(),
                 "The Original Hopper",
                 "Place your first mechanical hopper. It has a filter slot; what could that be for?"
         ).parent(cornerAdvancement).save(consumer, Id.MOD_ID + "/placed_hopper");
         AdvancementHolder hellfireDustAdvancement = itemAdvancement(
-                BwtItems.hellfireDustItem,
+                BwtItems.HELLFIRE_DUST.get(),
                 "Soul Extraction",
                 "Extract the souls out of ground netherrack using a soul sand filtered hopper. Be sure to power the hopper to let them escape!"
         ).parent(hopperAdvancement).save(consumer, Id.MOD_ID + "/got_hellfire_dust");
         AdvancementHolder hibachiAdvancement = blockPlacedAdvancement(
-                BwtBlocks.hibachiBlock,
+                BwtBlocks.HIBACHI.get(),
                 "Fire on Demand",
                 "Concentrate hellfire dust in a cauldron, and make a hibachi grill for redstone-toggled fire"
         ).parent(hellfireDustAdvancement).save(consumer, Id.MOD_ID + "/placed_hibachi");
         AdvancementHolder bellowsAdvancement = blockPlacedAdvancement(
-                BwtBlocks.bellowsBlock,
+                BwtBlocks.BELLOWS.get(),
                 "Inhale, Exhale, Repeat",
                 "Build and power the bellows, to stoke the hibachi's fire even further. There's something about the timing..."
         ).parent(sawAdvancement).save(consumer, Id.MOD_ID + "/placed_bellows");
         AdvancementHolder turntableAdvancement = blockPlacedAdvancement(
-                BwtBlocks.turntableBlock,
+                BwtBlocks.TURNTABLE.get(),
                 "The Tables Have Turned",
                 "Build and power the Turntable. Throw some clay on it to make pottery!"
         ).parent(sawAdvancement).save(consumer, Id.MOD_ID + "/placed_turntable");
         AdvancementHolder potteryAdvancement = itemAdvancement(
-                BwtBlocks.unfiredCrucibleBlock,
+                BwtBlocks.UNFIRED_CRUCIBLE.get(),
                 "Potter's Guild",
                 "Spin your first piece of pottern on the Turntable. Next, into the Kiln!",
-                BwtBlocks.unfiredDecoratedPotBlockWithSherds, BwtBlocks.unfiredDecoratedPotBlock, BwtBlocks.unfiredCrucibleBlock, BwtBlocks.unfiredPlanterBlock, BwtBlocks.unfiredVaseBlock, BwtBlocks.unfiredUrnBlock, BwtBlocks.unfiredFlowerPotBlock
+                BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get(), BwtBlocks.UNFIRED_DECORATED_POT.get(), BwtBlocks.UNFIRED_CRUCIBLE.get(), BwtBlocks.UNFIRED_PLANTER.get(), BwtBlocks.UNFIRED_VASE.get(), BwtBlocks.UNFIRED_URN.get(), BwtBlocks.UNFIRED_FLOWER_POT.get()
         ).parent(turntableAdvancement).save(consumer, Id.MOD_ID + "/got_pottery");
         AdvancementHolder glueAdvancement = itemAdvancement(
-                BwtItems.glueItem,
+                BwtItems.GLUE.get(),
                 "Animal Byproducts",
                 "Render animal products into glue and tallow in a Cauldron above stoked fire",
-                BwtItems.glueItem, BwtItems.tallowItem
+                BwtItems.GLUE.get(), BwtItems.TALLOW.get()
         ).parent(bellowsAdvancement).save(consumer, Id.MOD_ID + "/got_glue_or_tallow");
         AdvancementHolder waterWheelAdvancement = Advancement.Builder.advancement().parent(glueAdvancement)
                 .display(
-                        BwtItems.waterWheelItem,
+                        BwtItems.WATER_WHEEL.get(),
                         Component.literal("Mechanical Age 2"),
                         Component.literal("Harness more reliable mechanical power from a Water Wheel"),
                         background,
@@ -163,21 +163,21 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("placed_water_wheel", SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity().of(BwtEntities.waterWheelEntity)))
+                .addCriterion("placed_water_wheel", SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity().of(BwtEntities.WATER_WHEEL.get())))
                 .save(consumer, Id.MOD_ID + "/placed_water_wheel");
         AdvancementHolder kilnAdvancement = itemAdvancement(
                 Blocks.BRICKS,
                 "Fired and Glazed",
                 "Surround your pottery with enough brick blocks above a stoked fire, and it will harden into its final form! The kiln can cook other things, too.",
-                Blocks.DECORATED_POT, BwtBlocks.crucibleBlock, BwtBlocks.planterBlock, BwtBlocks.vaseBlocks.get(DyeColor.WHITE), BwtBlocks.urnBlock
+                Blocks.DECORATED_POT, BwtBlocks.CRUCIBLE.get(), BwtBlocks.PLANTER.get(), BwtBlocks.vaseBlocks.get(DyeColor.WHITE), BwtBlocks.URN.get()
         ).parent(potteryAdvancement).save(consumer, Id.MOD_ID + "/kiln_fired");
         AdvancementHolder soulUrnAdvancement = itemAdvancement(
-                BwtItems.soulUrnItem,
+                BwtItems.SOUL_URN.get(),
                 "Soul Containment",
                 "Capture 8 souls released from a hopper in an urn placed below"
         ).parent(hellfireDustAdvancement).save(consumer, Id.MOD_ID + "/got_soul_urn");
         AdvancementHolder crucibleAdvancement = blockPlacedAdvancement(
-                BwtBlocks.crucibleBlock,
+                BwtBlocks.CRUCIBLE.get(),
                 "Melt and Smelt",
                 "Place a Crucible over stoked fire. It heats up hot enough to melt most metals"
         ).parent(kilnAdvancement).save(consumer, Id.MOD_ID + "/placed_crucible");
@@ -187,7 +187,7 @@ public class AdvancementsGenerator extends FabricAdvancementProvider {
                 "Smelt a netherite ingot in the crucible with iron, coal dust, gold, and a soul urn. Or find one in a loot chest, I guess"
         ).parent(crucibleAdvancement).save(consumer, Id.MOD_ID + "/got_netherite_ingot");
         AdvancementHolder soulForgeAdvancement = blockPlacedAdvancement(
-                BwtBlocks.soulForgeBlock,
+                BwtBlocks.SOUL_FORGE.get(),
                 "A New Age",
                 "Place your first Soul Forge. It's better than an anvil!"
         ).parent(netheriteAdvancement).save(consumer, Id.MOD_ID + "/placed_soul_forge");

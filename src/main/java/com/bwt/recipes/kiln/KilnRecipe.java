@@ -56,12 +56,12 @@ public class KilnRecipe implements Recipe<KilnRecipeInput> {
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.kilnBlock);
+        return new ItemStack(BwtBlocks.KILN.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.KILN_RECIPE_SERIALIZER;
+        return BwtRecipes.KILN_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -94,7 +94,7 @@ public class KilnRecipe implements Recipe<KilnRecipeInput> {
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.KILN_RECIPE_TYPE;
+        return BwtRecipes.KILN_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

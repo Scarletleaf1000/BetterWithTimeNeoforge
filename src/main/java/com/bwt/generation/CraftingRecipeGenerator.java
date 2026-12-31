@@ -65,7 +65,7 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
         generateCompactingRecipes(exporter);
         generateBloodWoodRecipes(exporter);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.stoneDetectorRailBlock, 6)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.STONE_DETECTOR_RAIL.get(), 6)
                 .pattern("i i")
                 .pattern("ipi")
                 .pattern("iri")
@@ -74,40 +74,40 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
                 .define('r', Items.REDSTONE)
                 .unlockedBy(getHasName(Items.STONE_PRESSURE_PLATE), has(Items.STONE_PRESSURE_PLATE))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.obsidianDetectorRailBlock, 6)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get(), 6)
                 .pattern("i i")
                 .pattern("ipi")
                 .pattern("iri")
                 .define('i', Items.IRON_INGOT)
-                .define('p', BwtBlocks.obsidianPressurePlateBlock)
+                .define('p', BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get())
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtBlocks.obsidianPressurePlateBlock), has(BwtBlocks.obsidianPressurePlateBlock))
+                .unlockedBy(getHasName(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get()), has(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.vineTrapBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.VINE_TRAP.get())
                 .pattern("vvv")
                 .define('v', Items.VINE)
                 .unlockedBy(getHasName(Items.VINE), has(Items.VINE))
                 .save(exporter);
-        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.DIRT, BwtBlocks.dirtSlabBlock, "dirt");
-        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.GRASS_BLOCK, BwtBlocks.grassSlabBlock, "grass");
-        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.MYCELIUM, BwtBlocks.myceliumSlabBlock, "mycelium");
-        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.PODZOL, BwtBlocks.podzolSlabBlock, "podzol");
+        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.DIRT, BwtBlocks.DIRT_SLAB.get(), "dirt");
+        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.GRASS_BLOCK, BwtBlocks.GRASS_SLAB.get(), "grass");
+        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.MYCELIUM, BwtBlocks.MYCELIUM_SLAB.get(), "mycelium");
+        offer2x1SlabRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, Blocks.PODZOL, BwtBlocks.PODZOL_SLAB.get(), "podzol");
     }
 
     private void generateBloodWoodRecipes(RecipeOutput exporter) {
-        generateRecipes(exporter, BwtBlocks.bloodWoodBlocks.blockFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
-        planksFromLog(exporter, BwtBlocks.bloodWoodBlocks.planksBlock, BwtItemTags.BLOOD_WOOD_LOGS, 4);
-        woodFromLogs(exporter, BwtBlocks.bloodWoodBlocks.woodBlock, BwtBlocks.bloodWoodBlocks.logBlock);
-        woodFromLogs(exporter, BwtBlocks.bloodWoodBlocks.strippedWoodBlock, BwtBlocks.bloodWoodBlocks.strippedLogBlock);
+        generateRecipes(exporter, BloodWoodBlocks.blockFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
+        planksFromLog(exporter, BloodWoodBlocks.PLANKS.get(), BwtItemTags.BLOOD_WOOD_LOGS, 4);
+        woodFromLogs(exporter, BloodWoodBlocks.WOOD.get(), BloodWoodBlocks.LOG.get());
+        woodFromLogs(exporter, BloodWoodBlocks.STRIPPED_WOOD.get(), BloodWoodBlocks.STRIPPED_LOG.get());
     }
 
     private void generateCompactingRecipes(RecipeOutput exporter) {
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.soapItem, RecipeCategory.DECORATIONS, BwtBlocks.soapBlock, "soap_from_block", "soap");
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.dungItem, RecipeCategory.DECORATIONS, BwtBlocks.dungBlock, "dung_from_block", "dung");
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.concentratedHellfireItem, RecipeCategory.DECORATIONS, BwtBlocks.concentratedHellfireBlock, "concentrated_hellfire_from_block", "concentrated_hellfire");
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.paddingItem, RecipeCategory.DECORATIONS, BwtBlocks.paddingBlock, "padding_from_block", "padding");
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.ropeItem, RecipeCategory.DECORATIONS, BwtBlocks.ropeCoilBlock, "rope_from_block", "rope");
-        offer2x2BlockSlabFamily(exporter, BwtBlocks.wickerPaneBlock, BwtBlocks.wickerBlock, BwtBlocks.wickerSlabBlock, "wicker");
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.SOAP.get(), RecipeCategory.DECORATIONS, BwtBlocks.SOAP.get(), "soap_from_block", "soap");
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.DUNG.get(), RecipeCategory.DECORATIONS, BwtBlocks.DUNG.get(), "dung_from_block", "dung");
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.CONCENTRATED_HELLFIRE.get(), RecipeCategory.DECORATIONS, BwtBlocks.CONCENTRATED_HELLFIRE.get(), "concentrated_hellfire_from_block", "concentrated_hellfire");
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.PADDING.get(), RecipeCategory.DECORATIONS, BwtBlocks.PADDING.get(), "padding_from_block", "padding");
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BwtItems.ROPE.get(), RecipeCategory.DECORATIONS, BwtBlocks.ROPE_COIL.get(), "rope_from_block", "rope");
+        offer2x2BlockSlabFamily(exporter, BwtBlocks.WICKER_PANE.get(), BwtBlocks.WICKER.get(), BwtBlocks.WICKER_SLAB.get(), "wicker");
     }
 
     public static void offerCompacting2x2(RecipeOutput exporter, ItemLike inputItem, ItemLike outputBlock, RecipeCategory category, @Nullable String group, @Nullable String recipeId) {
@@ -143,10 +143,10 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
     }
 
     private void generateDungDyeingRecipes(RecipeOutput exporter) {
-        DyeItem dung = BwtItems.dungItem;
+        DyeItem dung = BwtItems.DUNG.get();
 
         // This is a little unnecessary to declare separately, but it helps keep track of what we're doing
-        VaseBlock brownVase = BwtBlocks.vaseBlocks.get(BwtItems.dungItem.getDyeColor());
+        VaseBlock brownVase = BwtBlocks.vaseBlocks.get(BwtItems.DUNG.get().getDyeColor());
         Block brownBed = Blocks.BROWN_BED;
         Block brownWool = Blocks.BROWN_WOOL;
         Block brownCarpet = Blocks.BROWN_CARPET;
@@ -247,7 +247,7 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
     }
 
     private void generateTier1Recipes(RecipeOutput exporter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.gearItem, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.GEAR.get(), 2)
                 .pattern(" s ")
                 .pattern("sps")
                 .pattern(" s ")
@@ -256,24 +256,24 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                 .unlockedBy("has_planks", has(ItemTags.PLANKS))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.handCrankBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.HAND_CRANK.get())
                 .pattern("  s")
                 .pattern(" s ")
                 .pattern("cgc")
                 .define('s', Items.STICK)
                 .define('c', ItemTags.STONE_CRAFTING_MATERIALS)
-                .define('g', BwtItems.gearItem)
-                .unlockedBy(getHasName(BwtItems.gearItem), has(BwtItems.gearItem))
+                .define('g', BwtItems.GEAR.get())
+                .unlockedBy(getHasName(BwtItems.GEAR.get()), has(BwtItems.GEAR.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.millStoneBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.MILL_STONE.get())
                 .pattern("sss")
                 .pattern("sss")
                 .pattern("sgs")
                 .define('s', Items.STONE)
-                .define('g', BwtItems.gearItem)
-                .unlockedBy(getHasName(BwtItems.gearItem), has(BwtItems.gearItem))
+                .define('g', BwtItems.GEAR.get())
+                .unlockedBy(getHasName(BwtItems.GEAR.get()), has(BwtItems.GEAR.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.cauldronBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.CAULDRON.get())
                 .pattern("ibi")
                 .pattern("iwi")
                 .pattern("iii")
@@ -282,84 +282,84 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
                 .define('w', Items.WATER_BUCKET)
                 .unlockedBy(getHasName(Items.BONE), has(Items.BONE))
                 .save(exporter);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BwtBlocks.cauldronBlock)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BwtBlocks.CAULDRON.get())
                 .requires(Blocks.CAULDRON)
                 .requires(Items.BONE)
                 .requires(Items.WATER_BUCKET)
                 .unlockedBy(getHasName(Items.BONE), has(Items.BONE))
                 .save(exporter, Id.of("cauldron_from_vanilla"));
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.lightBlockBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.LIGHT_BLOCK.get())
                 .pattern(" p ")
                 .pattern("pfp")
                 .pattern(" r ")
                 .define('p', ConventionalItemTags.GLASS_PANES)
-                .define('f', BwtItems.filamentItem)
+                .define('f', BwtItems.FILAMENT.get())
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtItems.filamentItem), has(BwtItems.filamentItem))
+                .unlockedBy(getHasName(BwtItems.FILAMENT.get()), has(BwtItems.FILAMENT.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.fabricItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.FABRIC.get())
                 .pattern("fff")
                 .pattern("fff")
                 .pattern("fff")
-                .define('f', BwtItems.hempFiberItem)
-                .unlockedBy(getHasName(BwtItems.hempFiberItem), has(BwtItems.hempFiberItem))
+                .define('f', BwtItems.HEMP_FIBER.get())
+                .unlockedBy(getHasName(BwtItems.HEMP_FIBER.get()), has(BwtItems.HEMP_FIBER.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.sailItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.SAIL.get())
                 .pattern("fff")
                 .pattern("fff")
                 .pattern("ppp")
-                .define('f', BwtItems.fabricItem)
+                .define('f', BwtItems.FABRIC.get())
                 .define('p', ItemTags.PLANKS)
-                .unlockedBy(getHasName(BwtItems.fabricItem), has(BwtItems.fabricItem))
+                .unlockedBy(getHasName(BwtItems.FABRIC.get()), has(BwtItems.FABRIC.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.windmillItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.WINDMILL.get())
                 .pattern(" s ")
                 .pattern("s s")
                 .pattern(" s ")
-                .define('s', BwtItems.sailItem)
-                .unlockedBy(getHasName(BwtItems.sailItem), has(BwtItems.sailItem))
+                .define('s', BwtItems.SAIL.get())
+                .unlockedBy(getHasName(BwtItems.SAIL.get()), has(BwtItems.SAIL.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.gearBoxBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.GEAR_BOX.get())
                 .pattern("pgp")
                 .pattern("g g")
                 .pattern("pgp")
                 .define('p', ItemTags.PLANKS)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .group("gear_box")
-                .unlockedBy(getHasName(BwtItems.gearItem), has(BwtItems.gearItem))
+                .unlockedBy(getHasName(BwtItems.GEAR.get()), has(BwtItems.GEAR.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.redstoneClutchBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.REDSTONE_CLUTCH.get())
                 .pattern("pgp")
                 .pattern("grg")
                 .pattern("pgp")
                 .define('p', ItemTags.PLANKS)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('r', Items.REDSTONE)
                 .group("redstone_clutch")
-                .unlockedBy(getHasName(BwtItems.gearItem), has(BwtItems.gearItem))
+                .unlockedBy(getHasName(BwtItems.GEAR.get()), has(BwtItems.GEAR.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtItems.ropeItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtItems.ROPE.get())
                 .pattern("fff")
                 .pattern("fff")
-                .define('f', BwtItems.hempFiberItem)
-                .unlockedBy(getHasName(BwtItems.hempFiberItem), has(BwtItems.hempFiberItem))
+                .define('f', BwtItems.HEMP_FIBER.get())
+                .unlockedBy(getHasName(BwtItems.HEMP_FIBER.get()), has(BwtItems.HEMP_FIBER.get()))
                 .group("rope")
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtItems.ropeItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtItems.ROPE.get())
                 .pattern("ff")
                 .pattern("ff")
                 .pattern("ff")
-                .define('f', BwtItems.hempFiberItem)
-                .unlockedBy(getHasName(BwtItems.hempFiberItem), has(BwtItems.hempFiberItem))
+                .define('f', BwtItems.HEMP_FIBER.get())
+                .unlockedBy(getHasName(BwtItems.HEMP_FIBER.get()), has(BwtItems.HEMP_FIBER.get()))
                 .group("rope")
                 .save(exporter, Id.of("rope_vertical"));
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.axleBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.AXLE.get())
                 .pattern("prp")
                 .define('p', ItemTags.PLANKS)
-                .define('r', BwtItems.ropeItem)
-                .unlockedBy(getHasName(BwtItems.ropeItem), has(BwtItems.ropeItem))
+                .define('r', BwtItems.ROPE.get())
+                .unlockedBy(getHasName(BwtItems.ROPE.get()), has(BwtItems.ROPE.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.anchorBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.ANCHOR.get())
                 .pattern(" i ")
                 .pattern("sss")
                 .define('i', Items.IRON_INGOT)
@@ -369,79 +369,79 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Blocks.TORCH, 4)
                 .pattern("X")
                 .pattern("S")
-                .define('X', BwtItems.nethercoalItem)
+                .define('X', BwtItems.NETHERCOAL.get())
                 .define('S', Items.STICK)
-                .unlockedBy("has_nether_coal", has(BwtItems.nethercoalItem))
+                .unlockedBy("has_nether_coal", has(BwtItems.NETHERCOAL.get()))
                 .save(exporter, Id.of("torch_from_nether_coal"));
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Blocks.SOUL_TORCH, 4)
                 .pattern("X")
                 .pattern("#")
                 .pattern("S")
-                .define('X', BwtItems.nethercoalItem)
+                .define('X', BwtItems.NETHERCOAL.get())
                 .define('#', Items.STICK)
                 .define('S', ItemTags.SOUL_FIRE_BASE_BLOCKS)
-                .unlockedBy("has_nether_coal", has(BwtItems.nethercoalItem))
+                .unlockedBy("has_nether_coal", has(BwtItems.NETHERCOAL.get()))
                 .save(exporter, Id.of("soul_torch_from_nether_coal"));
     }
 
     private void generateTier2Recipes(RecipeOutput exporter) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BwtItems.strapItem, 8)
-                .requires(BwtItems.tannedLeatherItem)
-                .unlockedBy(getHasName(BwtItems.tannedLeatherItem), has(BwtItems.tannedLeatherItem))
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BwtItems.STRAP.get(), 8)
+                .requires(BwtItems.TANNED_LEATHER.get())
+                .unlockedBy(getHasName(BwtItems.TANNED_LEATHER.get()), has(BwtItems.TANNED_LEATHER.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.beltItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.BELT.get())
                 .pattern(" s ")
                 .pattern("s s")
                 .pattern(" s ")
-                .define('s', BwtItems.strapItem)
-                .unlockedBy(getHasName(BwtItems.strapItem), has(BwtItems.strapItem))
+                .define('s', BwtItems.STRAP.get())
+                .unlockedBy(getHasName(BwtItems.STRAP.get()), has(BwtItems.STRAP.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.sawBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.SAW.get())
                 .pattern("iii")
                 .pattern("gbg")
                 .pattern("pgp")
                 .define('i', Items.IRON_INGOT)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('p', ItemTags.PLANKS)
-                .define('b', BwtItems.beltItem)
-                .unlockedBy(getHasName(BwtItems.beltItem), has(BwtItems.beltItem))
+                .define('b', BwtItems.BELT.get())
+                .unlockedBy(getHasName(BwtItems.BELT.get()), has(BwtItems.BELT.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.grateBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.GRATE.get())
                 .pattern("ss")
                 .pattern("ss")
                 .define('s', Items.STICK)
                 .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.wickerPaneBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.WICKER_PANE.get())
                 .pattern("ss")
                 .pattern("ss")
                 .define('s', Items.SUGAR_CANE)
                 .unlockedBy(getHasName(Items.SUGAR_CANE), has(Items.SUGAR_CANE))
                 .group("wicker")
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.slatsBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.SLATS.get())
                 .pattern("mm")
                 .pattern("mm")
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
                 .unlockedBy("has_wooden_moulding", has(BwtItemTags.WOODEN_MOULDING_BLOCKS))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.pulleyBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.PULLEY.get())
                 .pattern("pip")
                 .pattern("grg")
                 .pattern("pip")
                 .define('p', ItemTags.PLANKS)
                 .define('i', Items.IRON_INGOT)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtItems.gearItem), has(BwtItems.gearItem))
+                .unlockedBy(getHasName(BwtItems.GEAR.get()), has(BwtItems.GEAR.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.platformBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.PLATFORM.get())
                 .pattern("pwp")
                 .pattern(" p ")
                 .pattern("pwp")
                 .define('p', ItemTags.PLANKS)
-                .define('w', BwtBlocks.wickerPaneBlock)
-                .unlockedBy(getHasName(BwtBlocks.wickerPaneBlock), has(BwtBlocks.wickerPaneBlock))
+                .define('w', BwtBlocks.WICKER_PANE.get())
+                .unlockedBy(getHasName(BwtBlocks.WICKER_PANE.get()), has(BwtBlocks.WICKER_PANE.get()))
                 .save(exporter);
     }
 
@@ -506,38 +506,38 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
             EmiDefaultsGenerator.addDefaultRecipe(tableBlock);
         }
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.hopperBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.HOPPER.get())
                 .pattern("s s")
                 .pattern("gpg")
                 .pattern(" c ")
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('p', ItemTags.WOODEN_PRESSURE_PLATES)
                 .define('c', BwtItemTags.WOODEN_CORNER_BLOCKS)
                 .unlockedBy("has_wooden_corner", has(BwtItemTags.WOODEN_CORNER_BLOCKS))
                 .save(exporter, "mech_hopper");
-        EmiDefaultsGenerator.addDefaultRecipe(BwtBlocks.hopperBlock);
+        EmiDefaultsGenerator.addDefaultRecipe(BwtBlocks.HOPPER.get());
     }
 
     private void generateTier4Recipes(RecipeOutput exporter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.hibachiBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.HIBACHI.get())
                 .pattern("hhh")
                 .pattern("sfs")
                 .pattern("srs")
-                .define('h', BwtItems.concentratedHellfireItem)
+                .define('h', BwtItems.CONCENTRATED_HELLFIRE.get())
                 .define('s', Items.STONE)
-                .define('f', BwtItems.filamentItem)
+                .define('f', BwtItems.FILAMENT.get())
                 .define('r', Items.REDSTONE)
-                .unlockedBy(getHasName(BwtItems.filamentItem), has(BwtItems.filamentItem))
+                .unlockedBy(getHasName(BwtItems.FILAMENT.get()), has(BwtItems.FILAMENT.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.bellowsBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.BELLOWS.get())
                 .pattern("sss")
                 .pattern("lll")
                 .pattern("gbg")
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('l', BwtItems.tannedLeatherItem)
-                .define('g', BwtItems.gearItem)
-                .define('b', BwtItems.beltItem)
+                .define('l', BwtItems.TANNED_LEATHER.get())
+                .define('g', BwtItems.GEAR.get())
+                .define('b', BwtItems.BELT.get())
                 .unlockedBy("has_wooden_siding", has(BwtItemTags.WOODEN_SIDING_BLOCKS))
                 .save(exporter);
     }
@@ -546,133 +546,133 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Blocks.STICKY_PISTON)
                 .pattern("G")
                 .pattern("P")
-                .define('G', BwtItems.glueItem)
+                .define('G', BwtItems.GLUE.get())
                 .define('P', Blocks.PISTON)
-                .unlockedBy(getHasName(BwtItems.glueItem), has(BwtItems.glueItem))
+                .unlockedBy(getHasName(BwtItems.GLUE.get()), has(BwtItems.GLUE.get()))
                 .save(exporter, "glued_sticky_piston");
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.woodBladeItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.WOOD_BLADE.get())
                 .pattern("s  ")
                 .pattern("sgs")
                 .pattern("s  ")
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('g', BwtItems.glueItem)
-                .unlockedBy(getHasName(BwtItems.glueItem), has(BwtItems.glueItem))
+                .define('g', BwtItems.GLUE.get())
+                .unlockedBy(getHasName(BwtItems.GLUE.get()), has(BwtItems.GLUE.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.waterWheelItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.WATER_WHEEL.get())
                 .pattern("bbb")
                 .pattern("b b")
                 .pattern("bbb")
-                .define('b', BwtItems.woodBladeItem)
-                .unlockedBy(getHasName(BwtItems.woodBladeItem), has(BwtItems.woodBladeItem))
+                .define('b', BwtItems.WOOD_BLADE.get())
+                .unlockedBy(getHasName(BwtItems.WOOD_BLADE.get()), has(BwtItems.WOOD_BLADE.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.turntableBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.TURNTABLE.get())
                 .pattern("www")
                 .pattern("srs")
                 .pattern("sgs")
                 .define('w', BwtItemTags.WOODEN_SIDING_BLOCKS)
                 .define('s', Items.STONE)
                 .define('r', Items.REDSTONE)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .unlockedBy("has_wooden_siding", has(BwtItemTags.WOODEN_SIDING_BLOCKS))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.dynamiteItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.DYNAMITE.get())
                 .pattern("ph")
                 .pattern("pt")
                 .pattern("ps")
                 .define('p', Items.PAPER)
-                .define('h', BwtItems.hellfireDustItem)
-                .define('t', BwtItems.tallowItem)
+                .define('h', BwtItems.HELLFIRE_DUST.get())
+                .define('t', BwtItems.TALLOW.get())
                 .define('s', BwtItemTags.SAW_DUSTS)
-                .unlockedBy("has_tallow", has(BwtItems.tallowItem))
+                .unlockedBy("has_tallow", has(BwtItems.TALLOW.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.miningChargeBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.MINING_CHARGE.get())
                 .pattern("rgr")
                 .pattern("ddd")
                 .pattern("ddd")
-                .define('r', BwtItems.ropeItem)
-                .define('g', BwtItems.glueItem)
-                .define('d', BwtItems.dynamiteItem)
-                .unlockedBy("has_dynamite", has(BwtItems.dynamiteItem))
+                .define('r', BwtItems.ROPE.get())
+                .define('g', BwtItems.GLUE.get())
+                .define('d', BwtItems.DYNAMITE.get())
+                .unlockedBy("has_dynamite", has(BwtItems.DYNAMITE.get()))
                 .save(exporter, Id.of("mining_charge_with_glue"));
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.miningChargeBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.MINING_CHARGE.get())
                 .pattern("rsr")
                 .pattern("ddd")
                 .pattern("ddd")
-                .define('r', BwtItems.ropeItem)
+                .define('r', BwtItems.ROPE.get())
                 .define('s', Items.SLIME_BALL)
-                .define('d', BwtItems.dynamiteItem)
-                .unlockedBy("has_dynamite", has(BwtItems.dynamiteItem))
+                .define('d', BwtItems.DYNAMITE.get())
+                .unlockedBy("has_dynamite", has(BwtItems.DYNAMITE.get()))
                 .save(exporter, Id.of("mining_charge_with_slime"));
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.screwPumpBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.SCREW_PUMP.get())
                 .pattern("gGg")
                 .pattern("sSs")
                 .pattern("sXs")
-                .define('g', BwtItems.glueItem)
-                .define('G', BwtBlocks.grateBlock)
+                .define('g', BwtItems.GLUE.get())
+                .define('G', BwtBlocks.GRATE.get())
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('S', BwtItems.screwItem)
-                .define('X', BwtItems.gearItem)
-                .unlockedBy(getHasName(BwtItems.screwItem), has(BwtItems.screwItem))
+                .define('S', BwtItems.SCREW.get())
+                .define('X', BwtItems.GEAR.get())
+                .unlockedBy(getHasName(BwtItems.SCREW.get()), has(BwtItems.SCREW.get()))
                 .save(exporter);
     }
 
     private void generateTier6Recipes(RecipeOutput exporter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.soilPlanterBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.SOIL_PLANTER.get())
                 .pattern("d")
                 .pattern("b")
                 .pattern("p")
                 .define('d', Items.DIRT)
                 .define('b', Items.BONE_MEAL)
-                .define('p', BwtBlocks.planterBlock)
-                .unlockedBy(getHasName(BwtBlocks.planterBlock), has(BwtBlocks.planterBlock))
+                .define('p', BwtBlocks.PLANTER.get())
+                .unlockedBy(getHasName(BwtBlocks.PLANTER.get()), has(BwtBlocks.PLANTER.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.soulSandPlanterBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.SOUL_SAND_PLANTER.get())
                 .pattern("s")
                 .pattern("p")
                 .define('s', Items.SOUL_SAND)
-                .define('p', BwtBlocks.planterBlock)
-                .unlockedBy(getHasName(BwtBlocks.planterBlock), has(BwtBlocks.planterBlock))
+                .define('p', BwtBlocks.PLANTER.get())
+                .unlockedBy(getHasName(BwtBlocks.PLANTER.get()), has(BwtBlocks.PLANTER.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.grassPlanterBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BwtBlocks.GRASS_PLANTER.get())
                 .pattern("g")
                 .pattern("b")
                 .pattern("p")
                 .define('g', Items.GRASS_BLOCK)
                 .define('b', Items.BONE_MEAL)
-                .define('p', BwtBlocks.planterBlock)
-                .unlockedBy(getHasName(BwtBlocks.planterBlock), has(BwtBlocks.planterBlock))
+                .define('p', BwtBlocks.PLANTER.get())
+                .unlockedBy(getHasName(BwtBlocks.PLANTER.get()), has(BwtBlocks.PLANTER.get()))
                 .save(exporter);
     }
 
     private void generateTier7Recipes(RecipeOutput exporter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.haftItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.HAFT.get())
                 .pattern("s")
                 .pattern("g")
                 .pattern("m")
-                .define('s', BwtItems.strapItem)
-                .define('g', BwtItems.glueItem)
+                .define('s', BwtItems.STRAP.get())
+                .define('g', BwtItems.GLUE.get())
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
-                .unlockedBy(getHasName(BwtItems.glueItem), has(BwtItems.glueItem))
+                .unlockedBy(getHasName(BwtItems.GLUE.get()), has(BwtItems.GLUE.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.paddingItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.PADDING.get())
                 .pattern(" F ")
                 .pattern("fff")
                 .pattern(" F ")
-                .define('F', BwtItems.fabricItem)
+                .define('F', BwtItems.FABRIC.get())
                 .define('f', Items.FEATHER)
-                .unlockedBy(getHasName(BwtItems.fabricItem), has(BwtItems.fabricItem))
+                .unlockedBy(getHasName(BwtItems.FABRIC.get()), has(BwtItems.FABRIC.get()))
                 .group("padding")
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.broadheadArrowItem, 4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.BROADHEAD_ARROW.get(), 4)
                 .pattern("b")
                 .pattern("m")
                 .pattern("f")
-                .define('b', BwtItems.broadheadItem)
+                .define('b', BwtItems.BROADHEAD.get())
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
                 .define('f', Items.FEATHER)
-                .unlockedBy(getHasName(BwtItems.broadheadItem), has(BwtItems.broadheadItem))
+                .unlockedBy(getHasName(BwtItems.BROADHEAD.get()), has(BwtItems.BROADHEAD.get()))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.compositeBowItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.COMPOSITE_BOW.get())
                 .pattern(" mb")
                 .pattern("mbs")
                 .pattern(" mb")
@@ -681,7 +681,7 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
                 .define('s', Items.STRING)
                 .unlockedBy("has_wooden_moulding", has(BwtItemTags.WOODEN_MOULDING_BLOCKS))
                 .save(exporter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.soulForgeBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.SOUL_FORGE.get())
                 .pattern("nnn")
                 .pattern(" n ")
                 .pattern("nnn")
@@ -697,43 +697,43 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
     private void generateHighEfficiencyRecipes(RecipeOutput exporter) {
         Optional<SidingBlock> stoneSiding = BwtBlocks.sidingBlocks.stream().filter(sidingBlock -> sidingBlock.fullBlock == Blocks.STONE).findAny();
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.sailItem)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtItems.SAIL.get())
                 .pattern("fff")
                 .pattern("fff")
                 .pattern("mmm")
-                .define('f', BwtItems.fabricItem)
+                .define('f', BwtItems.FABRIC.get())
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
-                .unlockedBy(getHasName(BwtItems.fabricItem), has(BwtItems.fabricItem))
-                .save(exporter, highEfficiencyId(BwtItems.sailItem));
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.sawBlock)
+                .unlockedBy(getHasName(BwtItems.FABRIC.get()), has(BwtItems.FABRIC.get()))
+                .save(exporter, highEfficiencyId(BwtItems.SAIL.get()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BwtBlocks.SAW.get())
                 .pattern("iii")
                 .pattern("gbg")
                 .pattern("sgs")
                 .define('i', Items.IRON_INGOT)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('b', BwtItems.beltItem)
-                .unlockedBy(getHasName(BwtItems.beltItem), has(BwtItems.beltItem))
-                .save(exporter, highEfficiencyId(BwtBlocks.sawBlock));
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.gearBoxBlock)
+                .define('b', BwtItems.BELT.get())
+                .unlockedBy(getHasName(BwtItems.BELT.get()), has(BwtItems.BELT.get()))
+                .save(exporter, highEfficiencyId(BwtBlocks.SAW.get()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.GEAR_BOX.get())
                 .pattern("sgs")
                 .pattern("g g")
                 .pattern("sgs")
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .group("gear_box")
                 .unlockedBy("has_wooden_siding", has(BwtItemTags.WOODEN_SIDING_BLOCKS))
-                .save(exporter, highEfficiencyId(BwtBlocks.gearBoxBlock));
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.redstoneClutchBlock)
+                .save(exporter, highEfficiencyId(BwtBlocks.GEAR_BOX.get()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.REDSTONE_CLUTCH.get())
                 .pattern("sgs")
                 .pattern("grg")
                 .pattern("sgs")
                 .define('s', BwtItemTags.WOODEN_SIDING_BLOCKS)
-                .define('g', BwtItems.gearItem)
+                .define('g', BwtItems.GEAR.get())
                 .define('r', Items.REDSTONE)
                 .group("redstone_clutch")
                 .unlockedBy("has_wooden_siding", has(BwtItemTags.WOODEN_SIDING_BLOCKS))
-                .save(exporter, highEfficiencyId(BwtBlocks.redstoneClutchBlock));
+                .save(exporter, highEfficiencyId(BwtBlocks.REDSTONE_CLUTCH.get()));
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Blocks.PISTON)
                 .pattern("sss")
                 .pattern("cic")
@@ -797,24 +797,24 @@ public class CraftingRecipeGenerator extends FabricRecipeProvider {
                 .unlockedBy(getHasName(sidingBlock), has(sidingBlock))
                 .save(exporter, highEfficiencyId(Blocks.REPEATER)));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BOOK)
-                .requires(BwtItems.tannedLeatherItem)
+                .requires(BwtItems.TANNED_LEATHER.get())
                 .requires(Items.PAPER, 6)
-                .unlockedBy(getHasName(BwtItems.tannedLeatherItem), has(BwtItems.tannedLeatherItem))
+                .unlockedBy(getHasName(BwtItems.TANNED_LEATHER.get()), has(BwtItems.TANNED_LEATHER.get()))
                 .save(exporter, highEfficiencyId(Items.BOOK));
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.ITEM_FRAME, 2)
                 .pattern("mmm")
                 .pattern("mtm")
                 .pattern("mmm")
                 .define('m', BwtItemTags.WOODEN_MOULDING_BLOCKS)
-                .define('t', BwtItems.tannedLeatherItem)
+                .define('t', BwtItems.TANNED_LEATHER.get())
                 .unlockedBy("has_wooden_moulding", has(BwtItemTags.WOODEN_MOULDING_BLOCKS))
                 .save(exporter, highEfficiencyId(Items.ITEM_FRAME));
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.axleBlock)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BwtBlocks.AXLE.get())
                 .pattern("prp")
                 .define('p', BwtItemTags.WOODEN_MOULDING_BLOCKS)
-                .define('r', BwtItems.ropeItem)
-                .unlockedBy(getHasName(BwtItems.ropeItem), has(BwtItems.ropeItem))
-                .save(exporter, highEfficiencyId(BwtBlocks.axleBlock));
+                .define('r', BwtItems.ROPE.get())
+                .unlockedBy(getHasName(BwtItems.ROPE.get()), has(BwtItems.ROPE.get()))
+                .save(exporter, highEfficiencyId(BwtBlocks.AXLE.get()));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BOWL, 4)
                 .define('c', BwtItemTags.WOODEN_CORNER_BLOCKS)
                 .pattern("c c")

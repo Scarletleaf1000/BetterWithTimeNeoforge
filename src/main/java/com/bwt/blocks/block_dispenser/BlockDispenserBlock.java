@@ -140,10 +140,10 @@ public class BlockDispenserBlock extends DispenserBlock {
         ).forEach(item -> registerItemDispenseBehavior(item, minecartDispenserBehavior));
 
         registerVanillaAndBDProjectileBehaviors(
-                BwtItems.dynamiteItem,
-                BwtItems.broadheadArrowItem,
-                BwtItems.rottedArrowItem,
-                BwtItems.soulUrnItem
+                BwtItems.DYNAMITE.get(),
+                BwtItems.BROADHEAD_ARROW.get(),
+                BwtItems.ROTTED_ARROW.get(),
+                BwtItems.SOUL_URN.get()
         );
 
         DefaultDispenseItemBehavior miningChargeBehavior = new DefaultDispenseItemBehavior(){
@@ -152,19 +152,19 @@ public class BlockDispenserBlock extends DispenserBlock {
                 ServerLevel level = pointer.level();
                 BlockPos blockPos = pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING));
                 Direction direction = pointer.state().getValue(DispenserBlock.FACING);
-                BlockState placementState = BwtBlocks.miningChargeBlock.getDispenserPlacmentState(
+                BlockState placementState = BwtBlocks.MINING_CHARGE.get().getDispenserPlacmentState(
                         new BlockDispenserPlacementContext(pointer.level(), blockPos, direction, stack, direction)
                 );
                 MiningChargeEntity miningChargeEntity = new MiningChargeEntity(level, blockPos.getCenter().subtract(0, 0.5, 0), placementState, null);
                 level.addFreshEntity(miningChargeEntity);
-                level.playSound(null, miningChargeEntity.getX(), miningChargeEntity.getY(), miningChargeEntity.getZ(), BwtSoundEvents.MINING_CHARGE_PRIME, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.playSound(null, miningChargeEntity.getX(), miningChargeEntity.getY(), miningChargeEntity.getZ(), BwtSoundEvents.MINING_CHARGE_PRIME.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.gameEvent(null, GameEvent.ENTITY_PLACE, blockPos);
                 stack.shrink(1);
                 return stack;
             }
         };
         registerBlockDispenseBehavior(MiningChargeBlock.class, invertStackResult(miningChargeBehavior));
-        DispenserBlock.registerBehavior(BwtBlocks.miningChargeBlock, miningChargeBehavior);
+        DispenserBlock.registerBehavior(BwtBlocks.MINING_CHARGE.get(), miningChargeBehavior);
 
         registerBlockDispenseBehavior(ObserverBlock.class, new BlockDispenserBehavior() {
             @Override
@@ -197,11 +197,11 @@ public class BlockDispenserBlock extends DispenserBlock {
                 Direction direction = pointer.state().getValue(DispenserBlock.FACING);
                 BlockPos blockPos = pointer.pos().relative(direction);
                 BlockState blockState = level.getBlockState(blockPos);
-                if (!blockState.is(BwtBlocks.unfiredDecoratedPotBlock) && !blockState.is(BwtBlocks.unfiredDecoratedPotBlockWithSherds)) {
+                if (!blockState.is(BwtBlocks.UNFIRED_DECORATED_POT.get()) && !blockState.is(BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get())) {
                     return super.execute(pointer, stack);
                 }
-                if (blockState.is(BwtBlocks.unfiredDecoratedPotBlock)) {
-                    blockState = BwtBlocks.unfiredDecoratedPotBlockWithSherds.defaultBlockState();
+                if (blockState.is(BwtBlocks.UNFIRED_DECORATED_POT.get())) {
+                    blockState = BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get().defaultBlockState();
                     level.setBlock(blockPos, blockState, Block.UPDATE_CLIENTS, 0);
                 }
                 Direction side = direction.getOpposite();
@@ -295,7 +295,7 @@ public class BlockDispenserBlock extends DispenserBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        level.getBlockEntity(blockPos, BwtBlockEntities.blockDispenserBlockEntity).ifPresent(player::openMenu);
+        level.getBlockEntity(blockPos, BwtBlockEntities.BLOCK_DISPENSER.get()).ifPresent(player::openMenu);
         return InteractionResult.CONSUME;
     }
 
@@ -384,7 +384,7 @@ public class BlockDispenserBlock extends DispenserBlock {
 
         BlockDispenserClumpRecipeInput recipeInput = new BlockDispenserClumpRecipeInput(entity.getItems());
         Optional<BlockDispenserClumpRecipe> match = level.getRecipeManager().getRecipeFor(
-                BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_TYPE,
+                BwtRecipes.BLOCK_DISPENSER_CLUMP_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);

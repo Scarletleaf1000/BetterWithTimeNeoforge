@@ -92,7 +92,7 @@ public class MillStoneBlock extends BaseEntityBlock implements MechPowerBlockBas
 
     @Nullable
     protected static <A extends BlockEntity> BlockEntityTicker<A> validateTicker(Level level, BlockEntityType<A> givenType) {
-        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.millStoneBlockEntity, MillStoneBlockEntity::tick);
+        return level.isClientSide ? null : BaseEntityBlock.createTickerHelper(givenType, BwtBlockEntities.MILL_STONE.get(), MillStoneBlockEntity::tick);
     }
 
     @Nullable

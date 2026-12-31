@@ -31,7 +31,7 @@ public class TurntableCategory extends BwtRecipeCategoryBase<TurntableRecipe> {
                 34,
                 Component.translatable("emi.category.bwt.turntable"),
                 guiHelper,
-                BwtBlocks.turntableBlock,
+                BwtBlocks.TURNTABLE.get(),
                 null
         );
     }
@@ -57,8 +57,8 @@ public class TurntableCategory extends BwtRecipeCategoryBase<TurntableRecipe> {
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, TurntableRecipe recipe, IFocusGroup focuses) {
-        builder.addDrawableWidget(guiHelper.createDrawableItemLike(BwtBlocks.turntableBlock)).setPosition(2, 1 + 15);
-        builder.addDrawableWidget(guiHelper.createDrawableItemLike(BwtBlocks.turntableBlock)).setPosition(56, 1 + 15);
+        builder.addDrawableWidget(guiHelper.createDrawableItemLike(BwtBlocks.TURNTABLE.get())).setPosition(2, 1 + 15);
+        builder.addDrawableWidget(guiHelper.createDrawableItemLike(BwtBlocks.TURNTABLE.get())).setPosition(56, 1 + 15);
         builder.addDrawableWidget(getAnimatedGearDrawable(40))
                 .setPosition(24, 0, getWidth() - 61, getHeight(), HorizontalAlignment.LEFT, VerticalAlignment.TOP);
         builder.addRecipeArrowWidget()

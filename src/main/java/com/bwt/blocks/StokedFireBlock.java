@@ -76,7 +76,7 @@ public class StokedFireBlock extends BaseFireBlock {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(BwtBlocks.hibachiBlock);
+        return level.getBlockState(pos.below()).is(BwtBlocks.HIBACHI.get());
     }
 
     @Override
@@ -95,7 +95,7 @@ public class StokedFireBlock extends BaseFireBlock {
         }
         BlockState blockAboveState = level.getBlockState(pos.above());
         if (blockAboveState.is(Blocks.BRICKS)) {
-            level.setBlockAndUpdate(pos.above(), BwtBlocks.kilnBlock.defaultBlockState());
+            level.setBlockAndUpdate(pos.above(), BwtBlocks.KILN.get().defaultBlockState());
         }
 
         int oldAge = state.getValue(AGE);
@@ -147,7 +147,7 @@ public class StokedFireBlock extends BaseFireBlock {
 
     private BlockState getStateWithAge(int age) {
         BlockState blockState = defaultBlockState();
-        if (blockState.is(BwtBlocks.stokedFireBlock)) {
+        if (blockState.is(BwtBlocks.STOKED_FIRE.get())) {
             return blockState.setValue(AGE, age);
         }
         return blockState;

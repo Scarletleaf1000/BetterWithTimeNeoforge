@@ -38,7 +38,7 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
             return;
         }
         BlockState belowState = level.getBlockState(pos.below());
-        if (!belowState.is(BwtBlocks.aqueductBlock)) {
+        if (!belowState.is(BwtBlocks.AQUEDUCT.get())) {
             return;
         }
 
@@ -65,7 +65,7 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
         if (k <= 0 || !this.isSame(this)) {
             return;
         }
-        if (!level.getBlockState(pos.below()).is(BwtBlocks.aqueductBlock)) {
+        if (!level.getBlockState(pos.below()).is(BwtBlocks.AQUEDUCT.get())) {
             return;
         }
         int thisLevel = state.getFluidState().getAmount();
@@ -80,10 +80,10 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
             }
             BlockState neighborSupportingBlockState = level.getBlockState(neighborPos.below());
             // If supported by an aqueduct, only accept neighbor flow if that neighbor isn't getting flow from *this* block
-            if (neighborSupportingBlockState.is(BwtBlocks.aqueductBlock)) {
+            if (neighborSupportingBlockState.is(BwtBlocks.AQUEDUCT.get())) {
                 level.neighborShapeChanged(Direction.UP, state, neighborPos.below(), neighborPos, Block.UPDATE_ALL & ~(Block.UPDATE_NEIGHBORS | Block.UPDATE_SUPPRESS_DROPS), 512);
                 neighborSupportingBlockState = level.getBlockState(neighborPos.below());
-                if (neighborSupportingBlockState.is(BwtBlocks.aqueductBlock) && !neighborSupportingBlockState.getValue(AqueductBlock.FACING_PROPERTIES.get(direction.getOpposite()))) {
+                if (neighborSupportingBlockState.is(BwtBlocks.AQUEDUCT.get()) && !neighborSupportingBlockState.getValue(AqueductBlock.FACING_PROPERTIES.get(direction.getOpposite()))) {
                     aqueductSupportedNeighborLevels.add(neighborFluidState.getAmount());
                 }
                 continue;

@@ -29,7 +29,7 @@ public class UnfiredDecoratedPotBlockEntity extends BlockEntity {
     private PotDecorations sherds;
 
     public UnfiredDecoratedPotBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.unfiredDecoratedPotBlockEntity, pos, state);
+        super(BwtBlockEntities.UNFIRED_DECORATED_POT.get(), pos, state);
         this.sherds = PotDecorations.EMPTY;
     }
 
@@ -166,7 +166,7 @@ public class UnfiredDecoratedPotBlockEntity extends BlockEntity {
     }
 
     public ItemStack asStack() {
-        ItemStack itemStack = BwtBlocks.unfiredDecoratedPotBlockWithSherds.asItem().getDefaultInstance();
+        ItemStack itemStack = BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get().asItem().getDefaultInstance();
         itemStack.applyComponents(this.collectComponents());
         return itemStack;
     }

@@ -75,7 +75,7 @@ public class EmiSawRecipe implements EmiRecipe {
 
         widgets.addSlot(this.ingredient, x, y);
         x = 20;
-        widgets.addSlot(EmiStack.of(BwtBlocks.sawBlock), x, y).drawBack(false);
+        widgets.addSlot(EmiStack.of(BwtBlocks.SAW.get()), x, y).drawBack(false);
         x = 20 * 2;
         for (EmiIngredient ingredient : this.results) {
             widgets.addSlot(ingredient, x + (i * 18), y).recipeContext(this);

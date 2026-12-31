@@ -34,7 +34,7 @@ public class SoulForgeCategory extends BwtRecipeCategoryBase<SoulForgeRecipe> {
                 72,
                 Component.translatable("emi.category.bwt.soul_forge"),
                 guiHelper,
-                BwtBlocks.soulForgeBlock,
+                BwtBlocks.SOUL_FORGE.get(),
                 null
         );
     }

@@ -27,7 +27,7 @@ public class CanvasItem extends HangingEntityItem {
     private static final Component RANDOM_TEXT = Component.translatable("canvas.random").withStyle(ChatFormatting.GRAY);
 
     public CanvasItem(Properties settings) {
-        super(BwtEntities.canvasEntity, settings);
+        super(BwtEntities.CANVAS.get(), settings);
     }
 
     @Override

@@ -49,12 +49,12 @@ public class MillStoneRecipe implements Recipe<MillStoneRecipeInput> {
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.millStoneBlock);
+        return new ItemStack(BwtBlocks.MILL_STONE.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.MILL_STONE_RECIPE_SERIALIZER;
+        return BwtRecipes.MILL_STONE_RECIPE_SERIALIZER.get();
     }
 
     @Override
@@ -98,7 +98,7 @@ public class MillStoneRecipe implements Recipe<MillStoneRecipeInput> {
 
     @Override
     public RecipeType<?> getType() {
-        return BwtRecipes.MILL_STONE_RECIPE_TYPE;
+        return BwtRecipes.MILL_STONE_RECIPE_TYPE.get();
     }
 
     public CraftingBookCategory getCategory() {

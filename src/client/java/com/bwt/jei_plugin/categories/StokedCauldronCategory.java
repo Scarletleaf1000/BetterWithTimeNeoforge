@@ -13,7 +13,7 @@ public class StokedCauldronCategory extends CookingPotCategory<StokedCauldronRec
             RecipeType.create(Id.MOD_ID, "stoked_cauldron", StokedCauldronRecipe.class);
 
     public StokedCauldronCategory(IGuiHelper guiHelper) {
-        super(guiHelper, Component.translatable("emi.category.bwt.stoked_cauldron"), BwtBlocks.cauldronBlock);
+        super(guiHelper, Component.translatable("emi.category.bwt.stoked_cauldron"), BwtBlocks.CAULDRON.get());
     }
 
     @Override

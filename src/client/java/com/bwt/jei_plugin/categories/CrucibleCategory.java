@@ -13,7 +13,7 @@ public class CrucibleCategory extends CookingPotCategory<CrucibleRecipe> {
             RecipeType.create(Id.MOD_ID, "crucible", CrucibleRecipe.class);
 
     public CrucibleCategory(IGuiHelper guiHelper) {
-        super(guiHelper, Component.translatable("emi.category.bwt.crucible"), BwtBlocks.crucibleBlock);
+        super(guiHelper, Component.translatable("emi.category.bwt.crucible"), BwtBlocks.CRUCIBLE.get());
     }
 
     @Override

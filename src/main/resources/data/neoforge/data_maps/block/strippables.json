@@ -1,0 +1,10 @@
+{
+  "values": {
+    "bwt:blood_wood_log": {
+      "stripped_block": "bwt:stripped_blood_wood_log"
+    },
+    "bwt:blood_wood_wood": {
+      "stripped_block": "bwt:stripped_blood_wood"
+    }
+  }
+}

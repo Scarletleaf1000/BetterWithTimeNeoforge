@@ -60,37 +60,37 @@ public class AnchorBlock extends SimpleFacingBlock {
         BlockState downState = ctx.getLevel().getBlockState(ctx.getClickedPos().below());
         BlockState placementState = defaultBlockState().setValue(FACING, ctx.getClickedFace());
         return placementState
-                .setValue(CONNECTED_ABOVE, placementState.getValue(FACING) != Direction.DOWN && (upState.is(BwtBlocks.ropeBlock) || upState.is(BwtBlocks.pulleyBlock)))
-                .setValue(CONNECTED_BELOW, placementState.getValue(FACING) != Direction.UP && (downState.is(BwtBlocks.ropeBlock)));
+                .setValue(CONNECTED_ABOVE, placementState.getValue(FACING) != Direction.DOWN && (upState.is(BwtBlocks.ROPE.get()) || upState.is(BwtBlocks.PULLEY.get())))
+                .setValue(CONNECTED_BELOW, placementState.getValue(FACING) != Direction.UP && (downState.is(BwtBlocks.ROPE.get())));
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return switch (direction) {
             case UP -> state.setValue(CONNECTED_ABOVE,
-                    (state.getValue(FACING) != Direction.DOWN && neighborState.is(BwtBlocks.ropeBlock))
-                            || (state.getValue(FACING) == Direction.UP && neighborState.is(BwtBlocks.pulleyBlock)));
+                    (state.getValue(FACING) != Direction.DOWN && neighborState.is(BwtBlocks.ROPE.get()))
+                            || (state.getValue(FACING) == Direction.UP && neighborState.is(BwtBlocks.PULLEY.get())));
             case DOWN -> state.setValue(CONNECTED_BELOW,
-                    (state.getValue(FACING) != Direction.UP && neighborState.is(BwtBlocks.ropeBlock)));
+                    (state.getValue(FACING) != Direction.UP && neighborState.is(BwtBlocks.ROPE.get())));
             default -> state;
         };
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().is(BwtItems.ropeItem)) {
+        if (player.getMainHandItem().is(BwtItems.ROPE.get())) {
             return super.useWithoutItem(state, level, pos, player, hit);
         }
         BlockPos.MutableBlockPos mutablePos = pos.mutable().move(Direction.DOWN);
-        while (level.getBlockState(mutablePos.below()).is(BwtBlocks.ropeBlock)) {
+        while (level.getBlockState(mutablePos.below()).is(BwtBlocks.ROPE.get())) {
             mutablePos.move(Direction.DOWN);
         }
-        if (!level.getBlockState(mutablePos).is(BwtBlocks.ropeBlock)) {
+        if (!level.getBlockState(mutablePos).is(BwtBlocks.ROPE.get())) {
             return InteractionResult.FAIL;
         }
-        player.getInventory().placeItemBackInInventory(BwtItems.ropeItem.getDefaultInstance());
+        player.getInventory().placeItemBackInInventory(BwtItems.ROPE.get().getDefaultInstance());
         level.setBlockAndUpdate(mutablePos, Blocks.AIR.defaultBlockState());
-        level.playSound(null, pos, BwtSoundEvents.ANCHOR_RETRACT, SoundSource.PLAYERS, 0.2f, (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 1.4f + 2.0f);
+        level.playSound(null, pos, BwtSoundEvents.ANCHOR_RETRACT.get(), SoundSource.PLAYERS, 0.2f, (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 1.4f + 2.0f);
 
         return InteractionResult.SUCCESS;
     }

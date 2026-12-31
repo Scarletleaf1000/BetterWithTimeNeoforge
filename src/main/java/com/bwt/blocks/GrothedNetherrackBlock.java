@@ -17,7 +17,7 @@ public class GrothedNetherrackBlock extends Block {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (direction == Direction.UP && !neighborState.is(BwtBlocks.netherGroth)) {
+        if (direction == Direction.UP && !neighborState.is(BwtBlocks.NETHER_GROTH.get())) {
             return Blocks.NETHERRACK.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
@@ -25,7 +25,7 @@ public class GrothedNetherrackBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        if (ctx.getLevel().getBlockState(ctx.getClickedPos().above()).is(BwtBlocks.netherGroth)) {
+        if (ctx.getLevel().getBlockState(ctx.getClickedPos().above()).is(BwtBlocks.NETHER_GROTH.get())) {
             return this.defaultBlockState();
         }
         return Blocks.NETHERRACK.defaultBlockState();

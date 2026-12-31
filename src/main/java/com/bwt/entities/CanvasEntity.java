@@ -28,7 +28,7 @@ public class CanvasEntity extends Painting {
     }
 
     private CanvasEntity(Level level, BlockPos pos) {
-        super(BwtEntities.canvasEntity, level);
+        super(BwtEntities.CANVAS.get(), level);
         this.pos = pos;
     }
 
@@ -43,7 +43,7 @@ public class CanvasEntity extends Painting {
         if (this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
             this.playSound(SoundEvents.PAINTING_BREAK, 1.0F, 1.0F);
             if (!(breaker instanceof Player playerEntity && playerEntity.hasInfiniteMaterials())) {
-                this.spawnAtLocation(BwtItems.canvasItem);
+                this.spawnAtLocation(BwtItems.CANVAS.get());
             }
         }
     }
@@ -78,6 +78,6 @@ public class CanvasEntity extends Painting {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(BwtItems.canvasItem);
+        return new ItemStack(BwtItems.CANVAS.get());
     }
 }

@@ -13,7 +13,7 @@ public class StokedCrucibleReclaimCategory extends CookingPotCategory<StokedCruc
             RecipeType.create(Id.MOD_ID, "stoked_crucible_reclaim", StokedCrucibleRecipe.class);
 
     public StokedCrucibleReclaimCategory(IGuiHelper guiHelper) {
-        super(guiHelper, Component.translatable("emi.category.bwt.stoked_crucible_reclaim"), BwtBlocks.crucibleBlock);
+        super(guiHelper, Component.translatable("emi.category.bwt.stoked_crucible_reclaim"), BwtBlocks.CRUCIBLE.get());
     }
 
     @Override

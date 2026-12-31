@@ -32,7 +32,7 @@ public class UrnBlock extends Block {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        if (ctx.getLevel().getBlockState(ctx.getClickedPos().above()).is(BwtBlocks.hopperBlock)) {
+        if (ctx.getLevel().getBlockState(ctx.getClickedPos().above()).is(BwtBlocks.HOPPER.get())) {
             return defaultBlockState().setValue(CONNECTED_UP, true);
         }
         return super.getStateForPlacement(ctx);
@@ -41,7 +41,7 @@ public class UrnBlock extends Block {
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (neighborPos.equals(pos.above())) {
-            return state.setValue(CONNECTED_UP, neighborState.is(BwtBlocks.hopperBlock));
+            return state.setValue(CONNECTED_UP, neighborState.is(BwtBlocks.HOPPER.get()));
         }
         return state;
     }

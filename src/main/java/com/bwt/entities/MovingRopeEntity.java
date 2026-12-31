@@ -40,8 +40,8 @@ public class MovingRopeEntity extends RectangularEntity implements VoxelShapedEn
     protected static final EntityDataAccessor<BlockPos> pulleyPos = SynchedEntityData.defineId(MovingRopeEntity.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Integer> targetY = SynchedEntityData.defineId(MovingRopeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> up = SynchedEntityData.defineId(MovingRopeEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Map<Vec3i, BlockState>> blockMap = SynchedEntityData.defineId(MovingRopeEntity.class, TrackedDataHandlers.blockStateMapHandler);
-    private static final EntityDataAccessor<Map<Vec3i, CompoundTag>> blockEntityNbtMap = SynchedEntityData.defineId(MovingRopeEntity.class, TrackedDataHandlers.blockEntityMapHandler);
+    private static final EntityDataAccessor<Map<Vec3i, BlockState>> blockMap = SynchedEntityData.defineId(MovingRopeEntity.class, TrackedDataHandlers.BLOCK_STATE_MAP.get());
+    private static final EntityDataAccessor<Map<Vec3i, CompoundTag>> blockEntityNbtMap = SynchedEntityData.defineId(MovingRopeEntity.class, TrackedDataHandlers.BLOCK_ENTITY_MAP.get());
     private VoxelShape voxelShape = Shapes.block();
     private final float flyDist = 1f / 20f;
 
@@ -52,7 +52,7 @@ public class MovingRopeEntity extends RectangularEntity implements VoxelShapedEn
 
 
     public MovingRopeEntity(Level level, BlockPos pulley, BlockPos source, int targetY) {
-        this(BwtEntities.movingRopeEntity, level);
+        this(BwtEntities.MOVING_ROPE.get(), level);
         setTargetY(targetY);
         if (source != null) {
             setIsMovingUp(source.getY() < targetY);
@@ -414,7 +414,7 @@ public class MovingRopeEntity extends RectangularEntity implements VoxelShapedEn
     public boolean isPathBlocked() {
         HashSet<BlockPos> blocked = new HashSet<>();
         getBlockMap().forEach((offset, state) -> {
-            if (state.is(BwtBlocks.anchorBlock) && (!blocked.isEmpty() || isMovingUp())) {
+            if (state.is(BwtBlocks.ANCHOR.get()) && (!blocked.isEmpty() || isMovingUp())) {
                 return;
             }
             BlockPos pos = this.getPulleyPos().below(this.getPulleyPos().getY() - getTargetY()).offset(offset);

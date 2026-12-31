@@ -31,7 +31,7 @@ public class SawCategory extends BwtRecipeCategoryBase<SawRecipe> {
                 27,
                 Component.translatable("emi.category.bwt.saw"),
                 guiHelper,
-                BwtBlocks.sawBlock,
+                BwtBlocks.SAW.get(),
                 null
         );
     }

@@ -45,7 +45,7 @@ public class DynamiteEntity extends Projectile implements ItemSupplier {
     }
 
     public DynamiteEntity(double x, double y, double z, Level level) {
-        this(BwtEntities.dynamiteEntity, level);
+        this(BwtEntities.DYNAMITE.get(), level);
         this.setPos(x, y, z);
     }
 
@@ -88,7 +88,7 @@ public class DynamiteEntity extends Projectile implements ItemSupplier {
     }
 
     protected Item getDefaultItem() {
-        return BwtItems.dynamiteItem;
+        return BwtItems.DYNAMITE.get();
     }
 
     public int getFuse() {
@@ -109,7 +109,7 @@ public class DynamiteEntity extends Projectile implements ItemSupplier {
 
     public void ignite() {
         entityData.set(FUSE, TICKS_TO_DETONATE);
-        playSound(BwtSoundEvents.DYNAMITE_IGNITE, 0.5f, 1.0f);
+        playSound(BwtSoundEvents.DYNAMITE_IGNITE.get(), 0.5f, 1.0f);
     }
 
     public boolean fireImmune() {

@@ -28,7 +28,7 @@ public abstract class SkeletonRottenArrowMixin extends Monster {
     )
     protected ItemStack rotArrows(ItemStack original) {
         if (original.is(Items.ARROW)) {
-            return original.transmuteCopy(BwtItems.rottedArrowItem, original.getCount());
+            return original.transmuteCopy(BwtItems.ROTTED_ARROW.get(), original.getCount());
         }
         return original;
     }

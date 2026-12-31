@@ -37,7 +37,7 @@ public class UnfiredDecoratedPotBlock extends UnfiredPotteryBlock {
         if (!stack.is(ItemTags.DECORATED_POT_SHERDS)) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
-        BlockState replacementState = BwtBlocks.unfiredDecoratedPotBlockWithSherds.defaultBlockState();
+        BlockState replacementState = BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get().defaultBlockState();
         level.setBlock(pos, replacementState, Block.UPDATE_CLIENTS, 0);
         return replacementState.useItemOn(stack, level, player, hand, hit);
     }

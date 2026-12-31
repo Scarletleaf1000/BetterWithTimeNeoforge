@@ -195,7 +195,7 @@ public class UnfiredDecoratedPotBlockWithSherds extends UnfiredPotteryBlock impl
         }
         popResourceFromFace(level, pos, side, sherd.get().getDefaultInstance());
         if (!unfiredDecoratedPotBlockEntity.hasSherds()) {
-            level.setBlock(pos, BwtBlocks.unfiredDecoratedPotBlock.defaultBlockState(), Block.UPDATE_CLIENTS, 0);
+            level.setBlock(pos, BwtBlocks.UNFIRED_DECORATED_POT.get().defaultBlockState(), Block.UPDATE_CLIENTS, 0);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

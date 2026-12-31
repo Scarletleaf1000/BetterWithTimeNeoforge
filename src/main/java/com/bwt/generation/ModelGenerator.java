@@ -49,7 +49,7 @@ public class ModelGenerator extends FabricModelProvider {
         generateCompanionBlocks(blockStateModelGenerator);
         generateBloodWoodBlocks(blockStateModelGenerator);
         generateStokedFireBlock(blockStateModelGenerator);
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.sawBlock, ModelLocationUtils.getModelLocation(BwtBlocks.sawBlock));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.SAW.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SAW.get()));
         BwtBlocks.sidingBlocks.forEach(sidingBlock -> generateSidingBlock(blockStateModelGenerator, sidingBlock));
         BwtBlocks.mouldingBlocks.forEach(mouldingBlock -> generateMouldingBlock(blockStateModelGenerator, mouldingBlock));
         BwtBlocks.cornerBlocks.forEach(cornerBlock -> generateCornerBlock(blockStateModelGenerator, cornerBlock));
@@ -58,15 +58,15 @@ public class ModelGenerator extends FabricModelProvider {
         BwtBlocks.tableBlocks.forEach(tableBlock -> generateTableBlock(blockStateModelGenerator, tableBlock));
         BwtBlocks.vaseBlocks.values().forEach(vaseBlock -> generateVaseBlock(blockStateModelGenerator, vaseBlock));
         BwtBlocks.woolSlabBlocks.forEach((dyeColor, woolSlab) -> generateWoolSlab(blockStateModelGenerator, dyeColor, woolSlab));
-        blockStateModelGenerator.createActiveRail(BwtBlocks.stoneDetectorRailBlock);
-        blockStateModelGenerator.createActiveRail(BwtBlocks.obsidianDetectorRailBlock);
-        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.slatsBlock);
-        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.grateBlock);
-        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.wickerPaneBlock);
+        blockStateModelGenerator.createActiveRail(BwtBlocks.STONE_DETECTOR_RAIL.get());
+        blockStateModelGenerator.createActiveRail(BwtBlocks.OBSIDIAN_DETECTOR_RAIL.get());
+        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.SLATS.get());
+        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.GRATE.get());
+        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.WICKER_PANE.get());
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.cauldronBlock,
-                        Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.cauldronBlock))
+                        BwtBlocks.CAULDRON.get(),
+                        Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.CAULDRON.get()))
                 ).with(PropertyDispatch.property(AbstractCookingPotBlock.TIP_DIRECTION)
                         .select(Direction.UP, Variant.variant())
                         .select(Direction.NORTH, Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
@@ -77,8 +77,8 @@ public class ModelGenerator extends FabricModelProvider {
         );
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.crucibleBlock,
-                        Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.crucibleBlock))
+                        BwtBlocks.CRUCIBLE.get(),
+                        Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.CRUCIBLE.get()))
                 ).with(PropertyDispatch.property(AbstractCookingPotBlock.TIP_DIRECTION)
                         .select(Direction.UP, Variant.variant())
                         .select(Direction.NORTH, Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
@@ -89,52 +89,52 @@ public class ModelGenerator extends FabricModelProvider {
         );
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.pulleyBlock,
+                        BwtBlocks.PULLEY.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
                                 ModelTemplates.CUBE_BOTTOM_TOP.create(
-                                        BwtBlocks.pulleyBlock,
-                                        TexturedModel.CUBE_TOP_BOTTOM.get(BwtBlocks.pulleyBlock).getMapping().put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.pulleyBlock, "_side")),
+                                        BwtBlocks.PULLEY.get(),
+                                        TexturedModel.CUBE_TOP_BOTTOM.get(BwtBlocks.PULLEY.get()).getMapping().put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.PULLEY.get(), "_side")),
                                         blockStateModelGenerator.modelOutput
                                 )
                         )
                 )
         );
-        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.turntableBlock)
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.TURNTABLE.get())
                 .with(PropertyDispatch.property(TurntableBlock.TICK_SETTING)
-                        .select(0, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.turntableBlock, "_0")))
-                        .select(1, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.turntableBlock, "_1")))
-                        .select(2, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.turntableBlock, "_2")))
-                        .select(3, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.turntableBlock, "_3")))
+                        .select(0, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.TURNTABLE.get(), "_0")))
+                        .select(1, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.TURNTABLE.get(), "_1")))
+                        .select(2, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.TURNTABLE.get(), "_2")))
+                        .select(3, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.TURNTABLE.get(), "_3")))
                 )
         );
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.platformBlock,
+                        BwtBlocks.PLATFORM.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
-                                ModelLocationUtils.getModelLocation(BwtBlocks.platformBlock)
+                                ModelLocationUtils.getModelLocation(BwtBlocks.PLATFORM.get())
                         )
                 )
         );
-        ResourceLocation bellowsId = ModelLocationUtils.getModelLocation(BwtBlocks.bellowsBlock);
+        ResourceLocation bellowsId = ModelLocationUtils.getModelLocation(BwtBlocks.BELLOWS.get());
         ResourceLocation bellowsCompressedId = bellowsId.withSuffix("_compressed");
-        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.bellowsBlock)
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.BELLOWS.get())
                 .with(PropertyDispatch.property(BellowsBlock.MECH_POWERED)
                         .select(true, Variant.variant().with(VariantProperties.MODEL, bellowsCompressedId))
                         .select(false, Variant.variant().with(VariantProperties.MODEL, bellowsId))
                 )
                 .with(BlockModelGenerators.createHorizontalFacingDispatch())
         );
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.soulForgeBlock, ModelLocationUtils.getModelLocation(BwtBlocks.soulForgeBlock))
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.SOUL_FORGE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SOUL_FORGE.get()))
                 .with(BlockModelGenerators.createHorizontalFacingDispatch())
         );
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.screwPumpBlock, ModelLocationUtils.getModelLocation(BwtBlocks.screwPumpBlock))
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.SCREW_PUMP.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SCREW_PUMP.get()))
                 .with(BlockModelGenerators.createHorizontalFacingDispatch())
         );
 
-        blockStateModelGenerator.skipAutoItemBlock(BwtBlocks.unfiredDecoratedPotBlockWithSherds);
-        for (UnfiredPotteryBlock unfiredPotteryBlock : new UnfiredPotteryBlock[]{BwtBlocks.unfiredDecoratedPotBlock, BwtBlocks.unfiredDecoratedPotBlockWithSherds, BwtBlocks.unfiredCrucibleBlock, BwtBlocks.unfiredPlanterBlock, BwtBlocks.unfiredVaseBlock, BwtBlocks.unfiredUrnBlock, BwtBlocks.unfiredFlowerPotBlock}) {
+        blockStateModelGenerator.skipAutoItemBlock(BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get());
+        for (UnfiredPotteryBlock unfiredPotteryBlock : new UnfiredPotteryBlock[]{BwtBlocks.UNFIRED_DECORATED_POT.get(), BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get(), BwtBlocks.UNFIRED_CRUCIBLE.get(), BwtBlocks.UNFIRED_PLANTER.get(), BwtBlocks.UNFIRED_VASE.get(), BwtBlocks.UNFIRED_URN.get(), BwtBlocks.UNFIRED_FLOWER_POT.get()}) {
             blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(unfiredPotteryBlock)
                     .with(PropertyDispatch.property(UnfiredPotteryBlock.COOKING)
                             .select(false, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(unfiredPotteryBlock)))
@@ -142,178 +142,178 @@ public class ModelGenerator extends FabricModelProvider {
                     )
             );
         }
-        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.urnBlock)
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.URN.get())
                 .with(PropertyDispatch.property(UrnBlock.CONNECTED_UP)
-                        .select(false, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.urnBlock)))
-                        .select(true, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.urnBlock).withSuffix("_connected_up")))
+                        .select(false, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.URN.get())))
+                        .select(true, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.URN.get()).withSuffix("_connected_up")))
                 )
         );
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.planterBlock, ModelLocationUtils.getModelLocation(BwtBlocks.planterBlock)));
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.soilPlanterBlock, ModelLocationUtils.getModelLocation(BwtBlocks.soilPlanterBlock)));
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.soulSandPlanterBlock, ModelLocationUtils.getModelLocation(BwtBlocks.soulSandPlanterBlock)));
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.grassPlanterBlock, ModelLocationUtils.getModelLocation(BwtBlocks.grassPlanterBlock)));
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.PLANTER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.PLANTER.get())));
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.SOIL_PLANTER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SOIL_PLANTER.get())));
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.SOUL_SAND_PLANTER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SOUL_SAND_PLANTER.get())));
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.GRASS_PLANTER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.GRASS_PLANTER.get())));
         ResourceLocation buddyBlockModelId = TexturedModel.createDefault(block -> TextureMapping.orientableCubeOnlyTop(block).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_side")), ModelTemplates.CUBE_ORIENTABLE)
-                .create(BwtBlocks.buddyBlock, blockStateModelGenerator.modelOutput);
+                .create(BwtBlocks.BUDDY.get(), blockStateModelGenerator.modelOutput);
         ResourceLocation buddyBlockPoweredModelId = TexturedModel.createDefault(block -> new TextureMapping().put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side_powered")).put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front_powered")).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_side_powered")), ModelTemplates.CUBE_ORIENTABLE)
-                .createWithSuffix(BwtBlocks.buddyBlock, "_powered", blockStateModelGenerator.modelOutput);
+                .createWithSuffix(BwtBlocks.BUDDY.get(), "_powered", blockStateModelGenerator.modelOutput);
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.buddyBlock, Variant.variant().with(VariantProperties.MODEL, buddyBlockModelId))
+                MultiVariantGenerator.multiVariant(BwtBlocks.BUDDY.get(), Variant.variant().with(VariantProperties.MODEL, buddyBlockModelId))
                         .with(BlockModelGenerators.createBooleanModelDispatch(BuddyBlock.POWERED, buddyBlockPoweredModelId, buddyBlockModelId))
                         .with(BlockModelGenerators.createFacingDispatch())
         );
         TexturedModel.createDefault(block -> TextureMapping.orientableCubeOnlyTop(block).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_side")), ModelTemplates.CUBE_ORIENTABLE)
-                .create(BwtBlocks.soapBlock, blockStateModelGenerator.modelOutput);
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.soapBlock, ModelLocationUtils.getModelLocation(BwtBlocks.soapBlock));
-        blockStateModelGenerator.createTrivialBlock(BwtBlocks.ropeCoilBlock, TexturedModel.COLUMN);
-        blockStateModelGenerator.createTrivialBlock(BwtBlocks.paddingBlock, TexturedModel.CUBE);
-        blockStateModelGenerator.createTrivialBlock(BwtBlocks.wickerBlock, TexturedModel.CUBE);
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createRotatedVariant(BwtBlocks.dungBlock, ModelLocationUtils.getModelLocation(BwtBlocks.dungBlock)));
+                .create(BwtBlocks.SOAP.get(), blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.SOAP.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SOAP.get()));
+        blockStateModelGenerator.createTrivialBlock(BwtBlocks.ROPE_COIL.get(), TexturedModel.COLUMN);
+        blockStateModelGenerator.createTrivialBlock(BwtBlocks.PADDING.get(), TexturedModel.CUBE);
+        blockStateModelGenerator.createTrivialBlock(BwtBlocks.WICKER.get(), TexturedModel.CUBE);
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createRotatedVariant(BwtBlocks.DUNG.get(), ModelLocationUtils.getModelLocation(BwtBlocks.DUNG.get())));
         blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSlab(
-                BwtBlocks.wickerSlabBlock,
-                ModelLocationUtils.getModelLocation(BwtBlocks.wickerSlabBlock),
-                ModelLocationUtils.getModelLocation(BwtBlocks.wickerSlabBlock, "_top"),
-                ModelLocationUtils.getModelLocation(BwtBlocks.wickerBlock)
+                BwtBlocks.WICKER_SLAB.get(),
+                ModelLocationUtils.getModelLocation(BwtBlocks.WICKER_SLAB.get()),
+                ModelLocationUtils.getModelLocation(BwtBlocks.WICKER_SLAB.get(), "_top"),
+                ModelLocationUtils.getModelLocation(BwtBlocks.WICKER.get())
         ));
         generateMiningChargeBlock(blockStateModelGenerator);
         TexturedModel.createDefault(TextureMapping::commandBlock, ModelTemplates.COMMAND_BLOCK)
-                .create(BwtBlocks.lensBlock, blockStateModelGenerator.modelOutput);
+                .create(BwtBlocks.LENS.get(), blockStateModelGenerator.modelOutput);
         generateDebugLensBeam(blockStateModelGenerator);
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.lensBeamGlassBlock, ModelLocationUtils.getModelLocation(Blocks.GLASS)));
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BwtBlocks.LENS_BEAM_GLASS.get(), ModelLocationUtils.getModelLocation(Blocks.GLASS)));
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.aqueductBlock,
+                        BwtBlocks.AQUEDUCT.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
                                 ModelTemplates.CUBE_BOTTOM_TOP.create(
-                                        BwtBlocks.aqueductBlock,
-                                        TexturedModel.CUBE_TOP_BOTTOM.get(BwtBlocks.aqueductBlock).getMapping(),
+                                        BwtBlocks.AQUEDUCT.get(),
+                                        TexturedModel.CUBE_TOP_BOTTOM.get(BwtBlocks.AQUEDUCT.get()).getMapping(),
                                         blockStateModelGenerator.modelOutput
                                 )
                         )
                 )
         );
 
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.aqueductBlock, ModelLocationUtils.getModelLocation(BwtBlocks.aqueductBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.anchorBlock, ModelLocationUtils.getModelLocation(BwtBlocks.anchorBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.axleBlock, ModelLocationUtils.getModelLocation(BwtBlocks.axleBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.creativePowerSouceBlock, ModelLocationUtils.getModelLocation(BwtBlocks.creativePowerSouceBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.blockDispenserBlock, ModelLocationUtils.getModelLocation(BwtBlocks.blockDispenserBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.cauldronBlock, ModelLocationUtils.getModelLocation(BwtBlocks.cauldronBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.crucibleBlock, ModelLocationUtils.getModelLocation(BwtBlocks.crucibleBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.detectorBlock, ModelLocationUtils.getModelLocation(BwtBlocks.detectorBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.gearBoxBlock, ModelLocationUtils.getModelLocation(BwtBlocks.gearBoxBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.screwPumpBlock, ModelLocationUtils.getModelLocation(BwtBlocks.screwPumpBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.redstoneClutchBlock, ModelLocationUtils.getModelLocation(BwtBlocks.redstoneClutchBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.handCrankBlock, ModelLocationUtils.getModelLocation(BwtBlocks.handCrankBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.hibachiBlock, ModelLocationUtils.getModelLocation(BwtBlocks.hibachiBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.hopperBlock, ModelLocationUtils.getModelLocation(BwtBlocks.hopperBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.lensBlock, ModelLocationUtils.getModelLocation(BwtBlocks.lensBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.lightBlockBlock, ModelLocationUtils.getModelLocation(BwtBlocks.lightBlockBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.millStoneBlock, ModelLocationUtils.getModelLocation(BwtBlocks.millStoneBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.obsidianPressurePlateBlock, ModelLocationUtils.getModelLocation(BwtBlocks.obsidianPressurePlateBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.pulleyBlock, ModelLocationUtils.getModelLocation(BwtBlocks.pulleyBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.turntableBlock, ModelLocationUtils.getModelLocation(BwtBlocks.turntableBlock, "_0"));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.bellowsBlock, ModelLocationUtils.getModelLocation(BwtBlocks.bellowsBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredDecoratedPotBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredDecoratedPotBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredCrucibleBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredCrucibleBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredPlanterBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredPlanterBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredVaseBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredVaseBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredUrnBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredUrnBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.unfiredFlowerPotBlock, ModelLocationUtils.getModelLocation(BwtBlocks.unfiredFlowerPotBlock));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.vineTrapBlock, ModelLocationUtils.getModelLocation(BwtBlocks.vineTrapBlock));
-        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.urnBlock.asItem());
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.AQUEDUCT.get(), ModelLocationUtils.getModelLocation(BwtBlocks.AQUEDUCT.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.ANCHOR.get(), ModelLocationUtils.getModelLocation(BwtBlocks.ANCHOR.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.AXLE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.AXLE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.CREATIVE_POWER_SOURCE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.CREATIVE_POWER_SOURCE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.BLOCK_DISPENSER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.BLOCK_DISPENSER.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.CAULDRON.get(), ModelLocationUtils.getModelLocation(BwtBlocks.CAULDRON.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.CRUCIBLE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.CRUCIBLE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.DETECTOR.get(), ModelLocationUtils.getModelLocation(BwtBlocks.DETECTOR.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.GEAR_BOX.get(), ModelLocationUtils.getModelLocation(BwtBlocks.GEAR_BOX.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.SCREW_PUMP.get(), ModelLocationUtils.getModelLocation(BwtBlocks.SCREW_PUMP.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.REDSTONE_CLUTCH.get(), ModelLocationUtils.getModelLocation(BwtBlocks.REDSTONE_CLUTCH.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.HAND_CRANK.get(), ModelLocationUtils.getModelLocation(BwtBlocks.HAND_CRANK.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.HIBACHI.get(), ModelLocationUtils.getModelLocation(BwtBlocks.HIBACHI.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.HOPPER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.HOPPER.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.LENS.get(), ModelLocationUtils.getModelLocation(BwtBlocks.LENS.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.LIGHT_BLOCK.get(), ModelLocationUtils.getModelLocation(BwtBlocks.LIGHT_BLOCK.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.MILL_STONE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.MILL_STONE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.OBSIDIAN_PRESSURE_PLATE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.PULLEY.get(), ModelLocationUtils.getModelLocation(BwtBlocks.PULLEY.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.TURNTABLE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.TURNTABLE.get(), "_0"));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.BELLOWS.get(), ModelLocationUtils.getModelLocation(BwtBlocks.BELLOWS.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_DECORATED_POT.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_DECORATED_POT.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_CRUCIBLE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_CRUCIBLE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_PLANTER.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_PLANTER.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_VASE.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_VASE.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_URN.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_URN.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.UNFIRED_FLOWER_POT.get(), ModelLocationUtils.getModelLocation(BwtBlocks.UNFIRED_FLOWER_POT.get()));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.VINE_TRAP.get(), ModelLocationUtils.getModelLocation(BwtBlocks.VINE_TRAP.get()));
+        blockStateModelGenerator.createSimpleFlatItemModel(BwtBlocks.URN.get().asItem());
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
-        itemModelGenerator.generateFlatItem(BwtItems.armorPlateItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.beltItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.breedingHarnessItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.broadheadItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.broadheadArrowItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.canvasItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.coalDustItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.concentratedHellfireItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.cementBucketItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.cookedWolfChopItem, Items.COOKED_PORKCHOP, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.donutItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.dungItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.dynamiteItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.fabricItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.filamentItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.flourItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.foulFoodItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.friedEggItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.gearItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.groundNetherrackItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.glueItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.haftItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.hempItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.hempFiberItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.hempSeedsItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.hellfireDustItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.kibbleItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.nethercoalItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.paddingItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.poachedEggItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.potashItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.rawEggItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.redstoneEyeItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.netheriteMattockItem, ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.netheriteBattleAxeItem, ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.ropeItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.rottedArrowItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.sawDustItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.sailItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.scouredLeatherItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.screwItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.soapItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.soulDustItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.soulUrnItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.strapItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.tallowItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.tannedLeatherItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.waterWheelItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.windmillItem, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.wolfChopItem, Items.PORKCHOP, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BwtItems.woodBladeItem, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.ARMOR_PLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.BELT.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.BREEDING_HARNESS.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.BROADHEAD.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.BROADHEAD_ARROW.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.CANVAS.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.COAL_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.CONCENTRATED_HELLFIRE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.CEMENT_BUCKET.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.COOKED_WOLF_CHOP.get(), Items.COOKED_PORKCHOP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.DONUT.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.DUNG.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.DYNAMITE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.FABRIC.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.FILAMENT.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.FLOUR.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.FOUL_FOOD.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.GEAR.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.GROUND_NETHERRACK.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.GLUE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.HAFT.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.HEMP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.HEMP_FIBER.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.HEMP_SEEDS.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.HELLFIRE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.KIBBLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.NETHERCOAL.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.PADDING.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.POACHED_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.POTASH.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.RAW_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.REDSTONE_EYE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.NETHERITE_MATTOCK.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.NETHERITE_BATTLE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.ROPE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.ROTTED_ARROW.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SAW_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SAIL.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SCOURED_LEATHER.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SCREW.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SOAP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SOUL_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.SOUL_URN.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.STRAP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.TALLOW.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.TANNED_LEATHER.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.WATER_WHEEL.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.WINDMILL.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.WOLF_CHOP.get(), Items.PORKCHOP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BwtItems.WOOD_BLADE.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void generateBloodWoodBlocks(BlockModelGenerators blockStateModelGenerator) {
-        blockStateModelGenerator.woodProvider(BwtBlocks.bloodWoodBlocks.logBlock).logWithHorizontal(BwtBlocks.bloodWoodBlocks.logBlock).wood(BwtBlocks.bloodWoodBlocks.woodBlock);
-        blockStateModelGenerator.woodProvider(BwtBlocks.bloodWoodBlocks.strippedLogBlock).logWithHorizontal(BwtBlocks.bloodWoodBlocks.strippedLogBlock).wood(BwtBlocks.bloodWoodBlocks.strippedWoodBlock);
-        blockStateModelGenerator.createTrivialBlock(BwtBlocks.bloodWoodBlocks.leavesBlock, TexturedModel.LEAVES);
-        blockStateModelGenerator.createPlant(BwtBlocks.bloodWoodBlocks.saplingBlock, BwtBlocks.bloodWoodBlocks.pottedSaplingBlock, BlockModelGenerators.TintState.NOT_TINTED);
-        blockStateModelGenerator.family(BwtBlocks.bloodWoodBlocks.blockFamily.getBaseBlock()).generateFor(BwtBlocks.bloodWoodBlocks.blockFamily);
+        blockStateModelGenerator.woodProvider(BloodWoodBlocks.LOG.get()).logWithHorizontal(BloodWoodBlocks.LOG.get()).wood(BloodWoodBlocks.WOOD.get());
+        blockStateModelGenerator.woodProvider(BloodWoodBlocks.STRIPPED_LOG.get()).logWithHorizontal(BloodWoodBlocks.STRIPPED_LOG.get()).wood(BloodWoodBlocks.STRIPPED_WOOD.get());
+        blockStateModelGenerator.createTrivialBlock(BloodWoodBlocks.LEAVES.get(), TexturedModel.LEAVES);
+        blockStateModelGenerator.createPlant(BloodWoodBlocks.SAPLING.get(), BloodWoodBlocks.POTTED_SAPLING.get(), BlockModelGenerators.TintState.NOT_TINTED);
+        blockStateModelGenerator.family(BloodWoodBlocks.blockFamily.getBaseBlock()).generateFor(BloodWoodBlocks.blockFamily);
     }
 
     private void generateCompanionBlocks(BlockModelGenerators blockStateModelGenerator) {
-        ResourceLocation companionCubeModelId = TexturedModel.ORIENTABLE_ONLY_TOP.create(BwtBlocks.companionCubeBlock, blockStateModelGenerator.modelOutput);
+        ResourceLocation companionCubeModelId = TexturedModel.ORIENTABLE_ONLY_TOP.create(BwtBlocks.COMPANION_CUBE.get(), blockStateModelGenerator.modelOutput);
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(
-                        BwtBlocks.companionCubeBlock,
+                        BwtBlocks.COMPANION_CUBE.get(),
                         Variant.variant().with(
                                 VariantProperties.MODEL,
-                                ModelLocationUtils.getModelLocation(BwtBlocks.companionCubeBlock)
+                                ModelLocationUtils.getModelLocation(BwtBlocks.COMPANION_CUBE.get())
                         )
                 ).with(BlockModelGenerators.createFacingDispatch())
         );
         ResourceLocation companionSlabBottom = TexturedModel.createDefault(
                 block -> new TextureMapping()
-                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(BwtBlocks.companionCubeBlock, "_top"))
-                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.companionSlabBlock, "_top"))
-                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.companionCubeBlock, "_side"))
+                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_CUBE.get(), "_top"))
+                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_SLAB.get(), "_top"))
+                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_CUBE.get(), "_side"))
                 , ModelTemplates.SLAB_BOTTOM
-        ).create(BwtBlocks.companionSlabBlock, blockStateModelGenerator.modelOutput);
+        ).create(BwtBlocks.COMPANION_SLAB.get(), blockStateModelGenerator.modelOutput);
         ResourceLocation companionSlabTop = TexturedModel.createDefault(
                 block -> new TextureMapping()
-                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(BwtBlocks.companionSlabBlock, "_top"))
-                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.companionCubeBlock, "_top"))
-                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.companionCubeBlock, "_side"))
+                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_SLAB.get(), "_top"))
+                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_CUBE.get(), "_top"))
+                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BwtBlocks.COMPANION_CUBE.get(), "_side"))
                 , ModelTemplates.SLAB_TOP
-        ).create(BwtBlocks.companionSlabBlock, blockStateModelGenerator.modelOutput);
-        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSlab(BwtBlocks.companionSlabBlock, companionSlabBottom, companionSlabTop, companionCubeModelId));
-        blockStateModelGenerator.delegateItemModel(BwtBlocks.companionSlabBlock, companionSlabBottom);
+        ).create(BwtBlocks.COMPANION_SLAB.get(), blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSlab(BwtBlocks.COMPANION_SLAB.get(), companionSlabBottom, companionSlabTop, companionCubeModelId));
+        blockStateModelGenerator.delegateItemModel(BwtBlocks.COMPANION_SLAB.get(), companionSlabBottom);
     }
 
     private void generateStokedFireBlock(BlockModelGenerators blockStateModelGenerator) {
@@ -323,31 +323,31 @@ public class ModelGenerator extends FabricModelProvider {
         ModelTemplate shortFireSideTemplate = new ModelTemplate(Optional.of(Id.of("block/template_short_fire_side")), Optional.empty(), TextureSlot.FIRE);
         ModelTemplate tallFireSideAltTemplate = new ModelTemplate(Optional.of(Id.of("block/template_tall_fire_side_alt")), Optional.empty(), TextureSlot.FIRE);
         ModelTemplate shortFireSideAltTemplate = new ModelTemplate(Optional.of(Id.of("block/template_short_fire_side_alt")), Optional.empty(), TextureSlot.FIRE);
-        TextureMapping short0 = new TextureMapping().put(TextureSlot.FIRE, TextureMapping.getBlockTexture(BwtBlocks.stokedFireBlock, "_short_0"));
-        TextureMapping short1 = new TextureMapping().put(TextureSlot.FIRE, TextureMapping.getBlockTexture(BwtBlocks.stokedFireBlock, "_short_1"));
+        TextureMapping short0 = new TextureMapping().put(TextureSlot.FIRE, TextureMapping.getBlockTexture(BwtBlocks.STOKED_FIRE.get(), "_short_0"));
+        TextureMapping short1 = new TextureMapping().put(TextureSlot.FIRE, TextureMapping.getBlockTexture(BwtBlocks.STOKED_FIRE.get(), "_short_1"));
         List<ResourceLocation> tallFloorIdentifiers = ImmutableList.of(
-                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_floor0"), TextureMapping.fire0(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput),
-                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_floor1"), TextureMapping.fire1(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput)
+                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_floor0"), TextureMapping.fire0(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput),
+                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_floor1"), TextureMapping.fire1(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput)
         );
         List<ResourceLocation> shortFloorIdentifiers = ImmutableList.of(
-                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_floor0"), short0, blockStateModelGenerator.modelOutput),
-                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_floor1"), short1, blockStateModelGenerator.modelOutput)
+                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_floor0"), short0, blockStateModelGenerator.modelOutput),
+                tallFireFloorTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_floor1"), short1, blockStateModelGenerator.modelOutput)
         );
         List<ResourceLocation> tallSideIdentifiers = ImmutableList.of(
-                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_side0"), TextureMapping.fire0(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput),
-                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_side1"), TextureMapping.fire1(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput),
-                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_side_alt0"), TextureMapping.fire0(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput),
-                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_tall_side_alt1"), TextureMapping.fire1(BwtBlocks.stokedFireBlock), blockStateModelGenerator.modelOutput)
+                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_side0"), TextureMapping.fire0(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput),
+                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_side1"), TextureMapping.fire1(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput),
+                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_side_alt0"), TextureMapping.fire0(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput),
+                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_tall_side_alt1"), TextureMapping.fire1(BwtBlocks.STOKED_FIRE.get()), blockStateModelGenerator.modelOutput)
         );
         List<ResourceLocation> shortSideIdentifiers = ImmutableList.of(
-                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_side0"), short0, blockStateModelGenerator.modelOutput),
-                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_side1"), short1, blockStateModelGenerator.modelOutput),
-                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_side_alt0"), short0, blockStateModelGenerator.modelOutput),
-                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.stokedFireBlock, "_short_side_alt1"), short1, blockStateModelGenerator.modelOutput)
+                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_side0"), short0, blockStateModelGenerator.modelOutput),
+                tallFireSideTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_side1"), short1, blockStateModelGenerator.modelOutput),
+                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_side_alt0"), short0, blockStateModelGenerator.modelOutput),
+                tallFireSideAltTemplate.create(ModelLocationUtils.getModelLocation(BwtBlocks.STOKED_FIRE.get(), "_short_side_alt1"), short1, blockStateModelGenerator.modelOutput)
         );
         Condition whenShort = Condition.condition().term(StokedFireBlock.TWO_HIGH, false);
         Condition whenTall = Condition.condition().term(StokedFireBlock.TWO_HIGH, true);
-        blockStateModelGenerator.blockStateOutput.accept(MultiPartGenerator.multiPart(BwtBlocks.stokedFireBlock)
+        blockStateModelGenerator.blockStateOutput.accept(MultiPartGenerator.multiPart(BwtBlocks.STOKED_FIRE.get())
                 .with(whenShort, BlockModelGenerators.wrapModels(shortFloorIdentifiers, blockStateVariant -> blockStateVariant))
                 .with(whenTall, BlockModelGenerators.wrapModels(tallFloorIdentifiers, blockStateVariant -> blockStateVariant))
                 .with(whenShort, BlockModelGenerators.wrapModels(shortSideIdentifiers, blockStateVariant -> blockStateVariant))
@@ -362,7 +362,7 @@ public class ModelGenerator extends FabricModelProvider {
 
     private void generateMiningChargeBlock(BlockModelGenerators blockStateModelGenerator) {
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.miningChargeBlock, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.miningChargeBlock)))
+                MultiVariantGenerator.multiVariant(BwtBlocks.MINING_CHARGE.get(), Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(BwtBlocks.MINING_CHARGE.get())))
                         .with(PropertyDispatch
                                 .properties(BlockStateProperties.ATTACH_FACE, BlockStateProperties.HORIZONTAL_FACING)
                                 .select(AttachFace.CEILING, Direction.NORTH, Variant.variant()
@@ -399,7 +399,7 @@ public class ModelGenerator extends FabricModelProvider {
     }
 
     public static void generateDebugLensBeam(BlockModelGenerators blockStateModelGenerator) {
-        LensBeamBlock beam = BwtBlocks.lensBeamBlock;
+        LensBeamBlock beam = BwtBlocks.LENS_BEAM.get();
         ResourceLocation identifier = ModelLocationUtils.getModelLocation(beam);
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiPartGenerator
@@ -427,7 +427,7 @@ public class ModelGenerator extends FabricModelProvider {
     }
 
     public static void generateScrewPump(BlockModelGenerators blockStateModelGenerator) {
-        ScrewPumpBlock screwPump = BwtBlocks.screwPumpBlock;
+        ScrewPumpBlock screwPump = BwtBlocks.SCREW_PUMP.get();
         ResourceLocation identifier = ModelLocationUtils.getModelLocation(screwPump);
         blockStateModelGenerator.blockStateOutput.accept(
                 MultiPartGenerator
@@ -658,7 +658,7 @@ public class ModelGenerator extends FabricModelProvider {
                         .put(TextureSlot.TOP, dirtTexture)
                         .put(TextureSlot.SIDE, dirtTexture),
                 ModelTemplates.SLAB_BOTTOM
-        ).create(BwtBlocks.dirtSlabBlock, blockStateModelGenerator.modelOutput);
+        ).create(BwtBlocks.DIRT_SLAB.get(), blockStateModelGenerator.modelOutput);
         ResourceLocation snowyDirtSlab = Id.of("block/snowy_dirt_slab");
         ResourceLocation dirtPathSlab = Id.of("block/dirt_path_slab");
         ResourceLocation grassSlab = Id.of("block/grass_slab");
@@ -669,7 +669,7 @@ public class ModelGenerator extends FabricModelProvider {
         ResourceLocation snowyPodzolSlab = Id.of("block/snowy_podzol_slab");
 
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.dirtSlabBlock)
+                MultiVariantGenerator.multiVariant(BwtBlocks.DIRT_SLAB.get())
                         .with(
                                 PropertyDispatch.property(DirtSlabBlock.SNOWY)
                                         .select(true, Variant.variant().with(VariantProperties.MODEL, snowyDirtSlab))
@@ -680,7 +680,7 @@ public class ModelGenerator extends FabricModelProvider {
 
         //Grass Slab
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.grassSlabBlock)
+                MultiVariantGenerator.multiVariant(BwtBlocks.GRASS_SLAB.get())
                         .with(
                                 PropertyDispatch.property(DirtSlabBlock.SNOWY)
                                         .select(true, Variant.variant().with(VariantProperties.MODEL, snowyGrassSlab))
@@ -689,7 +689,7 @@ public class ModelGenerator extends FabricModelProvider {
         );
         //Mycelium Slab
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.myceliumSlabBlock)
+                MultiVariantGenerator.multiVariant(BwtBlocks.MYCELIUM_SLAB.get())
                         .with(
                                 PropertyDispatch.property(DirtSlabBlock.SNOWY)
                                         .select(true, Variant.variant().with(VariantProperties.MODEL, snowyMyceliumSlab))
@@ -698,7 +698,7 @@ public class ModelGenerator extends FabricModelProvider {
         );
         //Podzol Slab
         blockStateModelGenerator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(BwtBlocks.podzolSlabBlock)
+                MultiVariantGenerator.multiVariant(BwtBlocks.PODZOL_SLAB.get())
                         .with(
                                 PropertyDispatch.property(DirtSlabBlock.SNOWY)
                                         .select(true, Variant.variant().with(VariantProperties.MODEL, snowyPodzolSlab))
@@ -706,7 +706,7 @@ public class ModelGenerator extends FabricModelProvider {
                         )
         );
         //Dirt Path Slab
-        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.dirtPathSlabBlock, Variant.variant().with(VariantProperties.MODEL, dirtPathSlab)));
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BwtBlocks.DIRT_PATH_SLAB.get(), Variant.variant().with(VariantProperties.MODEL, dirtPathSlab)));
     }
 
 }

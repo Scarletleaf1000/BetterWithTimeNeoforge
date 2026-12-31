@@ -21,15 +21,15 @@ public class MillStoneRecipeGenerator extends FabricRecipeProvider {
     }
 
     protected void generateMillStoneRecipes(RecipeOutput exporter) {
-        MillStoneRecipe.JsonBuilder.create().ingredient(Items.COAL).result(BwtItems.coalDustItem).markDefault().save(exporter);
-        MillStoneRecipe.JsonBuilder.create().ingredient(Items.NETHERRACK).result(BwtItems.groundNetherrackItem).markDefault().save(exporter);
-        MillStoneRecipe.JsonBuilder.create().ingredient(BwtItems.hempItem).result(BwtItems.hempFiberItem, 4).markDefault().save(exporter);
-        MillStoneRecipe.JsonBuilder.create().ingredient(Items.LEATHER).result(BwtItems.scouredLeatherItem).markDefault().save(exporter);
-        MillStoneRecipe.JsonBuilder.create().ingredient(Items.WHEAT).result(BwtItems.flourItem).markDefault().save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(Items.COAL).result(BwtItems.COAL_DUST.get()).markDefault().save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(Items.NETHERRACK).result(BwtItems.GROUND_NETHERRACK.get()).markDefault().save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(BwtItems.HEMP.get()).result(BwtItems.HEMP_FIBER.get(), 4).markDefault().save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(Items.LEATHER).result(BwtItems.SCOURED_LEATHER.get()).markDefault().save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(Items.WHEAT).result(BwtItems.FLOUR.get()).markDefault().save(exporter);
         MillStoneRecipe.JsonBuilder.create().ingredient(Items.SUGAR_CANE).result(Items.SUGAR).save(exporter);
         MillStoneRecipe.JsonBuilder.create().ingredient(Items.BONE).result(Items.BONE_MEAL, 3).save(exporter);
-        MillStoneRecipe.JsonBuilder.create().ingredient(BwtBlocks.companionCubeBlock.asItem())
-                .result(BwtItems.wolfChopItem).result(Items.RED_DYE, 3).result(Items.STRING, 10).save(exporter);
+        MillStoneRecipe.JsonBuilder.create().ingredient(BwtBlocks.COMPANION_CUBE.get().asItem())
+                .result(BwtItems.WOLF_CHOP.get()).result(Items.RED_DYE, 3).result(Items.STRING, 10).save(exporter);
 
         // Dyes
         MillStoneRecipe.JsonBuilder.create().ingredient(Items.INK_SAC).result(Items.BLACK_DYE).save(exporter);

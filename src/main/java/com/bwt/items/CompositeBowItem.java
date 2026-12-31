@@ -22,6 +22,6 @@ public class CompositeBowItem extends BowItem {
 
     @Override
     public Predicate<ItemStack> getAllSupportedProjectiles() {
-        return super.getAllSupportedProjectiles().and(itemStack -> !itemStack.is(BwtItems.rottedArrowItem));
+        return super.getAllSupportedProjectiles().and(itemStack -> !itemStack.is(BwtItems.ROTTED_ARROW.get()));
     }
 }

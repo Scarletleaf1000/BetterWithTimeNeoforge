@@ -13,7 +13,7 @@ public class CauldronCategory extends CookingPotCategory<CauldronRecipe> {
             RecipeType.create(Id.MOD_ID, "cauldron", CauldronRecipe.class);
 
     public CauldronCategory(IGuiHelper guiHelper) {
-        super(guiHelper, Component.translatable("emi.category.bwt.cauldron"), BwtBlocks.cauldronBlock);
+        super(guiHelper, Component.translatable("emi.category.bwt.cauldron"), BwtBlocks.CAULDRON.get());
     }
 
     @Override

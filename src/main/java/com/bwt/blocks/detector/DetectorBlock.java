@@ -81,7 +81,7 @@ public class DetectorBlock extends SimpleFacingBlock {
                 level.playSound(
                         null,
                         pos,
-                        BwtSoundEvents.DETECTOR_CLICK,
+                        BwtSoundEvents.DETECTOR_CLICK.get(),
                         SoundSource.BLOCKS,
                         1.0f,
                         2f
@@ -95,7 +95,7 @@ public class DetectorBlock extends SimpleFacingBlock {
                     level.playSound(
                             null,
                             pos,
-                            BwtSoundEvents.DETECTOR_CLICK,
+                            BwtSoundEvents.DETECTOR_CLICK.get(),
                             SoundSource.BLOCKS,
                             1.0f,
                             2f
@@ -128,8 +128,8 @@ public class DetectorBlock extends SimpleFacingBlock {
         BlockPos targetPos = pos.relative(facing);
         BlockState targetState = level.getBlockState(targetPos);
 
-        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.detectorLogicBlock) && !targetState.is(BwtBlocks.lensBeamBlock)) {
-            level.setBlock(targetPos, BwtBlocks.detectorLogicBlock.defaultBlockState(), Block.UPDATE_ALL, 0);
+        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.DETECTOR_LOGIC.get()) && !targetState.is(BwtBlocks.LENS_BEAM.get())) {
+            level.setBlock(targetPos, BwtBlocks.DETECTOR_LOGIC.get().defaultBlockState(), Block.UPDATE_ALL, 0);
             return true;
         }
         return false;
@@ -140,7 +140,7 @@ public class DetectorBlock extends SimpleFacingBlock {
         BlockPos targetPos = pos.relative(facing);
         BlockState targetState = level.getBlockState(targetPos);
 
-        if (targetState.is(BwtBlocks.detectorLogicBlock) && !DetectorLogicBlock.anyNeighborDetectors(level, targetPos)) {
+        if (targetState.is(BwtBlocks.DETECTOR_LOGIC.get()) && !DetectorLogicBlock.anyNeighborDetectors(level, targetPos)) {
             level.setBlock(targetPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL, 0);
         }
     }
@@ -151,14 +151,14 @@ public class DetectorBlock extends SimpleFacingBlock {
         BlockPos targetPos = pos.relative(facing);
         BlockState targetState = level.getBlockState(targetPos);
 
-        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.detectorLogicBlock) && !targetState.is(BwtBlocks.lensBeamBlock)) {
+        if (targetState.is(BlockTags.AIR) && !targetState.is(BwtBlocks.DETECTOR_LOGIC.get()) && !targetState.is(BwtBlocks.LENS_BEAM.get())) {
             // We haven't placed the logic block yet, return false for now
             return false;
         }
-        if (targetState.is(BwtBlocks.lensBlock) && targetState.getValue(LensBlock.FACING).equals(facing.getOpposite())) {
+        if (targetState.is(BwtBlocks.LENS.get()) && targetState.getValue(LensBlock.FACING).equals(facing.getOpposite())) {
             return targetState.getValue(LensBlock.LIT);
         }
-        if (!targetState.is(BwtBlocks.detectorLogicBlock)) {
+        if (!targetState.is(BwtBlocks.DETECTOR_LOGIC.get())) {
             // Logic block was replaced with something else
             return true;
         }

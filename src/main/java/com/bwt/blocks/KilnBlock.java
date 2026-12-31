@@ -103,7 +103,7 @@ public class KilnBlock extends Block {
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (neighborPos.equals(pos.below()) && !neighborState.is(BwtBlocks.stokedFireBlock)) {
+        if (neighborPos.equals(pos.below()) && !neighborState.is(BwtBlocks.STOKED_FIRE.get())) {
             // we don't have a stoked fire beneath us, so revert to regular brick
             return Blocks.BRICKS.defaultBlockState();
         }
@@ -135,7 +135,7 @@ public class KilnBlock extends Block {
     private Optional<KilnRecipe> getRecipe(Level level, BlockState cookingBlockState) {
         KilnRecipeInput recipeInput = new KilnRecipeInput(cookingBlockState.getBlock());
         return level.getRecipeManager().getRecipeFor(
-                BwtRecipes.KILN_RECIPE_TYPE,
+                BwtRecipes.KILN_RECIPE_TYPE.get(),
                 recipeInput,
                 level
         ).map(RecipeHolder::value);

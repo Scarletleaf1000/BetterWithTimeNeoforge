@@ -63,6 +63,6 @@ public class EmiHopperFilterPermitList implements EmiRecipe {
 
         y = 18;
         widgets.addSlot(this.filter, x,y);
-        widgets.addSlot(EmiStack.of(BwtBlocks.hopperBlock), x + 18, y).drawBack(false);
+        widgets.addSlot(EmiStack.of(BwtBlocks.HOPPER.get()), x + 18, y).drawBack(false);
     }
 }

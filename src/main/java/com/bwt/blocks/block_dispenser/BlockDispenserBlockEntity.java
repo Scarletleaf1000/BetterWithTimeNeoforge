@@ -30,7 +30,7 @@ public class BlockDispenserBlockEntity extends DispenserBlockEntity implements M
     private int selectedSlot;
 
     public BlockDispenserBlockEntity(BlockPos pos, BlockState state) {
-        super(BwtBlockEntities.blockDispenserBlockEntity, pos, state);
+        super(BwtBlockEntities.BLOCK_DISPENSER.get(), pos, state);
         setItems(NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY));
         selectedSlot = 0;
     }

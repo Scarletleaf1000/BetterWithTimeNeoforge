@@ -203,7 +203,7 @@ public abstract class HorizontalMechPowerSourceEntity extends RectangularEntity 
         BlockState axleBlock = level.getBlockState(blockPosition());
 
         // Bad block type
-        if (!axleBlock.is(BwtBlocks.axleBlock) && !axleBlock.is(BwtBlocks.axlePowerSourceBlock)) {
+        if (!axleBlock.is(BwtBlocks.AXLE.get()) && !axleBlock.is(BwtBlocks.AXLE_POWER_SOURCE.get())) {
             return true;
         }
         Direction.Axis axleAxis = axleBlock.getValue(AxleBlock.AXIS);
@@ -328,13 +328,13 @@ public abstract class HorizontalMechPowerSourceEntity extends RectangularEntity 
         Level level = level();
         BlockPos pos = blockPosition();
         BlockState hostBlockState = level.getBlockState(pos);
-        if (!powered && hostBlockState.is(BwtBlocks.axlePowerSourceBlock)) {
+        if (!powered && hostBlockState.is(BwtBlocks.AXLE_POWER_SOURCE.get())) {
             level.removeBlock(pos, false);
-            level.setBlockAndUpdate(pos, BwtBlocks.axleBlock.defaultBlockState()
+            level.setBlockAndUpdate(pos, BwtBlocks.AXLE.get().defaultBlockState()
                     .setValue(AxleBlock.AXIS, hostBlockState.getValue(AxleBlock.AXIS)));
         }
-        if (powered && hostBlockState.is(BwtBlocks.axleBlock)) {
-            level.setBlockAndUpdate(pos, BwtBlocks.axlePowerSourceBlock.defaultBlockState()
+        if (powered && hostBlockState.is(BwtBlocks.AXLE.get())) {
+            level.setBlockAndUpdate(pos, BwtBlocks.AXLE_POWER_SOURCE.get().defaultBlockState()
                     .setValue(AxleBlock.AXIS, hostBlockState.getValue(AxleBlock.AXIS)));
         }
     }

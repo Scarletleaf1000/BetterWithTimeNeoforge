@@ -68,7 +68,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         copy(BwtBlockTags.WOOL_SLABS, BwtItemTags.WOOL_SLABS);
         copyIgnoreMissing(BwtBlockTags.NETHER_GROTH_CAN_EAT, BwtItemTags.NETHER_GROTH_CAN_EAT);
 
-        getOrCreateTagBuilder(BwtItemTags.SAW_DUSTS).add(BwtItems.sawDustItem, BwtItems.soulDustItem);
+        getOrCreateTagBuilder(BwtItemTags.SAW_DUSTS).add(BwtItems.SAW_DUST.get(), BwtItems.SOUL_DUST.get());
         getOrCreateTagBuilder(BwtItemTags.MINING_CHARGE_IMMUNE)
                 .forceAddTag(ConventionalItemTags.ORES)
                 .forceAddTag(ConventionalItemTags.RAW_MATERIALS)
@@ -81,41 +81,41 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Items.FLINT)
                 .add(Items.ANCIENT_DEBRIS);
 
-        getOrCreateTagBuilder(ItemTags.ARROWS).add(BwtItems.broadheadArrowItem, BwtItems.rottedArrowItem);
+        getOrCreateTagBuilder(ItemTags.ARROWS).add(BwtItems.BROADHEAD_ARROW.get(), BwtItems.ROTTED_ARROW.get());
 
-        getOrCreateTagBuilder(ItemTags.WOOL).add(BwtBlocks.companionSlabBlock.asItem());
+        getOrCreateTagBuilder(ItemTags.WOOL).add(BwtBlocks.COMPANION_SLAB.get().asItem());
 
-        getOrCreateTagBuilder(ConventionalItemTags.RAW_MEAT_FOODS).add(BwtItems.wolfChopItem);
-        getOrCreateTagBuilder(ConventionalItemTags.COOKED_MEAT_FOODS).add(BwtItems.cookedWolfChopItem);
+        getOrCreateTagBuilder(ConventionalItemTags.RAW_MEAT_FOODS).add(BwtItems.WOLF_CHOP.get());
+        getOrCreateTagBuilder(ConventionalItemTags.COOKED_MEAT_FOODS).add(BwtItems.COOKED_WOLF_CHOP.get());
 
-        getOrCreateTagBuilder(ItemTags.PICKAXES).add(BwtItems.netheriteMattockItem);
-        getOrCreateTagBuilder(ItemTags.SHOVELS).add(BwtItems.netheriteMattockItem);
-        getOrCreateTagBuilder(ItemTags.AXES).add(BwtItems.netheriteBattleAxeItem);
-        getOrCreateTagBuilder(ItemTags.SWORDS).add(BwtItems.netheriteBattleAxeItem);
-        getOrCreateTagBuilder(ItemTags.BOW_ENCHANTABLE).add(BwtItems.compositeBowItem);
+        getOrCreateTagBuilder(ItemTags.PICKAXES).add(BwtItems.NETHERITE_MATTOCK.get());
+        getOrCreateTagBuilder(ItemTags.SHOVELS).add(BwtItems.NETHERITE_MATTOCK.get());
+        getOrCreateTagBuilder(ItemTags.AXES).add(BwtItems.NETHERITE_BATTLE_AXE.get());
+        getOrCreateTagBuilder(ItemTags.SWORDS).add(BwtItems.NETHERITE_BATTLE_AXE.get());
+        getOrCreateTagBuilder(ItemTags.BOW_ENCHANTABLE).add(BwtItems.COMPOSITE_BOW.get());
 
         //Blood wood blocks don't burn
         getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD).add(
-                BwtBlocks.bloodWoodBlocks.saplingItem,
-                BwtBlocks.bloodWoodBlocks.buttonBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.fenceBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.fenceGateBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.leavesBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.logBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.planksBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.pressurePlateBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.slabBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.stairsBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.strippedLogBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.strippedWoodBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.trapdoorBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.woodBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.sidingBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.mouldingBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.cornerBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.columnBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.pedestalBlock.asItem(),
-                BwtBlocks.bloodWoodBlocks.tableBlock.asItem()
+                BloodWoodBlocks.SAPLING_ITEM.get(),
+                BloodWoodBlocks.BUTTON.get().asItem(),
+                BloodWoodBlocks.FENCE.get().asItem(),
+                BloodWoodBlocks.FENCE_GATE.get().asItem(),
+                BloodWoodBlocks.LEAVES.get().asItem(),
+                BloodWoodBlocks.LOG.get().asItem(),
+                BloodWoodBlocks.PLANKS.get().asItem(),
+                BloodWoodBlocks.PRESSURE_PLATE.get().asItem(),
+                BloodWoodBlocks.SLAB.get().asItem(),
+                BloodWoodBlocks.STAIRS.get().asItem(),
+                BloodWoodBlocks.STRIPPED_LOG.get().asItem(),
+                BloodWoodBlocks.STRIPPED_WOOD.get().asItem(),
+                BloodWoodBlocks.TRAPDOOR.get().asItem(),
+                BloodWoodBlocks.WOOD.get().asItem(),
+                BloodWoodBlocks.sidingBlock.asItem(),
+                BloodWoodBlocks.mouldingBlock.asItem(),
+                BloodWoodBlocks.cornerBlock.asItem(),
+                BloodWoodBlocks.columnBlock.asItem(),
+                BloodWoodBlocks.pedestalBlock.asItem(),
+                BloodWoodBlocks.tableBlock.asItem()
         );
 
         addHopperFilters();
@@ -132,7 +132,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
     protected void addHopperFilters() {
         getOrCreateTagBuilder(BwtItemTags.STOKED_EXPLOSIVES)
                 .add(
-                        BwtItems.hellfireDustItem,
+                        BwtItems.HELLFIRE_DUST.get(),
                         Items.GUNPOWDER,
                         Items.TNT
                 );
@@ -140,7 +140,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(BwtItemTags.PASSES_WICKER_FILTER)
                 .add(
                         Items.BLAZE_POWDER,
-                        BwtItems.coalDustItem,
+                        BwtItems.COAL_DUST.get(),
                         Items.BLACK_DYE,
                         Items.BROWN_DYE,
                         Items.BLUE_DYE,
@@ -157,23 +157,23 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.RED_DYE,
                         Items.WHITE_DYE,
                         Items.YELLOW_DYE,
-                        BwtItems.flourItem,
+                        BwtItems.FLOUR.get(),
                         Items.GLOWSTONE_DUST,
-                        BwtItems.groundNetherrackItem,
+                        BwtItems.GROUND_NETHERRACK.get(),
                         Items.GUNPOWDER,
-                        BwtItems.hellfireDustItem,
+                        BwtItems.HELLFIRE_DUST.get(),
                         Items.NETHER_WART,
-                        BwtItems.potashItem,
+                        BwtItems.POTASH.get(),
                         Items.REDSTONE,
                         Items.SAND,
-                        BwtItems.sawDustItem,
+                        BwtItems.SAW_DUST.get(),
                         Items.WHEAT_SEEDS,
                         Items.BEETROOT_SEEDS,
                         Items.MELON_SEEDS,
                         Items.PUMPKIN_SEEDS,
                         Items.TORCHFLOWER_SEEDS,
-                        BwtItems.hempSeedsItem,
-                        BwtItems.soulDustItem,
+                        BwtItems.HEMP_SEEDS.get(),
+                        BwtItems.SOUL_DUST.get(),
                         Items.SUGAR
                 );
 
@@ -182,18 +182,18 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .forceAddTag(ItemTags.TRIM_TEMPLATES)
                 .add(
                         // Arcane scrolls
-                        BwtItems.fabricItem,
+                        BwtItems.FABRIC.get(),
                         Items.GRAVEL,
-                        BwtItems.hempItem,
-                        BwtItems.hempFiberItem,
+                        BwtItems.HEMP.get(),
+                        BwtItems.HEMP_FIBER.get(),
                         Items.LEATHER,
-                        BwtItems.scouredLeatherItem,
-                        BwtItems.tannedLeatherItem,
+                        BwtItems.SCOURED_LEATHER.get(),
+                        BwtItems.TANNED_LEATHER.get(),
                         Items.MAP,
                         Items.PAPER,
                         Items.REPEATER,
                         Items.COMPARATOR,
-                        BwtItems.strapItem,
+                        BwtItems.STRAP.get(),
                         Items.STRING,
 
                         Items.PRISMARINE_SHARD,
@@ -208,16 +208,16 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.ENCHANTED_GOLDEN_APPLE,
                         // Arcane scrolls
                         Items.BLAZE_POWDER,
-                        BwtItems.broadheadItem,
+                        BwtItems.BROADHEAD.get(),
                         Items.CHARCOAL,
                         Items.CLAY_BALL,
                         Items.COAL,
-                        BwtItems.coalDustItem,
+                        BwtItems.COAL_DUST.get(),
                         Items.COCOA_BEANS,
                         Items.COOKIE,
                         Items.DIAMOND,
-                        BwtItems.donutItem,
-                        BwtItems.dungItem,
+                        BwtItems.DONUT.get(),
+                        BwtItems.DUNG.get(),
                         Items.BLACK_DYE,
                         Items.BROWN_DYE,
                         Items.BLUE_DYE,
@@ -238,42 +238,42 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.ENDER_PEARL,
                         Items.ENDER_EYE,
                         Items.FEATHER,
-                        BwtItems.filamentItem,
+                        BwtItems.FILAMENT.get(),
                         Items.FLINT,
-                        BwtItems.flourItem,
+                        BwtItems.FLOUR.get(),
                         Items.GHAST_TEAR,
                         Items.GLOWSTONE_DUST,
                         Items.GOLD_NUGGET,
                         Items.GRAVEL,
-                        BwtItems.groundNetherrackItem,
+                        BwtItems.GROUND_NETHERRACK.get(),
                         Items.GUNPOWDER,
-                        BwtItems.hellfireDustItem,
-                        BwtItems.hempFiberItem,
+                        BwtItems.HELLFIRE_DUST.get(),
+                        BwtItems.HEMP_FIBER.get(),
                         Items.INK_SAC,
                         Items.GLOW_INK_SAC,
                         Items.IRON_NUGGET,
-                        BwtItems.kibbleItem,
+                        BwtItems.KIBBLE.get(),
                         Items.BROWN_MUSHROOM,
                         Items.RED_MUSHROOM,
-                        BwtItems.nethercoalItem,
+                        BwtItems.NETHERCOAL.get(),
                         Items.NETHER_STAR,
                         Items.NETHER_WART,
                         Items.PAPER,
-                        BwtItems.potashItem,
+                        BwtItems.POTASH.get(),
                         Items.REDSTONE,
-                        BwtItems.redstoneEyeItem,
+                        BwtItems.REDSTONE_EYE.get(),
                         Items.SAND,
-                        BwtItems.sawDustItem,
+                        BwtItems.SAW_DUST.get(),
                         Items.WHEAT_SEEDS,
                         Items.BEETROOT_SEEDS,
                         Items.MELON_SEEDS,
                         Items.PUMPKIN_SEEDS,
                         Items.TORCHFLOWER_SEEDS,
-                        BwtItems.hempSeedsItem,
+                        BwtItems.HEMP_SEEDS.get(),
                         Items.SLIME_BALL,
                         Items.SNOWBALL,
-                        BwtItems.soapItem,
-                        BwtItems.soulDustItem,
+                        BwtItems.SOAP.get(),
+                        BwtItems.SOUL_DUST.get(),
                         Items.SPIDER_EYE,
                         Items.STRING,
                         Items.SUGAR,
@@ -295,16 +295,16 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .addTag(BwtItemTags.PASSES_GRATE_FILTER)
                 .forceAddTag(ItemTags.ARROWS)
                 .add(
-                        BwtItems.broadheadArrowItem,
-                        BwtItems.rottedArrowItem,
-                        BwtItems.beltItem,
+                        BwtItems.BROADHEAD_ARROW.get(),
+                        BwtItems.ROTTED_ARROW.get(),
+                        BwtItems.BELT.get(),
                         Items.BLAZE_ROD,
                         Items.BONE,
                         Items.CARROT_ON_A_STICK,
                         Items.FISHING_ROD,
-                        BwtItems.haftItem,
-                        BwtItems.ropeItem,
-                        BwtItems.strapItem,
+                        BwtItems.HAFT.get(),
+                        BwtItems.ROPE.get(),
+                        BwtItems.STRAP.get(),
                         Items.SUGAR_CANE,
                         Items.WHEAT,
 
@@ -327,11 +327,11 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .forceAddTag(ItemTags.DECORATED_POT_SHERDS)
                 .forceAddTag(ItemTags.TRIM_TEMPLATES)
                 .add(
-                        BwtItems.armorPlateItem,
+                        BwtItems.ARMOR_PLATE.get(),
                         Items.ARROW,
-                        BwtItems.broadheadArrowItem,
-                        BwtItems.rottedArrowItem,
-                        BwtItems.beltItem,
+                        BwtItems.BROADHEAD_ARROW.get(),
+                        BwtItems.ROTTED_ARROW.get(),
+                        BwtItems.BELT.get(),
                         Items.BLAZE_ROD,
                         Items.BONE,
                         Items.BOOK,
@@ -343,36 +343,36 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.HONEY_BOTTLE,
                         Items.BOWL,
                         Items.BREAD,
-                        BwtItems.breedingHarnessItem,
+                        BwtItems.BREEDING_HARNESS.get(),
                         Items.BREWING_STAND,
                         Items.BRICK,
                         Items.BUCKET,
-                        BwtItems.canvasItem,
-                        BwtBlocks.cauldronBlock.asItem(),
+                        BwtItems.CANVAS.get(),
+                        BwtBlocks.CAULDRON.get().asItem(),
                         Items.CAULDRON,
                         Items.CLOCK,
                         Items.COMPASS,
                         Items.RECOVERY_COMPASS,
-                        BwtItems.concentratedHellfireItem,
-                        BwtItems.dynamiteItem,
+                        BwtItems.CONCENTRATED_HELLFIRE.get(),
+                        BwtItems.DYNAMITE.get(),
                         Items.EMERALD,
-                        BwtItems.fabricItem,
+                        BwtItems.FABRIC.get(),
                         Items.FIRE_CHARGE,
                         Items.FIREWORK_ROCKET,
-                        BwtItems.foulFoodItem,
-                        BwtItems.gearItem,
+                        BwtItems.FOUL_FOOD.get(),
+                        BwtItems.GEAR.get(),
                         Items.GLISTERING_MELON_SLICE,
-                        BwtItems.glueItem,
-                        BwtBlocks.grateBlock.asItem(),
-                        BwtItems.haftItem,
-                        BwtItems.hempItem,
+                        BwtItems.GLUE.get(),
+                        BwtBlocks.GRATE.get().asItem(),
+                        BwtItems.HAFT.get(),
+                        BwtItems.HEMP.get(),
                         Items.IRON_INGOT,
                         Items.COPPER_INGOT,
                         Items.GOLD_INGOT,
                         Items.NETHERITE_INGOT,
                         Items.LEATHER,
-                        BwtItems.scouredLeatherItem,
-                        BwtItems.tannedLeatherItem,
+                        BwtItems.SCOURED_LEATHER.get(),
+                        BwtItems.TANNED_LEATHER.get(),
                         Items.MAGMA_CREAM,
                         Items.MAP,
                         Items.PORKCHOP,
@@ -389,31 +389,31 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.COOKED_SALMON,
                         Items.COD,
                         Items.COOKED_COD,
-                        BwtItems.wolfChopItem,
-                        BwtItems.cookedWolfChopItem,
+                        BwtItems.WOLF_CHOP.get(),
+                        BwtItems.COOKED_WOLF_CHOP.get(),
                         Items.MELON_SLICE,
                         Items.NETHER_BRICK,
                         // Nether Groth Spores
                         Items.QUARTZ,
-                        BwtItems.paddingItem,
+                        BwtItems.PADDING.get(),
                         Items.PAINTING,
                         Items.PUMPKIN_PIE,
                         Items.REPEATER,
                         Items.COMPARATOR,
                         Items.REDSTONE_TORCH,
-                        BwtItems.ropeItem,
+                        BwtItems.ROPE.get(),
                         Items.ROTTEN_FLESH,
-                        BwtItems.screwItem,
-                        BwtBlocks.slatsBlock.asItem(),
-                        BwtItems.soulUrnItem,
-                        BwtItems.strapItem,
+                        BwtItems.SCREW.get(),
+                        BwtBlocks.SLATS.get().asItem(),
+                        BwtItems.SOUL_URN.get(),
+                        BwtItems.STRAP.get(),
                         Items.SUGAR_CANE,
-                        BwtItems.tallowItem,
+                        BwtItems.TALLOW.get(),
                         Items.TORCH,
                         Items.SOUL_TORCH,
                         // Urn
                         Items.WHEAT,
-                        BwtBlocks.wickerPaneBlock.asItem(),
+                        BwtBlocks.WICKER_PANE.get().asItem(),
 
                         Items.HONEYCOMB,
                         Items.RABBIT_HIDE,
@@ -457,10 +457,10 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                         Items.TNT_MINECART,
                         Items.FURNACE_MINECART,
                         Items.SADDLE,
-                        BwtItems.sailItem,
-                        BwtItems.waterWheelItem,
-                        BwtItems.windmillItem,
-                        BwtItems.woodBladeItem,
+                        BwtItems.SAIL.get(),
+                        BwtItems.WATER_WHEEL.get(),
+                        BwtItems.WINDMILL.get(),
+                        BwtItems.WOOD_BLADE.get(),
 
                         Items.ELYTRA,
                         Items.WARPED_FUNGUS_ON_A_STICK,

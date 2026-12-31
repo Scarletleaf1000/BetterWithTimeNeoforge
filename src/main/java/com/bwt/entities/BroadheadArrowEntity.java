@@ -16,15 +16,15 @@ public class BroadheadArrowEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return BwtItems.broadheadArrowItem.getDefaultInstance();
+        return BwtItems.BROADHEAD_ARROW.get().getDefaultInstance();
     }
 
     public BroadheadArrowEntity(Level level, double x, double y, double z, ItemStack stack, @Nullable ItemStack weapon) {
-        super(BwtEntities.broadheadArrowEntity, x, y, z, level, stack, weapon);
+        super(BwtEntities.BROADHEAD_ARROW.get(), x, y, z, level, stack, weapon);
     }
 
     public BroadheadArrowEntity(Level level, LivingEntity owner, ItemStack stack, @Nullable ItemStack shotFrom) {
-        super(BwtEntities.broadheadArrowEntity, owner, level, stack, shotFrom);
+        super(BwtEntities.BROADHEAD_ARROW.get(), owner, level, stack, shotFrom);
     }
 
     public void initFromStack(ItemStack stack) {

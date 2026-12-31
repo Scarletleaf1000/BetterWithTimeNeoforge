@@ -172,7 +172,7 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
 
     public boolean attemptToGrowIntoBlock(Level level, BlockPos pos, Direction growthDirection) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.is(BlockTags.AIR) || state.is(BwtBlocks.bloodWoodBlocks.leavesBlock)) || countBloodWoodNeighboringOnBlockWithSoulSand(level, pos) >= 2) {
+        if (!(state.is(BlockTags.AIR) || state.is(BloodWoodBlocks.LEAVES.get())) || countBloodWoodNeighboringOnBlockWithSoulSand(level, pos) >= 2) {
             // not empty, or too much neighboring wood to grow further
             return false;
         }
@@ -187,7 +187,7 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
                 .neighboringBlocksInRadius(pos, 1)
                 .map(neighborPos -> BlockPosAndState.of(level, neighborPos))
                 .filter(neighbor -> neighbor.state().is(BlockTags.AIR))
-                .forEach(neighbor -> level.setBlockAndUpdate(neighbor.pos(), BwtBlocks.bloodWoodBlocks.leavesBlock.defaultBlockState()));
+                .forEach(neighbor -> level.setBlockAndUpdate(neighbor.pos(), BloodWoodBlocks.LEAVES.get().defaultBlockState()));
     }
 
     public int countBloodWoodNeighboringOnBlockWithSoulSand(Level level, BlockPos pos) {

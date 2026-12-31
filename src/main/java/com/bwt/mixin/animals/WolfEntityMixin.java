@@ -100,11 +100,11 @@ public abstract class WolfEntityMixin extends TamableAnimal implements MobEntity
 
     @Inject(method = "isFood", at = @At("HEAD"), cancellable = true)
     public void isBreedingItem(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-        if (stack.is(BwtItems.kibbleItem)) {
+        if (stack.is(BwtItems.KIBBLE.get())) {
             cir.setReturnValue(true);
             return;
         }
-        if (stack.is(Items.ROTTEN_FLESH) || stack.is(BwtItems.wolfChopItem) || stack.is(BwtItems.cookedWolfChopItem)) {
+        if (stack.is(Items.ROTTEN_FLESH) || stack.is(BwtItems.WOLF_CHOP.get()) || stack.is(BwtItems.COOKED_WOLF_CHOP.get())) {
             cir.setReturnValue(false);
         }
     }
@@ -150,7 +150,7 @@ public abstract class WolfEntityMixin extends TamableAnimal implements MobEntity
             return false;
         }
 
-        ItemEntity itemEntity = new ItemEntity(level, dungPosX, dungPosY, dungPosZ, new ItemStack(BwtItems.dungItem));
+        ItemEntity itemEntity = new ItemEntity(level, dungPosX, dungPosY, dungPosZ, new ItemStack(BwtItems.DUNG.get()));
         float velocityFactor = 0.05F;
 
         itemEntity.setDeltaMovement(
@@ -160,8 +160,8 @@ public abstract class WolfEntityMixin extends TamableAnimal implements MobEntity
         );
         itemEntity.setPickUpDelay(10);
         level.addFreshEntity(itemEntity);
-        level.playSound(this, blockPosition(), BwtSoundEvents.WOLF_DUNG_PRODUCTION, getSoundSource(), 0.2f, 1.25f);
-        level.playSound(this, blockPosition(), BwtSoundEvents.WOLF_DUNG_EFFORT, getSoundSource(), getSoundVolume(), (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
+        level.playSound(this, blockPosition(), BwtSoundEvents.WOLF_DUNG_PRODUCTION.get(), getSoundSource(), 0.2f, 1.25f);
+        level.playSound(this, blockPosition(), BwtSoundEvents.WOLF_DUNG_EFFORT.get(), getSoundSource(), getSoundVolume(), (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
         
         for (int counter = 0; counter < 5; counter++) {
             double smokeX = getX() + (dungVectorX * 0.5f) + (random.nextDouble() * 0.25F);
@@ -224,7 +224,7 @@ public abstract class WolfEntityMixin extends TamableAnimal implements MobEntity
 
     @Unique
     public void bwt$feed(ItemStack itemStack) {
-        int nutrition = itemStack.is(BwtItems.kibbleItem) ? 2 : itemStack.getOrDefault(DataComponents.FOOD, new FoodProperties.Builder().build()).nutrition();
+        int nutrition = itemStack.is(BwtItems.KIBBLE.get()) ? 2 : itemStack.getOrDefault(DataComponents.FOOD, new FoodProperties.Builder().build()).nutrition();
         heal(nutrition * 2);
         bwt$feed(nutrition);
     }

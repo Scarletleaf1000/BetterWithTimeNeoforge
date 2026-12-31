@@ -12,17 +12,17 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class CrucibleRecipe extends AbstractCookingPotRecipe {
     public CrucibleRecipe(String group, CookingPotRecipeCategory category, List<IngredientWithCount> ingredients, List<ItemStack> results) {
-        super(BwtRecipes.CRUCIBLE_RECIPE_TYPE, group, category, ingredients, results);
+        super(BwtRecipes.CRUCIBLE_RECIPE_TYPE.get(), group, category, ingredients, results);
     }
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(BwtBlocks.crucibleBlock);
+        return new ItemStack(BwtBlocks.CRUCIBLE.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BwtRecipes.CRUCIBLE_RECIPE_SERIALIZER;
+        return BwtRecipes.CRUCIBLE_RECIPE_SERIALIZER.get();
     }
 
     public static class JsonBuilder extends AbstractCookingPotRecipe.JsonBuilder<CrucibleRecipe> {

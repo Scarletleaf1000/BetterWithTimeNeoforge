@@ -155,7 +155,7 @@ public class MiningChargeBlock extends FaceAttachedHorizontalDirectionalBlock {
         }
         MiningChargeEntity miningChargeEntity = new MiningChargeEntity(level, pos.getCenter().subtract(0, 0.5, 0), state, igniter);
         level.addFreshEntity(miningChargeEntity);
-        level.playSound(null, miningChargeEntity.getX(), miningChargeEntity.getY(), miningChargeEntity.getZ(), BwtSoundEvents.MINING_CHARGE_PRIME, SoundSource.BLOCKS, 1.0f, 1.0f);
+        level.playSound(null, miningChargeEntity.getX(), miningChargeEntity.getY(), miningChargeEntity.getZ(), BwtSoundEvents.MINING_CHARGE_PRIME.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
         level.gameEvent(igniter, GameEvent.PRIME_FUSE, pos);
     }
 
