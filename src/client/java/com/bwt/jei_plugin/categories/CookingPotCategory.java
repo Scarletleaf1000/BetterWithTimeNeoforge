@@ -21,6 +21,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
@@ -45,7 +46,7 @@ public abstract class CookingPotCategory<T extends AbstractCookingPotRecipe> ext
                 IRecipeSlotBuilder inputSlot = builder.addInputSlot(x * 18 + 1, y * 18 + 1).setStandardSlotBackground();
                 if (ingredientIterator.hasNext()) {
                     IngredientWithCount ingredient = ingredientIterator.next();
-                    inputSlot.addIngredients(VanillaTypes.ITEM_STACK, ingredient.getMatchingStacks());
+                    inputSlot.addIngredients(VanillaTypes.ITEM_STACK, ingredient.getItems().toList());
                 }
                 IRecipeSlotBuilder outputSlot = builder.addOutputSlot(x * 18 + 110, y * 18 + 1).setStandardSlotBackground();
                 if (outputIterator.hasNext()) {
