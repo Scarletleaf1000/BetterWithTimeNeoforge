@@ -7,12 +7,10 @@ import com.bwt.recipes.IngredientWithCount;
 import com.bwt.recipes.mill_stone.MillStoneRecipe;
 import com.bwt.recipes.mill_stone.MillStoneRecipeInput;
 import com.bwt.sounds.BwtSoundEvents;
+import com.bwt.utils.InventoryUtils;
 import com.bwt.utils.OrderedRecipeMatcher;
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -32,6 +30,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -47,7 +48,11 @@ public class MillStoneBlockEntity extends BlockEntity implements MenuProvider, C
     protected static final int INVENTORY_SIZE = 3;
 
     public final MillStoneBlockEntity.Inventory inventory = new MillStoneBlockEntity.Inventory(INVENTORY_SIZE);
-    public final InventoryStorage inventoryWrapper = InventoryStorage.of(inventory, null);
+    protected final IItemHandler itemHandler = new InvWrapper(inventory);
+
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return itemHandler;
+    }
 
     protected final ContainerData propertyDelegate = new ContainerData() {
         @Override
@@ -138,30 +143,22 @@ public class MillStoneBlockEntity extends BlockEntity implements MenuProvider, C
     }
 
     public boolean completeRecipe(MillStoneRecipe recipe, Level level, BlockPos pos) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            // Spend ingredients
-            for (IngredientWithCount ingredientWithCount : recipe.getIngredientsWithCount()) {
-                long countToSpend = ingredientWithCount.count();
-                while (countToSpend > 0) {
-                    ItemVariant itemVariant = StorageUtil.findStoredResource(inventoryWrapper, ingredientWithCount::test);
-                    if (itemVariant == null) {
-                        continue;
-                    }
-                    long taken = inventoryWrapper.extract(itemVariant, countToSpend, transaction);
-                    countToSpend -= taken;
-                    if (taken == 0) {
-                        transaction.abort();
-                        return false;
-                    }
-                }
+        // Work on a shadow copy so a failure partway through leaves the inventory untouched
+        List<ItemStack> shadow = InventoryUtils.copyItems(inventory);
+        // Spend ingredients
+        for (IngredientWithCount ingredientWithCount : recipe.getIngredientsWithCount()) {
+            int countToSpend = ingredientWithCount.count();
+            int extracted = InventoryUtils.extractItems(shadow, ingredientWithCount.ingredient()::test, countToSpend);
+            if (extracted < countToSpend) {
+                return false;
             }
-            // Eject results
-            for (ItemStack result : recipe.getResults()) {
-                ejectItem(level, result, pos);
-            }
-            transaction.commit();
-            return true;
         }
+        InventoryUtils.applyItems(shadow, inventory);
+        // Eject results
+        for (ItemStack result : recipe.getResults()) {
+            ejectItem(level, result.copy(), pos);
+        }
+        return true;
     }
 
     public static void ejectItem(Level level, ItemStack stack, BlockPos pos) {

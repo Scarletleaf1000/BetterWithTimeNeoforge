@@ -36,8 +36,9 @@ public class CauldronBlock extends AbstractCookingPotBlock {
     public InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof CauldronBlockEntity cauldronBlockEntity) {
-            player.openMenu(cauldronBlockEntity);
+        if (blockEntity instanceof CauldronBlockEntity cauldronBlockEntity && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            serverPlayer.openMenu(cauldronBlockEntity, buf ->
+                    com.bwt.blocks.abstract_cooking_pot.AbstractCookingPotData.PACKET_CODEC.encode(buf, new com.bwt.blocks.abstract_cooking_pot.AbstractCookingPotData(cauldronBlockEntity.isStoked())));
         }
         return InteractionResult.CONSUME;
     }

@@ -36,8 +36,9 @@ public class CrucibleBlock extends AbstractCookingPotBlock {
     public InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof CrucibleBlockEntity crucibleBlockEntity) {
-            player.openMenu(crucibleBlockEntity);
+        if (blockEntity instanceof CrucibleBlockEntity crucibleBlockEntity && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            serverPlayer.openMenu(crucibleBlockEntity, buf ->
+                    com.bwt.blocks.abstract_cooking_pot.AbstractCookingPotData.PACKET_CODEC.encode(buf, new com.bwt.blocks.abstract_cooking_pot.AbstractCookingPotData(crucibleBlockEntity.isStoked())));
         }
         return InteractionResult.CONSUME;
     }

@@ -23,11 +23,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 
 public class BlockDispenserBlockEntity extends DispenserBlockEntity implements MenuProvider, ImplementedInventory, WorldlyContainer {
     public static final int CONTAINER_SIZE = 16;
     private static final int[] AVAILABLE_SLOTS = IntStream.range(0, CONTAINER_SIZE).toArray();
+    private final IItemHandler itemHandler = new SidedInvWrapper(this, Direction.UP);
     private int selectedSlot;
+
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return itemHandler;
+    }
 
     public BlockDispenserBlockEntity(BlockPos pos, BlockState state) {
         super(BwtBlockEntities.BLOCK_DISPENSER.get(), pos, state);

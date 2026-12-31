@@ -40,10 +40,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
@@ -99,8 +102,42 @@ public class BetterWithTime {
 		modEventBus.addListener(this::registerPayloads);
 		modEventBus.addListener(this::addPackFinders);
 		modEventBus.addListener(this::buildCreativeTabs);
+		modEventBus.addListener(this::registerCapabilities);
 		NeoForge.EVENT_BUS.addListener(this::onToolModification);
 		NeoForge.EVENT_BUS.addListener(this::onFuelBurnTime);
+	}
+
+	private void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.BLOCK_DISPENSER.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.CAULDRON.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.CRUCIBLE.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.MILL_STONE.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.MECH_HOPPER.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
+		event.registerBlockEntity(
+				Capabilities.ItemHandler.BLOCK,
+				BwtBlockEntities.PULLEY.get(),
+				(blockEntity, side) -> blockEntity.getItemHandler(side)
+		);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {

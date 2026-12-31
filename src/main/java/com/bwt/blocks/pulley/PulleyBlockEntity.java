@@ -6,9 +6,7 @@ import com.bwt.blocks.BwtBlocks;
 import com.bwt.blocks.RopeBlock;
 import com.bwt.entities.MovingRopeEntity;
 import com.bwt.items.BwtItems;
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import com.bwt.utils.InventoryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -36,14 +34,22 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import org.jetbrains.annotations.Nullable;
 import java.util.*;
+import java.util.function.Predicate;
 
 public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Container {
     protected static final int INVENTORY_SIZE = 4;
 
     public final PulleyBlockEntity.Inventory inventory = new com.bwt.blocks.pulley.PulleyBlockEntity.Inventory(INVENTORY_SIZE);
-    public final InventoryStorage inventoryWrapper = InventoryStorage.of(inventory, null);
+    protected final IItemHandler itemHandler = new InvWrapper(inventory);
     protected int mechPower;
+
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return itemHandler;
+    }
 
     private MovingRopeEntity rope;
     private UUID ropeId;
@@ -333,16 +339,13 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     }
 
     protected boolean takeRope(int count, boolean simulate) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            long numExtracted = inventoryWrapper.extract(ItemVariant.of(BwtItems.ROPE.get().getDefaultInstance()), count, transaction);
-            if (simulate) {
-                transaction.abort();
-            }
-            else {
-                transaction.commit();
-            }
-            return numExtracted >= count;
+        Predicate<ItemStack> isRope = stack -> stack.is(BwtItems.ROPE.get());
+        int available = InventoryUtils.countMatching(inventory.items, isRope);
+        if (!simulate) {
+            InventoryUtils.extractItems(inventory.items, isRope, count);
+            inventory.setChanged();
         }
+        return available >= count;
     }
 
     protected boolean takeRope(boolean simulate) {
@@ -350,16 +353,13 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     }
 
     protected boolean putRope(int count, boolean simulate) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            long numExtracted = inventoryWrapper.insert(ItemVariant.of(BwtItems.ROPE.get().getDefaultInstance()), count, transaction);
-            if (simulate) {
-                transaction.abort();
-            }
-            else {
-                transaction.commit();
-            }
-            return numExtracted >= count;
+        ItemStack ropeStack = new ItemStack(BwtItems.ROPE.get(), count);
+        if (simulate) {
+            return InventoryUtils.canInsertFully(inventory.items, ropeStack);
         }
+        int inserted = InventoryUtils.insertStacking(inventory.items, ropeStack);
+        inventory.setChanged();
+        return inserted >= count;
     }
 
     protected boolean putRope(boolean simulate) {

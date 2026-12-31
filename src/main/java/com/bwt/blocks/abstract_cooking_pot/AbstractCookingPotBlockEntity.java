@@ -8,13 +8,8 @@ import com.bwt.recipes.cooking_pots.CookingPotRecipeInput;
 import com.bwt.tags.BwtItemTags;
 import com.bwt.utils.BlockPosAndState;
 import com.bwt.utils.FireDataCluster;
+import com.bwt.utils.InventoryUtils;
 import com.bwt.utils.OrderedRecipeMatcher;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -25,8 +20,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -44,13 +39,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public abstract class AbstractCookingPotBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<AbstractCookingPotData>, Container {
+public abstract class AbstractCookingPotBlockEntity extends BlockEntity implements MenuProvider, Container {
     protected static final int INVENTORY_SIZE = 27;
 
     // "Time" is used loosely here, since the rate of change is affected by the amount of fire surrounding the pot
@@ -62,8 +59,11 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
     protected boolean isStoked;
 
     public final AbstractCookingPotBlockEntity.Inventory inventory = new AbstractCookingPotBlockEntity.Inventory(INVENTORY_SIZE);
-    public final InventoryStorage inventoryWrapper = InventoryStorage.of(inventory, null);
+    protected final IItemHandler itemHandler = new InvWrapper(inventory);
 
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return itemHandler;
+    }
 
     public final AbstractCookingPotRecipeType<? extends AbstractCookingPotRecipe> unstokedRecipeType;
     public final AbstractCookingPotRecipeType<? extends AbstractCookingPotRecipe> stokedRecipeType;
@@ -299,54 +299,53 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
     }
 
     public boolean cookRecipe(AbstractCookingPotRecipe recipe) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            List<ItemStack> remaindersAndResults = new ArrayList<>(recipe.getResults());
-            // Spend ingredients
-            for (IngredientWithCount ingredientWithCount : recipe.getIngredientsWithCount()) {
-                long countToSpend = ingredientWithCount.count();
-                while (countToSpend > 0) {
-                    ItemVariant itemVariant = StorageUtil.findStoredResource(inventoryWrapper, ingredientWithCount::test);
-                    if (itemVariant == null) {
-                        continue;
-                    }
-                    if (itemVariant.getItem().hasCraftingRemainingItem()) {
-                        Item remainder = itemVariant.getItem().getCraftingRemainingItem();
-                        if (remainder != null) {
-                            remaindersAndResults.add(new ItemStack(remainder, (int) countToSpend));
-                        }
-                    }
-                    long taken = inventoryWrapper.extract(itemVariant, countToSpend, transaction);
-                    countToSpend -= taken;
-                    if (taken == 0) {
-                        transaction.abort();
-                        return false;
+        // Work on a shadow copy so a failure partway through leaves the inventory untouched
+        List<ItemStack> shadow = InventoryUtils.copyItems(inventory);
+        List<ItemStack> remaindersAndResults = new ArrayList<>(recipe.getResults());
+        // Spend ingredients
+        for (IngredientWithCount ingredientWithCount : recipe.getIngredientsWithCount()) {
+            int countToSpend = ingredientWithCount.count();
+            if (InventoryUtils.countMatching(shadow, ingredientWithCount.ingredient()::test) < countToSpend) {
+                return false;
+            }
+            int remaining = countToSpend;
+            for (int slot = 0; slot < shadow.size() && remaining > 0; slot++) {
+                ItemStack slotStack = shadow.get(slot);
+                if (slotStack.isEmpty() || !ingredientWithCount.ingredient().test(slotStack)) {
+                    continue;
+                }
+                int taken = Math.min(slotStack.getCount(), remaining);
+                if (slotStack.getItem().hasCraftingRemainingItem()) {
+                    Item remainder = slotStack.getItem().getCraftingRemainingItem();
+                    if (remainder != null) {
+                        remaindersAndResults.add(new ItemStack(remainder, taken));
                     }
                 }
-            }
-            // Add results
-            for (ItemStack result : remaindersAndResults) {
-                long inserted = StorageUtil.insertStacking(inventoryWrapper.getSlots(), ItemVariant.of(result), result.getCount(), transaction);
-                if (inserted < result.getCount()) {
-                    transaction.abort();
-                    return false;
+                slotStack.shrink(taken);
+                if (slotStack.isEmpty()) {
+                    shadow.set(slot, ItemStack.EMPTY);
                 }
+                remaining -= taken;
             }
-            transaction.commit();
-            return true;
         }
+        // Add results
+        for (ItemStack result : remaindersAndResults) {
+            int inserted = InventoryUtils.insertStacking(shadow, result);
+            if (inserted < result.getCount()) {
+                return false;
+            }
+        }
+        InventoryUtils.applyItems(shadow, inventory);
+        return true;
     }
 
     public void spoilFood() {
-        try (Transaction transaction = Transaction.openOuter()) {
-            for (SingleSlotStorage<ItemVariant> slot : inventoryWrapper.getSlots()) {
-                ItemVariant resource = slot.getResource();
-                if (resource.toStack().getComponents().get(DataComponents.FOOD) == null) {
-                    continue;
-                }
-                long count = slot.extract(resource, resource.getItem().getDefaultMaxStackSize(), transaction);
-                slot.insert(ItemVariant.of(BwtItems.FOUL_FOOD.get()), count, transaction);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.isEmpty() || stack.getComponents().get(DataComponents.FOOD) == null) {
+                continue;
             }
-            transaction.commit();
+            inventory.setItem(slot, new ItemStack(BwtItems.FOUL_FOOD.get(), stack.getCount()));
         }
     }
 
@@ -355,10 +354,11 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
         ItemStack itemStack;
         if (entity instanceof ItemEntity itemEntity && !(itemStack = itemEntity.getItem()).isEmpty()) {
             int count = itemStack.getCount();
-            try (Transaction transaction = Transaction.openOuter()) {
-                long inserted = StorageUtil.insertStacking(this.inventoryWrapper.getSlots(), ItemVariant.of(itemStack), count, transaction);
-                itemEntity.setItem(itemEntity.getItem().copyWithCount((int) (count - inserted)));
-                transaction.commit();
+            List<ItemStack> shadow = InventoryUtils.copyItems(inventory);
+            int inserted = InventoryUtils.insertStacking(shadow, itemStack);
+            if (inserted > 0) {
+                InventoryUtils.applyItems(shadow, inventory);
+                itemEntity.setItem(itemEntity.getItem().copyWithCount(count - inserted));
                 this.inventory.setChanged();
             }
         }
@@ -380,8 +380,7 @@ public abstract class AbstractCookingPotBlockEntity extends BlockEntity implemen
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public AbstractCookingPotData getScreenOpeningData(ServerPlayer player) {
-        return new AbstractCookingPotData(this.isStoked);
+    public boolean isStoked() {
+        return isStoked;
     }
 }

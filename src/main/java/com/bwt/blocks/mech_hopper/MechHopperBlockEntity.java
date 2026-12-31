@@ -9,12 +9,8 @@ import com.bwt.recipes.hopper_filter.HopperFilterRecipeInput;
 import com.bwt.recipes.soul_bottling.SoulBottlingRecipe;
 import com.bwt.recipes.soul_bottling.SoulBottlingRecipeInput;
 import com.bwt.sounds.BwtSoundEvents;
+import com.bwt.utils.InventoryUtils;
 import com.bwt.utils.SimpleSingleStackInventory;
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -51,6 +47,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -78,12 +76,12 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
 
     public final FilterInventory filterInventory = new FilterInventory();
     public final HopperInventory hopperInventory = new HopperInventory(INVENTORY_SIZE - 1);
-    public final CombinedStorage<ItemVariant, InventoryStorage> inventoryWrapper = new CombinedStorage<>(
-            List.of(
-                    InventoryStorage.of(filterInventory, null),
-                    InventoryStorage.of(hopperInventory, null)
-            )
-    );
+    protected final IItemHandler itemHandler = new SidedInvWrapper(this, Direction.UP);
+
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return itemHandler;
+    }
+
     private static final int[] AVAILABLE_SLOTS = IntStream.range(1, INVENTORY_SIZE).toArray();
 
     protected final ContainerData propertyDelegate = new ContainerData() {
@@ -362,19 +360,16 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
         if (!passesFilter(itemStack)) {
             return;
         }
-        try (Transaction transaction = Transaction.openOuter()) {
-            int count = itemStack.getCount();
-            long inserted = StorageUtil.insertStacking(
-                    this.inventoryWrapper.parts.get(1).getSlots(),
-                    ItemVariant.of(itemStack),
-                    count,
-                    transaction
-            );
-            itemEntity.setItem(itemEntity.getItem().copyWithCount((int) (count - inserted)));
-            this.itemPickupCooldown++;
-            transaction.commit();
-            this.hopperInventory.setChanged();
+        int count = itemStack.getCount();
+        List<ItemStack> shadow = InventoryUtils.copyItems(hopperInventory);
+        int inserted = InventoryUtils.insertStacking(shadow, itemStack);
+        if (inserted <= 0) {
+            return;
         }
+        InventoryUtils.applyItems(shadow, hopperInventory);
+        itemEntity.setItem(itemEntity.getItem().copyWithCount(count - inserted));
+        this.itemPickupCooldown++;
+        this.hopperInventory.setChanged();
     }
 
     private void processRecipe(Level level, ItemEntity itemEntity, HopperFilterRecipe recipe, ItemStack itemStack) {
@@ -388,17 +383,19 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
         // Operations may be limited by space in the hopper's inventory
         int operationsSucceeded;
         if (!resultStack.isEmpty()) {
-            try (Transaction transaction = Transaction.openOuter()) {
-                // If 1 input item converts to multiple output items,
-                // operationsSucceeded only counts up the number of input items accepted
-                operationsSucceeded = (int) StorageUtil.insertStacking(
-                        this.inventoryWrapper.parts.get(1).getSlots(),
-                        ItemVariant.of(resultStack),
-                        (long) inputCount * resultStack.getCount(),
-                        transaction
-                ) / resultStack.getCount();
+            // If 1 input item converts to multiple output items,
+            // operationsSucceeded only counts up the number of input items accepted
+            List<ItemStack> shadow = InventoryUtils.copyItems(hopperInventory);
+            int inserted = InventoryUtils.insertStacking(shadow, resultStack.copyWithCount(inputCount * resultStack.getCount()));
+            operationsSucceeded = inserted / resultStack.getCount();
+            // Trim the insertion back down to whole operations worth of items
+            int excess = inserted - operationsSucceeded * resultStack.getCount();
+            if (excess > 0) {
+                InventoryUtils.extractItems(shadow, stack -> ItemStack.isSameItemSameComponents(stack, resultStack), excess);
+            }
+            if (operationsSucceeded > 0) {
+                InventoryUtils.applyItems(shadow, hopperInventory);
                 this.itemPickupCooldown++;
-                transaction.commit();
                 this.hopperInventory.setChanged();
             }
         }
