@@ -58,11 +58,14 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
     }
 
     @Inject(method = "getNewLiquid", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/level/material/FlowingFluid;getDropOff(Lnet/minecraft/world/level/LevelReader;)I"), cancellable = true)
-    public void bwt$getUpdatedState(CallbackInfoReturnable<FluidState> cir, @Local(argsOnly = true) Level level, @Local(argsOnly = true) BlockPos pos, @Local(argsOnly = true) BlockState state, @Local int i, @Local int k) {
+    public void bwt$getUpdatedState(CallbackInfoReturnable<FluidState> cir,
+                                    @Local(argsOnly = true) Level level,
+                                    @Local(argsOnly = true) BlockPos pos,
+                                    @Local(argsOnly = true) BlockState state) {
         if (!this.is(BwtFluidTags.AQUEDUCT_FLUIDS)) {
             return;
         }
-        if (k <= 0 || !this.isSame(this)) {
+        if (!this.isSame(this)) {
             return;
         }
         if (!level.getBlockState(pos.below()).is(BwtBlocks.AQUEDUCT.get())) {
@@ -90,8 +93,8 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
             }
 
             if (
-                    (neighborSupportingBlockState.isSolid() || this.bwt$isMatchingAndStill(neighborSupportingBlockState.getFluidState()))
-                    && neighborFluidState.getAmount() >= thisLevel
+                  (neighborSupportingBlockState.isSolid() || this.bwt$isMatchingAndStill(neighborSupportingBlockState.getFluidState()))
+                        && neighborFluidState.getAmount() >= thisLevel
             ) {
                 normalFlowingInNeighborLevels.add(neighborFluidState.getAmount());
             }
@@ -103,8 +106,8 @@ public abstract class AqueductFlowableFluidMixin extends Fluid {
         }
         else if (!normalFlowingInNeighborLevels.isEmpty()) {
             fluidLevel = Math.max(
-                    Collections.max(normalFlowingInNeighborLevels),
-                    aqueductSupportedNeighborLevels.stream().mapToInt(l -> l).max().orElse(0)
+                  Collections.max(normalFlowingInNeighborLevels),
+                  aqueductSupportedNeighborLevels.stream().mapToInt(l -> l).max().orElse(0)
             );
         }
         else {
