@@ -1,9 +1,10 @@
 package com.bwt.utils;
 
+import com.bwt.BetterWithTime;
 import net.minecraft.resources.ResourceLocation;
 
 public class Id {
-    public static final String MOD_ID = "bwt";
+    public static final String MOD_ID = BetterWithTime.MOD_ID;
 
     public static final ResourceLocation PROGRAMMER_ART_PACK_ID = Id.of("bwt_programmer_art");
     public static final ResourceLocation LEGACY_SOUNDS_PACK_ID = Id.of("legacy_bwt_sounds");

@@ -1,5 +1,6 @@
 package com.bwt.recipes;
 
+import com.bwt.BetterWithTime;
 import com.bwt.recipes.block_dispenser_clump.BlockDispenserClumpRecipe;
 import com.bwt.recipes.cooking_pots.*;
 import com.bwt.recipes.hopper_filter.HopperFilterRecipe;
@@ -17,8 +18,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class BwtRecipes {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, Id.MOD_ID);
@@ -54,8 +57,19 @@ public class BwtRecipes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<DisabledRecipe>> DISABLED_RECIPE_TYPE = RECIPE_TYPES.register("disabled", () -> new RecipeType<>() {});
     public static final DeferredHolder<RecipeSerializer<?>, DisabledRecipe.Serializer> DISABLED_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register("disabled", DisabledRecipe.Serializer::new);
 
+    public static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES =
+          DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, BetterWithTime.MOD_ID);
+
+    public static final DeferredHolder<IngredientType<?>, IngredientType<BlockIngredient>> BLOCK_INGREDIENT =
+          INGREDIENT_TYPES.register("block_ingredient",
+                () -> new IngredientType<>(BlockIngredient.Serializer.CODEC, BlockIngredient.Serializer.PACKET_CODEC));
+    public static final DeferredHolder<IngredientType<?>, IngredientType<IngredientWithCount>> INGREDIENT_WITH_COUNT =
+          INGREDIENT_TYPES.register("ingredient_with_count",
+                () -> new IngredientType<>(IngredientWithCount.Serializer.DISALLOW_EMPTY_CODEC, IngredientWithCount.Serializer.PACKET_CODEC));
+
     public static void register(IEventBus modEventBus) {
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
+        INGREDIENT_TYPES.register(modEventBus);
     }
 }

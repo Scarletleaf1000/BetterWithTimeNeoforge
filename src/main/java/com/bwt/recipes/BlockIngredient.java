@@ -3,8 +3,6 @@ package com.bwt.recipes;
 import com.bwt.utils.Id;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -17,13 +15,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-public record BlockIngredient(Optional<TagKey<Block>> optionalBlockTagKey, Optional<Block> optionalBlock) implements CustomIngredient {
-    public static final Serializer SERIALIZER = new Serializer();
+public record BlockIngredient(Optional<TagKey<Block>> optionalBlockTagKey, Optional<Block> optionalBlock) implements ICustomIngredient {
 
     public static BlockIngredient fromBlock(Block block) {
         return new BlockIngredient(Optional.empty(), Optional.of(block));
@@ -39,6 +39,25 @@ public record BlockIngredient(Optional<TagKey<Block>> optionalBlockTagKey, Optio
             return test(blockItem.getBlock());
         }
         return false;
+    }
+
+    @Override
+    public Stream<ItemStack> getItems() {
+        return getMatchingBlocks().stream().map(Block::asItem).map(Item::getDefaultInstance);
+    }
+
+    @Override
+    public boolean isSimple() {
+        return false;
+    }
+
+    @Override
+    public IngredientType<?> getType() {
+        return BwtRecipes.BLOCK_INGREDIENT.get();
+    }
+
+    public List<ItemStack> getMatchingStacks() {
+        return getItems().toList();
     }
 
     public boolean test(Block block) {
@@ -57,23 +76,8 @@ public record BlockIngredient(Optional<TagKey<Block>> optionalBlockTagKey, Optio
         ).toList();
     }
 
-    @Override
-    public List<ItemStack> getMatchingStacks() {
-        return getMatchingBlocks().stream().map(Block::asItem).map(Item::getDefaultInstance).toList();
-    }
 
-    @Override
-    public boolean requiresTesting() {
-        return true;
-    }
-
-    @Override
-    public CustomIngredientSerializer<?> getSerializer() {
-        return SERIALIZER;
-    }
-
-    public static class Serializer implements CustomIngredientSerializer<BlockIngredient> {
-        private static final ResourceLocation ID = Id.of("block_ingredient");
+    public static class Serializer {
         public static final MapCodec<BlockIngredient> CODEC = createCodec();
         public static final StreamCodec<RegistryFriendlyByteBuf, BlockIngredient> PACKET_CODEC = StreamCodec.of(
                 Serializer::write, Serializer::read
@@ -88,21 +92,6 @@ public record BlockIngredient(Optional<TagKey<Block>> optionalBlockTagKey, Optio
             );
         }
 
-        @Override
-        public ResourceLocation getIdentifier() {
-            return ID;
-        }
-
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, BlockIngredient> getPacketCodec() {
-            return PACKET_CODEC;
-        }
-
-        @Override
-        public MapCodec<BlockIngredient> getCodec(boolean allowEmpty) {
-            return CODEC;
-        }
 
         public static BlockIngredient read(RegistryFriendlyByteBuf buf) {
             ResourceLocation blockTagKeyId = buf.readResourceLocation();

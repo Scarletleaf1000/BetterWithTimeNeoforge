@@ -1,23 +1,22 @@
 package com.bwt.recipes;
 
-import com.bwt.utils.Id;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import java.util.ArrayList;
-import java.util.List;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
 
-public record IngredientWithCount(Ingredient ingredient, int count) implements CustomIngredient {
+import java.util.Arrays;
+import java.util.stream.Stream;
+
+public record IngredientWithCount(Ingredient ingredient, int count) implements ICustomIngredient {
     public static final Serializer SERIALIZER = new Serializer();
     public static final IngredientWithCount EMPTY = new IngredientWithCount(Ingredient.EMPTY, 0);
 
@@ -34,63 +33,41 @@ public record IngredientWithCount(Ingredient ingredient, int count) implements C
     }
 
     @Override
-    public boolean test(ItemStack stack) {
-        if (!ingredient.test(stack)) return false;
-        return stack.getCount() >= count;
-    }
-
-    public boolean test(ItemVariant itemVariant) {
-        return ingredient.test(itemVariant.toStack());
+    public boolean test(ItemStack itemStack) {
+        return ingredient.test(itemStack) && itemStack.getCount() >= count;
     }
 
     @Override
-    public List<ItemStack> getMatchingStacks() {
-        List<ItemStack> stacks = new ArrayList<>(List.of(ingredient.getItems()));
-        stacks.replaceAll(stack -> stack.copyWithCount(count));
-        stacks.removeIf(stack -> !ingredient.test(stack));
-        return stacks;
+    public Stream<ItemStack> getItems() {
+        return Arrays.stream(ingredient.getItems())
+              .map(stack -> stack.copyWithCount(count))
+              .filter(ingredient);
     }
 
     @Override
-    public boolean requiresTesting() {
-        return true;
+    public boolean isSimple() {
+        return false;
     }
 
     @Override
-    public CustomIngredientSerializer<?> getSerializer() {
-        return SERIALIZER;
+    public IngredientType<?> getType() {
+        return BwtRecipes.INGREDIENT_WITH_COUNT.get();
     }
 
-    public static class Serializer implements CustomIngredientSerializer<IngredientWithCount> {
-        private static final ResourceLocation ID = Id.of("ingredient_with_count");
+    public static class Serializer {
         public static final MapCodec<IngredientWithCount> ALLOW_EMPTY_CODEC = createCodec(Ingredient.CODEC);
         public static final MapCodec<IngredientWithCount> DISALLOW_EMPTY_CODEC = createCodec(Ingredient.CODEC_NONEMPTY);
         public static final StreamCodec<RegistryFriendlyByteBuf, IngredientWithCount> PACKET_CODEC = StreamCodec.of(
-                Serializer::write, Serializer::read
+              Serializer::write, Serializer::read
         );
 
         public static MapCodec<IngredientWithCount> createCodec(Codec<Ingredient> ingredientCodec) {
             return RecordCodecBuilder.mapCodec(instance ->
-                    instance.group(
-                            ingredientCodec.fieldOf("ingredient").forGetter(IngredientWithCount::ingredient),
-                            Codec.INT.optionalFieldOf("count", 1).forGetter(IngredientWithCount::count)
-                    ).apply(instance, IngredientWithCount::new)
+                  instance.group(
+                        ingredientCodec.fieldOf("ingredient").forGetter(IngredientWithCount::ingredient),
+                        Codec.INT.optionalFieldOf("count", 1).forGetter(IngredientWithCount::count)
+                  ).apply(instance, IngredientWithCount::new)
             );
-        }
-
-        @Override
-        public ResourceLocation getIdentifier() {
-            return ID;
-        }
-
-        @Override
-        public MapCodec<IngredientWithCount> getCodec(boolean allowEmpty) {
-            return allowEmpty ? ALLOW_EMPTY_CODEC : DISALLOW_EMPTY_CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, IngredientWithCount> getPacketCodec() {
-            return PACKET_CODEC;
         }
 
         public static IngredientWithCount read(RegistryFriendlyByteBuf buf) {

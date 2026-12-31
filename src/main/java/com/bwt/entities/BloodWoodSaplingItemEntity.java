@@ -1,6 +1,7 @@
 package com.bwt.entities;
 
 import com.bwt.blocks.BwtBlocks;
+import com.bwt.blocks.blood_wood.BloodWoodBlocks;
 import com.bwt.tags.BwtBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
