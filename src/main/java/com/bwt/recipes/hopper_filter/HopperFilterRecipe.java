@@ -2,10 +2,12 @@ package com.bwt.recipes.hopper_filter;
 
 import com.bwt.blocks.BwtBlocks;
 import com.bwt.recipes.BwtRecipes;
+import com.bwt.recipes.EmiDefaultsGenerator;
 import com.bwt.utils.Id;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -265,8 +267,8 @@ public record HopperFilterRecipe(
         @Override
         public void save(RecipeOutput exporter) {
             this.save(
-                    exporter,
-                    Id.of("filter_" + RecipeProvider.getItemName(this.ingredient.getItems()[0].getItem()))
+                  exporter,
+                  Id.of("filter_" + BuiltInRegistries.ITEM.getKey(this.ingredient.getItems()[0].getItem()).getPath())
             );
         }
 

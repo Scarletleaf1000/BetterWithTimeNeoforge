@@ -96,7 +96,7 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
 
     public boolean isLowering(BlockState state) {
         return !isMechPowered(state) && !isRedstonePowered(state)
-                && inventory.items.stream()
+                && inventory.getItems().stream()
                     .anyMatch(itemStack -> itemStack.is(BwtItems.ROPE.get()) && itemStack.getCount() > 0);
     }
 
@@ -340,9 +340,9 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
 
     protected boolean takeRope(int count, boolean simulate) {
         Predicate<ItemStack> isRope = stack -> stack.is(BwtItems.ROPE.get());
-        int available = InventoryUtils.countMatching(inventory.items, isRope);
+        int available = InventoryUtils.countMatching(inventory.getItems(), isRope);
         if (!simulate) {
-            InventoryUtils.extractItems(inventory.items, isRope, count);
+            InventoryUtils.extractItems(inventory.getItems(), isRope, count);
             inventory.setChanged();
         }
         return available >= count;
@@ -355,9 +355,9 @@ public class PulleyBlockEntity extends BlockEntity implements MenuProvider, Cont
     protected boolean putRope(int count, boolean simulate) {
         ItemStack ropeStack = new ItemStack(BwtItems.ROPE.get(), count);
         if (simulate) {
-            return InventoryUtils.canInsertFully(inventory.items, ropeStack);
+            return InventoryUtils.canInsertFully(inventory.getItems(), ropeStack);
         }
-        int inserted = InventoryUtils.insertStacking(inventory.items, ropeStack);
+        int inserted = InventoryUtils.insertStacking(inventory.getItems(), ropeStack);
         inventory.setChanged();
         return inserted >= count;
     }

@@ -8,9 +8,13 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -47,9 +51,13 @@ public class BwtLootModifiers {
             if (context.getParamOrNull(LootContextParams.ORIGIN) != null
                     && context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof net.minecraft.world.entity.animal.Wolf) {
                 int count = 1 + context.getRandom().nextInt(3);
-                int looting = net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(
-                        context.getParamOrNull(LootContextParams.ATTACKING_ENTITY) instanceof net.minecraft.world.entity.LivingEntity living ? living : null);
-                // NOTE: mob looting helper may not exist with this exact name; fallback handled at compile iteration
+                int looting = 0;
+                if (context.getParamOrNull(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity living) {
+                    looting = EnchantmentHelper.getEnchantmentLevel(
+                          context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING),
+                          living
+                    );
+                }
                 generatedLoot.add(new ItemStack(
                         ON_FIRE_CONDITION.test(context) ? BwtItems.COOKED_WOLF_CHOP.get() : BwtItems.WOLF_CHOP.get(),
                         Math.min(count + looting, 4)

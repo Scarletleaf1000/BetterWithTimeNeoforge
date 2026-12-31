@@ -146,7 +146,7 @@ public class MechHopperBlockEntity extends BlockEntity implements MenuProvider, 
     @Override
     public void setChanged() {
         int oldSlotsOccupied = slotsOccupied;
-        slotsOccupied = ((int) hopperInventory.items.stream().filter(stack -> !stack.isEmpty()).count());
+        slotsOccupied = ((int) hopperInventory.getItems().stream().filter(stack -> !stack.isEmpty()).count());
         int size = hopperInventory.getContainerSize();
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);

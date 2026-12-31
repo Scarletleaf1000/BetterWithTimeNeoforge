@@ -5,6 +5,8 @@ import com.bwt.recipes.BwtRecipes;
 import com.bwt.recipes.IngredientWithCount;
 import com.bwt.utils.Id;
 import java.util.List;
+
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -38,7 +40,7 @@ public class StokedCrucibleRecipe extends AbstractCookingPotRecipe {
 
         @Override
         public void save(RecipeOutput exporter) {
-            this.save(exporter, Id.of("smelt_" + RecipeProvider.getItemName(ingredients.get(0).getMatchingStacks().get(0).getItem()) + "_in_crucible"));
+            this.save(exporter, Id.of("smelt_" + BuiltInRegistries.ITEM.getKey(results.get(0).getItem()).getPath() + "_in_crucible"));
         }
     }
 }

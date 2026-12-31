@@ -4,6 +4,8 @@ import com.bwt.blocks.BwtBlocks;
 import com.bwt.recipes.BwtRecipes;
 import com.bwt.recipes.IngredientWithCount;
 import java.util.List;
+
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -41,7 +43,7 @@ public class CrucibleRecipe extends AbstractCookingPotRecipe {
 
         @Override
         public void save(RecipeOutput exporter) {
-            this.save(exporter, RecipeProvider.getItemName(results.get(0).getItem()) + "_from_crucible");
+            this.save(exporter, BuiltInRegistries.ITEM.getKey(results.get(0).getItem()).getPath() + "_from_crucible");
         }
     }
 }

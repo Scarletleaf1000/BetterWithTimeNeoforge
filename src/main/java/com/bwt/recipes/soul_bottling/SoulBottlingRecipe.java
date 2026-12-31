@@ -3,10 +3,12 @@ package com.bwt.recipes.soul_bottling;
 import com.bwt.items.BwtItems;
 import com.bwt.recipes.BlockIngredient;
 import com.bwt.recipes.BwtRecipes;
+import com.bwt.recipes.EmiDefaultsGenerator;
 import com.bwt.utils.Id;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
@@ -223,7 +225,7 @@ public record SoulBottlingRecipe(String group, CraftingBookCategory category, Bl
         public void save(RecipeOutput exporter) {
             this.save(
                     exporter,
-                    Id.of(RecipeProvider.getItemName(this.result.getItem()) + "_from_soul_bottling")
+                    Id.of(BuiltInRegistries.ITEM.getKey(result.getItem()).getPath() + "_from_soul_bottling")
             );
         }
 

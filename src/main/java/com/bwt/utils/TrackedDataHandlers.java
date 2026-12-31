@@ -3,6 +3,7 @@ package com.bwt.utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
@@ -19,27 +20,30 @@ public class TrackedDataHandlers {
             DeferredRegister.create(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, Id.MOD_ID);
 
     public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Map<Vec3i, BlockState>>> BLOCK_STATE_MAP =
-            ENTITY_DATA_SERIALIZERS.register("block_state_map", () -> EntityDataSerializer.forValueType(new StreamCodec<>() {
-                @Override
-                public Map<Vec3i, BlockState> decode(RegistryFriendlyByteBuf buf) {
-                    return buf.readMap(RegistryFriendlyByteBuf::readBlockPos, innerBuf -> Block.BLOCK_STATE_REGISTRY.byId(innerBuf.readInt()));
-                }
+            ENTITY_DATA_SERIALIZERS.register("block_state_map", () -> EntityDataSerializer.forValueType(new StreamCodec<RegistryFriendlyByteBuf, Map<Vec3i, BlockState>>() {
+               @Override
+               public Map<Vec3i, BlockState> decode(RegistryFriendlyByteBuf buf) {
+                  return buf.readMap(RegistryFriendlyByteBuf::readBlockPos, innerBuf -> Block.BLOCK_STATE_REGISTRY.byId(innerBuf.readInt()));
+               }
 
-                @Override
-                public void encode(RegistryFriendlyByteBuf buf, Map<Vec3i, BlockState> map) {
-                    buf.writeMap(map, (innerBuf, key) -> innerBuf.writeBlockPos(new BlockPos(key)), (innerBuf, value) -> innerBuf.writeInt(Block.BLOCK_STATE_REGISTRY.getId(value)));
-                }
+               @Override
+               public void encode(RegistryFriendlyByteBuf buf, Map<Vec3i, BlockState> map) {
+                  buf.writeMap(map, (innerBuf, key) -> innerBuf.writeBlockPos(new BlockPos(key)), (innerBuf, value) -> innerBuf.writeInt(Block.BLOCK_STATE_REGISTRY.getId(value)));
+               }
             }));
-    public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Map<Vec3i, CompoundTag>>> BLOCK_ENTITY_MAP =
-            ENTITY_DATA_SERIALIZERS.register("block_entity_map", () -> EntityDataSerializer.forValueType(new StreamCodec<>() {
-                @Override
-                public Map<Vec3i, CompoundTag> decode(RegistryFriendlyByteBuf buf) {
-                    return buf.readMap(RegistryFriendlyByteBuf::readBlockPos, RegistryFriendlyByteBuf::readNbt);
-                }
+   public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Map<Vec3i, CompoundTag>>> BLOCK_ENTITY_MAP =
+         ENTITY_DATA_SERIALIZERS.register("block_entity_map", () -> EntityDataSerializer.forValueType(new StreamCodec<RegistryFriendlyByteBuf, Map<Vec3i, CompoundTag>>() {
+            @Override
+            public Map<Vec3i, CompoundTag> decode(RegistryFriendlyByteBuf buf) {
+               return buf.readMap(
+                     b -> b.readBlockPos(),
+                     b -> b.readNbt()
+               );
+            }
 
-                @Override
-                public void encode(RegistryFriendlyByteBuf buf, Map<Vec3i, CompoundTag> map) {
-                    buf.writeMap(map, (innerBuf, key) -> innerBuf.writeBlockPos(new BlockPos(key)), RegistryFriendlyByteBuf::writeNbt);
-                }
-            }));
+            @Override
+            public void encode(RegistryFriendlyByteBuf buf, Map<Vec3i, CompoundTag> map) {
+               buf.writeMap(map, (innerBuf, key) -> innerBuf.writeBlockPos(new BlockPos(key)), RegistryFriendlyByteBuf::writeNbt);
+            }
+         }));
 }

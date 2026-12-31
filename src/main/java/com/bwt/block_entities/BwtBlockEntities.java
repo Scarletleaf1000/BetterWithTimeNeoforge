@@ -20,34 +20,34 @@ public class BwtBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockDispenserBlockEntity>> BLOCK_DISPENSER = BLOCK_ENTITY_TYPES.register(
             "block_dispenser_block_entity",
-            () -> BlockEntityType.Builder.of(BlockDispenserBlockEntity::new, BwtBlocks.BLOCK_DISPENSER.get()).build()
+            () -> BlockEntityType.Builder.of(BlockDispenserBlockEntity::new, BwtBlocks.BLOCK_DISPENSER.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CauldronBlockEntity>> CAULDRON = BLOCK_ENTITY_TYPES.register(
             "cauldron_block_entity",
-            () -> BlockEntityType.Builder.of(CauldronBlockEntity::new, BwtBlocks.CAULDRON.get()).build()
+            () -> BlockEntityType.Builder.of(CauldronBlockEntity::new, BwtBlocks.CAULDRON.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrucibleBlockEntity>> CRUCIBLE = BLOCK_ENTITY_TYPES.register(
             "crucible_block_entity",
-            () -> BlockEntityType.Builder.of(CrucibleBlockEntity::new, BwtBlocks.CRUCIBLE.get()).build()
+            () -> BlockEntityType.Builder.of(CrucibleBlockEntity::new, BwtBlocks.CRUCIBLE.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MillStoneBlockEntity>> MILL_STONE = BLOCK_ENTITY_TYPES.register(
             "mill_stone_block_entity",
-            () -> BlockEntityType.Builder.of(MillStoneBlockEntity::new, BwtBlocks.MILL_STONE.get()).build()
+            () -> BlockEntityType.Builder.of(MillStoneBlockEntity::new, BwtBlocks.MILL_STONE.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PulleyBlockEntity>> PULLEY = BLOCK_ENTITY_TYPES.register(
             "pulley_block_entity",
-            () -> BlockEntityType.Builder.of(PulleyBlockEntity::new, BwtBlocks.PULLEY.get()).build()
+            () -> BlockEntityType.Builder.of(PulleyBlockEntity::new, BwtBlocks.PULLEY.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechHopperBlockEntity>> MECH_HOPPER = BLOCK_ENTITY_TYPES.register(
             "mech_hopper_block_entity",
-            () -> BlockEntityType.Builder.of(MechHopperBlockEntity::new, BwtBlocks.HOPPER.get()).build()
+            () -> BlockEntityType.Builder.of(MechHopperBlockEntity::new, BwtBlocks.HOPPER.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurntableBlockEntity>> TURNTABLE = BLOCK_ENTITY_TYPES.register(
             "turntable_block_entity",
-            () -> BlockEntityType.Builder.of(TurntableBlockEntity::new, BwtBlocks.TURNTABLE.get()).build()
+            () -> BlockEntityType.Builder.of(TurntableBlockEntity::new, BwtBlocks.TURNTABLE.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<UnfiredDecoratedPotBlockEntity>> UNFIRED_DECORATED_POT = BLOCK_ENTITY_TYPES.register(
             "unfired_decorated_pot_block_entity",
-            () -> BlockEntityType.Builder.of(UnfiredDecoratedPotBlockEntity::new, BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get()).build()
+            () -> BlockEntityType.Builder.of(UnfiredDecoratedPotBlockEntity::new, BwtBlocks.UNFIRED_DECORATED_POT_WITH_SHERDS.get()).build(null)
     );
 }
