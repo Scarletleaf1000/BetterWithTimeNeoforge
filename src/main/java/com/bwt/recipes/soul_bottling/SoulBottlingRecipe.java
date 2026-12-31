@@ -1,6 +1,5 @@
 package com.bwt.recipes.soul_bottling;
 
-import com.bwt.generation.EmiDefaultsGenerator;
 import com.bwt.items.BwtItems;
 import com.bwt.recipes.BlockIngredient;
 import com.bwt.recipes.BwtRecipes;

@@ -1,6 +1,5 @@
 package com.bwt.recipes.mob_spawner_conversion;
 
-import com.bwt.generation.EmiDefaultsGenerator;
 import com.bwt.recipes.BlockIngredient;
 import com.bwt.recipes.BwtRecipes;
 import com.bwt.utils.Id;

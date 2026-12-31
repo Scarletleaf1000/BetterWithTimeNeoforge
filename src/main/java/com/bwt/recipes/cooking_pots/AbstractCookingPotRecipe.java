@@ -1,7 +1,6 @@
 package com.bwt.recipes.cooking_pots;
 
 import com.bwt.recipes.IngredientWithCount;
-import com.bwt.generation.EmiDefaultsGenerator;
 import com.bwt.utils.Id;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

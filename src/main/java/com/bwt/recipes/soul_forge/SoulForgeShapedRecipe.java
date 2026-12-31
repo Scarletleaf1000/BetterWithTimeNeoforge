@@ -1,6 +1,5 @@
 package com.bwt.recipes.soul_forge;
 
-import com.bwt.generation.EmiDefaultsGenerator;
 import com.bwt.mixin.accessors.ShapedRecipeJsonBuilderAccessorMixin;
 import com.bwt.recipes.BwtRecipes;
 import com.bwt.utils.Id;

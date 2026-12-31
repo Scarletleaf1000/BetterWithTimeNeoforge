@@ -1,6 +1,5 @@
 package com.bwt.recipes.soul_forge;
 
-import com.bwt.generation.EmiDefaultsGenerator;
 import com.bwt.mixin.accessors.ShapelessRecipeJsonBuilderAccessorMixin;
 import com.bwt.recipes.BwtRecipes;
 import com.mojang.serialization.Codec;
