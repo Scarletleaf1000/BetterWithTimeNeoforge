@@ -1,11 +1,10 @@
 package com.bwt.models;
 
+import com.bwt.BetterWithTime;
 import com.bwt.entities.DynamiteEntity;
 import com.bwt.utils.Id;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -14,9 +13,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-@Environment(value= EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class DynamiteEntityRenderer extends EntityRenderer<DynamiteEntity> {
     public static final ResourceLocation TEXTURE = Id.of("textures/item/dynamite.png");
     private final ItemRenderer itemRenderer;

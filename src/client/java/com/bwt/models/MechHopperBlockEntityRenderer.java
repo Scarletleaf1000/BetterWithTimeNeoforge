@@ -8,8 +8,6 @@ import com.bwt.blocks.mech_hopper.MechHopperBlockEntity;
 import com.bwt.utils.Id;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -25,9 +23,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
 import java.util.Optional;
 
-@Environment(value=EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class MechHopperBlockEntityRenderer implements BlockEntityRenderer<MechHopperBlockEntity> {
     private final BlockRenderDispatcher manager;
     private static final ResourceLocation FILL_TEXTURE = Id.of("textures/block/hopper_fill.png");
