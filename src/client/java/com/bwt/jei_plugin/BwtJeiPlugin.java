@@ -1,5 +1,6 @@
 package com.bwt.jei_plugin;
 
+import com.bwt.blocks.BwtBlocks;
 import com.bwt.jei_plugin.categories.*;
 import com.bwt.recipes.BwtRecipes;
 import com.bwt.recipes.cooking_pots.*;
@@ -11,11 +12,13 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.registration.IModInfoRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import org.jetbrains.annotations.NotNull;
 
@@ -155,5 +158,69 @@ public class BwtJeiPlugin implements IModPlugin {
             sorted.add(previousInChain);
         }
         addPreviousInChain(unsorted, sorted, previousInChain);
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.SOUL_FORGE.get()),
+              SoulForgeCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.TURNTABLE.get()),
+              TurntableCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.MILL_STONE.get()),
+              MillStoneCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.SAW.get()),
+              SawCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HOPPER.get()),
+              HopperFilteringCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HOPPER.get()),
+              HopperSoulBottlingCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.CAULDRON.get()),
+              CauldronCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.CAULDRON.get()),
+              StokedCauldronCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HIBACHI.get()),
+              StokedCauldronCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.CRUCIBLE.get()),
+              CrucibleCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.CRUCIBLE.get()),
+              StokedCrucibleCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.CRUCIBLE.get()),
+              StokedCrucibleReclaimCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HIBACHI.get()),
+              StokedCrucibleReclaimCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HIBACHI.get()),
+              StokedCrucibleCategory.TYPE
+        );
+        registration.addRecipeCatalyst(
+              new ItemStack(BwtBlocks.HIBACHI.get()),
+              KilnCategory.TYPE
+        );
     }
 }
