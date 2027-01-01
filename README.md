@@ -27,7 +27,7 @@ If you encounter compatibility issues with another mod, please follow the instru
 
 ## 📝 License
 
-[Better With Time \[Neoforge]](https://github.com/ScarletLeaf1000/BetterWithTimeNeoforge) © 2026 by [ScarletLeaf1000](https://github.com/ScarletLeaf1000) is licensed under CC BY 4.0
+[Better With Time Neoforge](https://github.com/ScarletLeaf1000/BetterWithTimeNeoforge) © 2026 by [ScarletLeaf1000](https://github.com/ScarletLeaf1000) is licensed under CC BY 4.0
 
 This project is made possible by the work of RatherBeLunar, the developer of the fabric version of Better With Time.
 
